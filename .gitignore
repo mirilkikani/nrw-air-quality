@@ -1,0 +1,11 @@
+# secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# data (downloaded again by the scripts)
+data/
+*.duckdb
