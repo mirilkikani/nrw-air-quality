@@ -10,13 +10,15 @@ Checked on 13.12.2026.
 - Licence: the interface document names no licence and states no rule on commercial use
 - Note: current-year values are preliminary and can change after quality checks
 
-## Weather: Deutscher Wetterdienst (DWD) via Bright Sky
-- API: https://brightsky.dev (no API key)
-- DWD terms of use apply: https://www.dwd.de/EN/service/legal_notice/legal_notice.html
-- DWD open data licence: CC BY 4.0
-  (https://opendata.dwd.de/climate_environment/CDC/Terms_of_use.pdf)
-- Source line: "Source: Deutscher Wetterdienst"
-  (changed data: "Data basis: Deutscher Wetterdienst, own processing")
+## Weather: Open-Meteo (Historical Forecast API)
+- API: https://historical-forecast-api.open-meteo.com/v1/forecast (no API key)
+- Terms (checked 14.12.2026): https://open-meteo.com/en/terms
+- Free for non-commercial use only; fewer than 10,000 calls per day
+- Licence: CC BY 4.0
+- Source line: "Weather data by Open-Meteo.com"
+- Values come from weather models, not from measurements at the station
+- Limitation: archived forecasts are likely closer to reality than a true
+  one-day-ahead forecast
 
-## Backup weather source
-Open-Meteo: terms not checked yet. Check before any use.
+## Why not Bright Sky (first choice)
+On 14.12.2026 the Bright Sky API returned "Internal Server Error" on test calls.

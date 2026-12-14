@@ -3,10 +3,10 @@
 Daily pipeline that joins official air quality data (NO2, PM10) for stations in
 North Rhine-Westphalia with hourly weather, and forecasts tomorrow's pollution.
 
-**Status:** in progress (Day 1: setup and licence notes).
+**Status:** in progress (Day 3: air quality and weather download).
 
 ## Planned
-- Download air quality (Umweltbundesamt) and weather (Deutscher Wetterdienst)
+- Download air quality (Umweltbundesamt) and weather (Open-Meteo)
 - DuckDB + dbt models with data tests
 - Forecast compared against simple baselines
 - Streamlit dashboard with a map
