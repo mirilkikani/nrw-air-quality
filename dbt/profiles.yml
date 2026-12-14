@@ -1,0 +1,7 @@
+# Local DuckDB file, no passwords. Run dbt from the project folder.
+nrw_air:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: data/air.duckdb
