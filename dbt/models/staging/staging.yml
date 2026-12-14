@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_air
+    columns:
+      - name: pollutant
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["NO2", "PM10"]
+      - name: ugm3
+        data_tests:
+          - not_null
+  - name: stg_stations
+    columns:
+      - name: station_code
+        data_tests:
+          - unique
+          - not_null

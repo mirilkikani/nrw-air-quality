@@ -2,8 +2,11 @@ name: nrw_air
 version: "1.0"
 profile: nrw_air
 model-paths: ["models"]
+test-paths: ["tests"]
 
 models:
   nrw_air:
     staging:
       +materialized: view
+    marts:
+      +materialized: table
