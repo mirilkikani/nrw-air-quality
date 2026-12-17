@@ -1,0 +1,36 @@
+/* Blue sky over the Ruhr. Every colour that carries the concept follows --haze (0 clean, 1 worst). */
+@property --haze { syntax: '<number>'; inherits: true; initial-value: 0.35; }
+
+:root {
+  --c-clear: #285fae;          /* clear Ruhr winter sky, white text 6.4:1 */
+  --c-smog: #6f665a;           /* brown-grey industrial haze, white text 5.6:1 */
+  --c-bg: color-mix(in oklab, var(--c-clear), var(--c-smog) calc(var(--haze) * 100%));
+  --c-fg: #ffffff;
+  --c-muted: rgb(255 255 255 / 0.9);
+  --c-line: rgb(255 255 255 / 0.22);
+  --c-accent: #ffd25a;         /* the sun: current hour and focus only */
+  --c-curtain: #161512;        /* coal dust */
+
+  --f-display: var(--font-archivo), system-ui, sans-serif;
+  --f-body: var(--font-archivo), system-ui, sans-serif;
+
+  --t-mega: clamp(6rem, 1rem + 22vw, 22rem);
+  --t-xl: clamp(2.5rem, 1.4rem + 4.8vw, 6rem);
+  --t-l: clamp(1.75rem, 1.3rem + 1.9vw, 3rem);
+  --t-m: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --t-body: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+  --t-s: 0.875rem;
+  --t-xs: 0.8125rem;
+
+  --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --cols: 12;
+  --radius: 0px;
+
+  --z-gl: 0;
+  --z-content: 1;
+  --z-header: 50;
+  --z-cursor: 80;
+  --z-curtain: 90;
+  --z-loader: 100;
+}
