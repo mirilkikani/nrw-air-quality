@@ -173,12 +173,15 @@ AQI gauges, Inter, a blue-purple gradient, a Leaflet map. Changed:
   PM10 right), 5 chapters that light their weeks and move the sky (winters, Sundays, New Year, worst days,
   trend). Data: src/export_history.py -> web/src/data/history.json. Mobile LCP 0.9 s, axe 0, idle motion true.
   Diary was 310 DOM cells at first: 33 fps on the throttled phone. Canvas: 46 fps, worst frame 100 ms.
+- 2026-12-17: Session 3. Countries export (src/export_countries.py -> web/src/data/countries.json, 23 cities,
+  CAMS via Open-Meteo). Ranking page: race of 31 places (8 NRW stations from the own model + 23 CAMS cities),
+  rows move to rank per hour, play button, NO2/PM10 toggle, sqrt bar scale. Phone header got a solid strip.
+  QA: mobile LCP 1.9 s, 60 fps, axe 0, idle true.
 
 ## Open points (next sessions)
 - History mobile scroll is 46 fps (home 60): the --haze tween restyles the page on every chapter change. Try fewer animated properties.
 - 404 has no lang attribute (axe html-has-lang): needs a designed root not-found.
 - OG image missing (audit WARN), Phase 5.
 - German copy on History is unchecked by Miril.
-- Pages still to build: Ranking, Check, Tips, About & Research, FAQ, Credits, 404, globe.
-- EEA band colours and thresholds: verify from the EEA source before the ranking page.
-- Countries data (Open-Meteo / CAMS) export script.
+- Pages still to build: Check, Tips, About & Research, FAQ, Credits, 404, globe.
+- EEA band thresholds and colours in web/src/data/bands.ts are UNVERIFIED (EEA site was down 2026-12-17). Verify, then remove the TODO.

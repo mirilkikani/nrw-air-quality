@@ -85,6 +85,26 @@ export const copy = {
         label: 'NO2 yearly average',
       },
     },
+    ranking: {
+      title: 'Ranking',
+      description:
+        'Tomorrow’s NO2 and PM10 in 31 places in 8 countries, hour by hour, ranked from cleanest to most polluted.',
+      h1: 'Who breathes best tomorrow?',
+      lead: 'Press play and watch the places change position through tomorrow, hour by hour. Cleanest air on top.',
+      pollutant: 'Pollutant',
+      hour: 'Hour',
+      play: 'Play',
+      pause: 'Pause',
+      unit: 'µg/m³',
+      legend: 'Colours: European Air Quality Index bands',
+      bands: ['Good', 'Fair', 'Moderate', 'Poor', 'Very poor', 'Extremely poor'],
+      scale: 'Bar length uses a square-root scale, so small values stay visible next to big ones.',
+      own: 'own model',
+      cams: 'CAMS model',
+      source:
+        'Germany: forecast from this project’s own model for 8 NRW stations. Other countries: CAMS model values via Open-Meteo, not measurements. Model values for a city can differ from a street-level station.',
+      rankLabel: 'Ranking at',
+    },
     footer: {
       built: 'Built by Miril Kikani as a data project.',
       code: 'Code on GitHub',
@@ -166,6 +186,26 @@ export const copy = {
         partial: 'bis 16. Dezember',
         label: 'NO2 im Jahresmittel',
       },
+    },
+    ranking: {
+      title: 'Ranking',
+      description:
+        'NO2 und PM10 morgen an 31 Orten in 8 Ländern, Stunde für Stunde, von sauber bis stark belastet.',
+      h1: 'Wer atmet morgen am besten?',
+      lead: 'Drück auf Start und sieh zu, wie die Orte im Lauf des morgigen Tages die Plätze tauschen. Die sauberste Luft steht oben.',
+      pollutant: 'Schadstoff',
+      hour: 'Stunde',
+      play: 'Start',
+      pause: 'Pause',
+      unit: 'µg/m³',
+      legend: 'Farben: Bänder des Europäischen Luftqualitätsindex',
+      bands: ['Gut', 'Mäßig', 'Befriedigend', 'Schlecht', 'Sehr schlecht', 'Extrem schlecht'],
+      scale: 'Die Balkenlänge nutzt eine Wurzelskala, damit kleine Werte neben großen sichtbar bleiben.',
+      own: 'eigenes Modell',
+      cams: 'CAMS-Modell',
+      source:
+        'Deutschland: Vorhersage des eigenen Modells für 8 Stationen in NRW. Andere Länder: CAMS-Modellwerte über Open-Meteo, keine Messwerte. Modellwerte für eine Stadt können von einer Straßenstation abweichen.',
+      rankLabel: 'Rangliste um',
     },
     footer: {
       built: 'Gebaut von Miril Kikani als Datenprojekt.',

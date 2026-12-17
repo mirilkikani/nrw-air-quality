@@ -12,6 +12,7 @@ export function Header({ lang }: { lang: Lang }) {
   const items = [
     { href: `/${lang}`, label: t.nav.forecast },
     { href: `/${lang}/history`, label: t.nav.history },
+    { href: `/${lang}/ranking`, label: t.nav.ranking },
   ];
 
   return (
