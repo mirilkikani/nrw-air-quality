@@ -50,10 +50,13 @@ export function SkyHero({ lang }: { lang: Lang }) {
         <span className="sr-only">: {label} {value ?? '–'} {t.unit} at {hh}:00</span>
       </h1>
 
-      <p className="hero__value" aria-hidden="true">
-        {value === null ? '–' : value.toFixed(1).replace('.', lang === 'de' ? ',' : '.')}
-        <span className="hero__unit">{t.unit}<br />{label}</span>
-      </p>
+      <div className="hero__main">
+        <p className="hero__value" aria-hidden="true">
+          {value === null ? '–' : value.toFixed(1).replace('.', lang === 'de' ? ',' : '.')}
+          <span className="hero__unit">{t.unit}<br />{label}</span>
+        </p>
+        <SunPath series={values(s, pollutant)} max={max} hour={hour} />
+      </div>
       {value === null && <p className="hero__note">{t.noData}</p>}
 
       <div className="hero__controls" data-reveal="fade" data-intro data-delay="0.25">
@@ -97,6 +100,29 @@ export function SkyHero({ lang }: { lang: Lang }) {
 
       <p className="hero__foot">{s.name} · {hh}:00 · {t.relative}</p>
     </section>
+  );
+}
+
+// The sun's path through tomorrow: the 24 hourly values as a line, the sun on the chosen hour.
+function SunPath({ series, max, hour }: { series: (number | null)[]; max: number; hour: number }) {
+  const y = (v: number) => 8 + 84 * (1 - v / max);
+  let d = '';
+  let pen = false;
+  series.forEach((v, h) => {
+    if (v === null) { pen = false; return; }
+    d += `${pen ? 'L' : 'M'}${h} ${y(v).toFixed(2)}`;
+    pen = true;
+  });
+  const v = series[hour];
+  return (
+    <div className="curve" aria-hidden="true">
+      <svg viewBox="0 0 23 100" preserveAspectRatio="none">
+        <line x1="0" x2="23" y1="92" y2="92" className="curve__base" />
+        <path d={d} className="curve__line" />
+      </svg>
+      {v !== null && <span className="curve__sun" style={{ left: `${(hour / 23) * 100}%`, top: `${y(v)}%` }} />}
+      <span className="curve__ticks"><span>00</span><span>12</span><span>23</span></span>
+    </div>
   );
 }
 

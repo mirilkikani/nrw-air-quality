@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
+import { Finale } from '@/components/Finale';
 import { SkyHero } from '@/components/SkyHero';
 import forecast from '@/data/forecast.json';
-import { copy, isLang, site, type Lang } from '@/data/site';
+import { copy, isLang, type Lang } from '@/data/site';
 
 const num = (v: number, lang: Lang, digits = 1) => v.toFixed(digits).replace('.', lang === 'de' ? ',' : '.');
 
@@ -63,13 +64,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         <p className="facts__body" data-reveal="fade">{t.model.weak}</p>
       </section>
 
-      <footer className="finale">
-        <p className="finale__built">{t.footer.built}</p>
-        <a className="finale__link roll" href={site.github} data-text={t.footer.code}>
-          <span>{t.footer.code}</span>
-        </a>
-        <p className="finale__credits">{t.footer.credits}</p>
-      </footer>
+      <Finale lang={lang} />
     </>
   );
 }

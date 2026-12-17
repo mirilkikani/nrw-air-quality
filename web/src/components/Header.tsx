@@ -9,7 +9,10 @@ export function Header({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const other: Lang = lang === 'en' ? 'de' : 'en';
   const swapped = pathname.replace(/^\/(en|de)/, `/${other}`);
-  const items = [{ href: `/${lang}`, label: t.nav.forecast }];
+  const items = [
+    { href: `/${lang}`, label: t.nav.forecast },
+    { href: `/${lang}/history`, label: t.nav.history },
+  ];
 
   return (
     <header className="frame">
