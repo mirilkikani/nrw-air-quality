@@ -49,9 +49,13 @@ body { font-variant-numeric: tabular-nums; }
   line-height: 0.9; letter-spacing: -0.035em; margin-left: -0.04em;
   font-stretch: calc(125% - 50% * var(--haze));
 }
+.hero__main {
+  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter); align-items: end;
+}
 .hero__value {
-  grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 0.12em;
-  font-family: var(--f-display); font-weight: 800; font-size: var(--t-mega);
+  grid-column: 1 / 8; display: flex; align-items: flex-start; gap: 0.12em;
+  font-family: var(--f-display); font-weight: 800; font-size: clamp(6rem, 1rem + 18vw, 19rem);
   line-height: 0.82; letter-spacing: -0.05em; margin-left: -0.06em;
   font-stretch: calc(125% - 50% * var(--haze));
 }
@@ -59,6 +63,15 @@ body { font-variant-numeric: tabular-nums; }
   font-size: var(--t-s); font-weight: 500; letter-spacing: 0; line-height: 1.3;
   font-stretch: 100%; margin-top: 0.8em;
 }
+.curve { grid-column: 8 / -1; position: relative; aspect-ratio: 2 / 1; margin-bottom: 0.3em; }
+.curve svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.curve__base { stroke: var(--c-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.curve__line { fill: none; stroke: var(--c-fg); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.curve__sun {
+  position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--c-accent); translate: -50% -50%;
+  box-shadow: 0 0 0 calc(6px + 16px * (1 - var(--haze))) rgb(255 210 90 / 0.2);
+}
+.curve__ticks { position: absolute; left: 0; right: 0; top: 100%; display: flex; justify-content: space-between; font-size: var(--t-xs); color: var(--c-muted); padding-top: 0.5em; }
 .hero__note { grid-column: 1 / -1; font-size: var(--t-s); }
 .hero__controls { grid-column: 1 / 9; display: flex; flex-wrap: wrap; gap: calc(var(--u) * 2); align-items: end; }
 .hero__foot { grid-column: 1 / -1; font-size: var(--t-xs); color: var(--c-muted); max-width: 70ch; }
@@ -86,8 +99,8 @@ body { font-variant-numeric: tabular-nums; }
 .field--toggle label.is-on { color: #161512; }
 .field--toggle label.is-on::before { transform: none; }
 .field--toggle label:hover:not(.is-on)::before { transform: translateX(-88%); }
-.field--toggle input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-.field--toggle label:has(input:focus-visible) { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+.field--toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: transparent; border: 0; cursor: pointer; }
+.field--toggle input:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; border-radius: 0; }
 
 /* Hour slider: the sun travels along tomorrow */
 .hours { grid-column: 1 / -1; display: grid; gap: 0.6em; margin-top: calc(var(--u) * 1.5); }
@@ -112,7 +125,7 @@ body { font-variant-numeric: tabular-nums; }
   box-shadow: 0 0 0 calc(8px + 18px * (1 - var(--haze))) rgb(255 210 90 / 0.18);
 }
 .hours__range:hover::-webkit-slider-thumb { transform: scale(1.15); }
-.hours__range:focus-visible { outline: none; }
+.hours__range:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; border-radius: 0; }
 .hours__range:focus-visible::-webkit-slider-thumb { outline: 2px solid #fff; outline-offset: 4px; }
 .hours__range:focus-visible::-moz-range-thumb { outline: 2px solid #fff; outline-offset: 4px; }
 .hours__scale { display: flex; justify-content: space-between; font-size: var(--t-xs); color: var(--c-muted); }
@@ -171,6 +184,8 @@ body { font-variant-numeric: tabular-nums; }
   :root { --cols: 4; }
   .frame__nav { gap: var(--u); }
   .hero__controls { grid-column: 1 / -1; }
+  .hero__value, .curve { grid-column: 1 / -1; }
+  .curve { aspect-ratio: 4 / 1; margin: 1.2em 0 2.8em; }
   .hours__hint { display: none; }
   .quote__text { grid-column: 1 / -1; }
   .quote__meta { grid-column: 1 / -1; }
@@ -182,4 +197,55 @@ body { font-variant-numeric: tabular-nums; }
   .row__num { grid-column: 2; }
   .row__peak { grid-column: 3; }
   .facts__heading, .facts__body, .finale__built, .finale__credits { grid-column: 1 / -1; }
+}
+
+/* ---------- History: the sky diary ---------- */
+.hhero { min-height: 62svh; align-content: end; row-gap: calc(var(--u) * 2); padding-top: calc(var(--gutter) * 5); padding-bottom: calc(var(--gutter) * 2); }
+.hhero__title {
+  grid-column: 1 / -1; font-family: var(--f-display); font-weight: 800; font-size: clamp(3.5rem, 0.5rem + 14vw, 15rem);
+  line-height: 0.88; letter-spacing: -0.05em; margin-left: -0.05em; font-stretch: calc(125% - 50% * var(--haze));
+}
+.hhero__lead { grid-column: 1 / 8; font-size: var(--t-m); line-height: 1.3; max-width: 36ch; }
+
+#main > section.story { row-gap: 0; align-items: start; padding-bottom: 12vh; }
+.diary {
+  grid-column: 1 / 5; position: sticky; top: 0; height: 100svh;
+  display: grid; grid-template-rows: auto 1fr; gap: 0.6em; padding-block: calc(var(--gutter) * 4) calc(var(--gutter) * 1.5);
+}
+.diary__heads { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-left: 3.2rem; font-size: var(--t-xs); font-weight: 600; max-width: 20rem; }
+.diary__body { position: relative; min-height: 0; padding-left: 3.2rem; max-width: 23.2rem; }
+.diary__grid { display: block; width: 100%; height: 100%; outline: 1px solid var(--c-line); outline-offset: 3px; }
+.diary__years { list-style: none; padding: 0; margin: 0; position: absolute; inset: 0 auto 0 0; width: 3rem; }
+.diary__years li { position: absolute; top: calc(var(--at) * 100%); font-size: var(--t-xs); color: var(--c-muted); line-height: 1; transform: translateY(-0.1em); }
+
+.chapters { grid-column: 6 / -1; }
+.chapter { min-height: 100svh; display: grid; align-content: center; gap: calc(var(--u) * 2); padding-block: 12vh; }
+.chapter--last { min-height: 90svh; }
+.chapter__h {
+  font-family: var(--f-display); font-weight: 800; font-size: var(--t-xl); line-height: 0.95;
+  letter-spacing: -0.035em; font-stretch: 112%;
+}
+.chapter__sub { font-size: var(--t-s); font-weight: 600; color: var(--c-muted); margin-bottom: 0.4em; }
+.chapter__unit { font-size: var(--t-s); color: var(--c-muted); margin-top: -0.6em; }
+.chapter__body { font-size: var(--t-m); line-height: 1.35; max-width: 34ch; }
+.chapter__method { font-size: var(--t-xs); color: var(--c-muted); max-width: 60ch; margin-top: calc(var(--u) * 3); }
+.stats { display: flex; flex-wrap: wrap; gap: calc(var(--gutter) * 2) calc(var(--gutter) * 3); }
+.stats dt { font-size: var(--t-s); color: var(--c-muted); }
+.stats dd { font-family: var(--f-display); font-weight: 800; font-size: var(--t-xl); letter-spacing: -0.04em; line-height: 1; }
+.days { list-style: none; padding: 0; border-top: 1px solid var(--c-line); max-width: 30rem; }
+.days li { display: flex; justify-content: space-between; padding-block: 0.7em; border-bottom: 1px solid var(--c-line); font-size: var(--t-m); }
+.days b { font-weight: 800; }
+
+@media (max-width: 767px) {
+  .hhero__lead { grid-column: 1 / -1; }
+  #main > section.story { display: block; }
+  .diary {
+    position: sticky; top: 0; z-index: 2; height: auto; margin-inline: calc(var(--gutter) * -1); padding: 3.4rem var(--gutter) 0.8rem;
+    background: var(--c-bg); grid-template-rows: none; gap: 0.4em;
+  }
+  .diary__heads { display: none; }
+  .diary__body { padding-left: 0; padding-top: 1.1rem; max-width: none; height: 3.2rem; }
+  .diary__years { inset: 0 0 auto 0; width: auto; height: 1rem; }
+  .diary__years li { top: 0; left: calc(var(--at) * 100%); transform: none; }
+  .chapter { min-height: 55svh; padding-block: 8vh; }
 }

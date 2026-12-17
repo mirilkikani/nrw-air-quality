@@ -27,15 +27,15 @@ void main() {
   float aspect = uResolution.x / uResolution.y;
   vec2 p = uv * vec2(aspect, 1.0) * 1.7;
   // wind from the west: clouds drift east, slowly, all the time (the idle breath)
-  p.x -= uTime * 0.05;
+  p.x -= uTime * 0.12;
   p += (uMouse - 0.5) * 0.06;
-  float clouds = fbm(p + fbm(p * 0.6 + uTime * 0.03));
+  float clouds = fbm(p + fbm(p * 0.6 + uTime * 0.06));
   vec3 sky = mix(uClear, uSmog, uHaze);
   // thin white wisps on clean air, thick brown bands on hazy air
-  float wisps = smoothstep(0.55, 0.85, clouds) * (1.0 - uHaze) * 0.035;
-  float smog = smoothstep(0.25, 0.75, clouds) * uHaze * 0.22;
+  float wisps = smoothstep(0.5, 0.68, clouds) * (1.0 - uHaze * 0.6) * 0.14;
+  float smog = smoothstep(0.3, 0.6, clouds) * uHaze * 0.5;
   vec3 col = sky + wisps;
-  col = mix(col, uSmog * 0.78, smog);
+  col = mix(col, uSmog * 0.55, smog * 1.3);
   // the ground haze thickens near the horizon
   col = mix(col, uSmog * 0.92, (1.0 - uv.y) * uHaze * 0.35);
   col += (hash(uv * uResolution + fract(uTime)) - 0.5) * 0.02;
@@ -67,5 +67,6 @@ function apply() {
 /** Move the sky to a new haze level: drift, never cut. */
 export function setHaze(value: number, immediate = false) {
   const v = Math.min(1, Math.max(0, value));
-  gsap.to(state, { haze: v, duration: immediate ? 0 : 1.1, ease: 'sine.inOut', overwrite: true, onUpdate: apply });
+  const still = immediate || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gsap.to(state, { haze: v, duration: still ? 0 : 1.1, ease: 'sine.inOut', overwrite: true, onUpdate: apply });
 }
