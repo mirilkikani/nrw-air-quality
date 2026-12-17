@@ -5,3 +5,4 @@ dbt-core>=1.11,<2
 dbt-duckdb
 scikit-learn
 joblib
+streamlit
