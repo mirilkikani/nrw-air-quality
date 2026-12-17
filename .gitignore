@@ -7,7 +7,7 @@ __pycache__/
 .pytest_cache/
 
 # data (downloaded again by the scripts)
-data/
+/data/
 *.duckdb
 
 # dbt

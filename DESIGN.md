@@ -168,10 +168,17 @@ AQI gauges, Inter, a blue-purple gradient, a Leaflet map. Changed:
   1.1 s, desktop 0.8 s, CLS 0, no axe serious issues, no overflow.
 - Changed palette for AA contrast: clear #285fae, smog #6f665a.
 
+- 2026-12-17: Session 2. Home: sun-path curve fills the right half, stronger cloud drift (idleMotion now true),
+  radio and slider focus rings fixed. New page History: sticky sky diary (one canvas, 155 weeks, NO2 left and
+  PM10 right), 5 chapters that light their weeks and move the sky (winters, Sundays, New Year, worst days,
+  trend). Data: src/export_history.py -> web/src/data/history.json. Mobile LCP 0.9 s, axe 0, idle motion true.
+  Diary was 310 DOM cells at first: 33 fps on the throttled phone. Canvas: 46 fps, worst frame 100 ms.
+
 ## Open points (next sessions)
-- idleMotion is still false in the checker: the cloud drift is too subtle at full haze.
-- Radio inputs: focus ring is on the label; checker flags the hidden input.
-- Hero on desktop leaves the right half empty: compose it (sun path or station mini-map).
-- Pages still to build: History, Ranking, Check, Tips, About & Research, FAQ, Credits, 404, globe.
+- History mobile scroll is 46 fps (home 60): the --haze tween restyles the page on every chapter change. Try fewer animated properties.
+- 404 has no lang attribute (axe html-has-lang): needs a designed root not-found.
+- OG image missing (audit WARN), Phase 5.
+- German copy on History is unchecked by Miril.
+- Pages still to build: Ranking, Check, Tips, About & Research, FAQ, Credits, 404, globe.
 - EEA band colours and thresholds: verify from the EEA source before the ranking page.
 - Countries data (Open-Meteo / CAMS) export script.
