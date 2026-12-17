@@ -28,7 +28,7 @@ def test_predictions(table):
         model = joblib.load(DATA / f"model_{pollutant}.joblib")
         test["predicted"] = model.predict(test[FEATURES])
         test["error_model"] = (test["predicted"] - test["ugm3"]).abs()
-        test["error_baseline"] = (test["lag_24h"] - test["ugm3"]).abs()
+        test["error_baseline"] = (test["lag_48h"] - test["ugm3"]).abs()
         parts.append(test)
     return pd.concat(parts, ignore_index=True)
 
@@ -40,14 +40,14 @@ def error_by(predictions, column):
         .agg(
             test_hours=("ugm3", "size"),
             average_ugm3=("ugm3", "mean"),
-            mae_same_as_yesterday=("error_baseline", "mean"),
+            mae_same_as_2_days_earlier=("error_baseline", "mean"),
             mae_model=("error_model", "mean"),
         )
         .reset_index()
         .sort_values(["pollutant", "mae_model"], ascending=[True, False])
     )
     return result.round(
-        {"average_ugm3": 2, "mae_same_as_yesterday": 2, "mae_model": 2}
+        {"average_ugm3": 2, "mae_same_as_2_days_earlier": 2, "mae_model": 2}
     )
 
 
@@ -60,7 +60,7 @@ def error_per_hour(predictions):
         values=["error_baseline", "error_model"],
         aggfunc="mean",
     )
-    names = {"error_baseline": "same_as_yesterday", "error_model": "model"}
+    names = {"error_baseline": "same_as_2_days_earlier", "error_model": "model"}
     result.columns = [f"{pollutant}_{names[kind]}" for kind, pollutant in result.columns]
     return result[sorted(result.columns)].round(2).reset_index()
 
