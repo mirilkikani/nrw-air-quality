@@ -1,6 +1,7 @@
 """Two simple forecasts that every model has to beat.
 
-- same_as_yesterday: the value 24 hours earlier
+- same_as_2_days_earlier: the value 48 hours earlier (the last full day
+  we know when we forecast tomorrow)
 - same_as_last_week: the value 168 hours earlier
 
 Scored on the test period with MAE (mean absolute error, in µg/m³).
@@ -19,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "air.duckdb"
 REPORT = ROOT / "docs" / "results_baselines.md"
 TEST_START = pd.Timestamp("2025-12-01")  # everything before is for training
-LAGS = {"same_as_yesterday": 24, "same_as_last_week": 168}
+LAGS = {"same_as_2_days_earlier": 48, "same_as_last_week": 168}
 
 
 def add_lags(air):

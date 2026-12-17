@@ -1,9 +1,10 @@
 """Train one model per pollutant that forecasts each hour of tomorrow.
 
-Rule: at forecast time we only know pollution up to 24 hours earlier.
+Rule: the forecast for all of tomorrow is made today, when pollution is
+known up to yesterday. So the newest value we may use is 48 hours old.
 Inputs (features):
-- pollution: value 24 h earlier, value 168 h earlier, average of the
-  24 hours that end 24 h earlier
+- pollution: value 48 h earlier, value 168 h earlier, average of the
+  24 hours that end 48 h earlier
 - weather at the target hour (Open-Meteo archived forecast)
 - calendar: hour, weekday, month; station
 
@@ -39,7 +40,7 @@ WEATHER = [
     "wind_v",
 ]
 FEATURES = (
-    ["lag_24h", "lag_168h", "mean_24h_before"]
+    ["lag_48h", "lag_168h", "mean_24h_before"]
     + WEATHER
     + ["hour", "weekday", "month", "station_id"]
 )
@@ -53,10 +54,10 @@ def pollution_features(air):
         hours = pd.date_range(series.index.min(), series.index.max(), freq="h")
         series = series.reindex(hours)
         frame = pd.DataFrame({"ugm3": series})
-        frame["lag_24h"] = series.shift(24)
+        frame["lag_48h"] = series.shift(48)
         frame["lag_168h"] = series.shift(168)
         frame["mean_24h_before"] = (
-            series.rolling(24, min_periods=12).mean().shift(24)
+            series.rolling(24, min_periods=12).mean().shift(48)
         )
         frame["station_code"] = station
         frame["pollutant"] = pollutant
@@ -83,7 +84,7 @@ def build_table(con):
     rows = pollution_features(air)
     rows = add_weather_and_calendar(rows, weather, air["station_code"].unique())
     # keep hours with a real value and the same inputs the baselines need
-    return rows.dropna(subset=["ugm3", "lag_24h", "lag_168h"])
+    return rows.dropna(subset=["ugm3", "lag_48h", "lag_168h"])
 
 
 def mae(a, b):
@@ -108,14 +109,14 @@ def main():
         joblib.dump(model, DATA / f"model_{pollutant}.joblib")
 
         predicted = model.predict(test[FEATURES])
-        baseline = mae(test["lag_24h"], test["ugm3"])
+        baseline = mae(test["lag_48h"], test["ugm3"])
         result = mae(predicted, test["ugm3"])
         results.append(
             {
                 "pollutant": pollutant,
                 "train_hours": len(train),
                 "test_hours": len(test),
-                "mae_same_as_yesterday": baseline,
+                "mae_same_as_2_days_earlier": baseline,
                 "mae_model": result,
                 "improvement_pct": round(100 * (baseline - result) / baseline, 1),
             }
