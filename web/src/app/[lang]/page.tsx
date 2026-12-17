@@ -1,0 +1,75 @@
+import { notFound } from 'next/navigation';
+import { SkyHero } from '@/components/SkyHero';
+import forecast from '@/data/forecast.json';
+import { copy, isLang, site, type Lang } from '@/data/site';
+
+const num = (v: number, lang: Lang, digits = 1) => v.toFixed(digits).replace('.', lang === 'de' ? ',' : '.');
+
+// Tomorrow's NO2 per station, cleanest first (real forecast values).
+function ranking() {
+  const max = Math.max(...forecast.stations.flatMap((s) => s.no2));
+  return forecast.stations
+    .map((s) => {
+      const avg = s.no2.reduce((a, b) => a + b, 0) / s.no2.length;
+      const peak = s.no2.indexOf(Math.max(...s.no2));
+      return { name: s.name, code: s.code, avg, peak, haze: avg / max };
+    })
+    .sort((a, b) => a.avg - b.avg);
+}
+
+export default async function Home({ params }: PageProps<'/[lang]'>) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const t = copy[lang];
+  const rows = ranking();
+
+  return (
+    <>
+      <SkyHero lang={lang} />
+
+      <section className="quote" aria-labelledby="quote-h">
+        <h2 id="quote-h" className="quote__text" data-split="lines">{t.quote.text}</h2>
+        <p className="quote__meta" data-reveal="fade">
+          <span lang={lang === 'en' ? 'de' : 'en'}>{t.quote.original}</span>
+          <br />
+          {t.quote.source}
+        </p>
+        <p className="quote__answer" data-split="lines">{t.quote.answer}</p>
+      </section>
+
+      <section className="list" aria-labelledby="list-h">
+        <h2 id="list-h" className="list__heading" data-split="lines">{t.list.heading}</h2>
+        <ol className="list__rows">
+          {rows.map((r, i) => (
+            <li key={r.code} className="row" data-reveal="up" data-delay={String(i * 0.04)}>
+              <span className="row__swatch" aria-hidden="true" style={{ '--h': r.haze } as React.CSSProperties} />
+              <span className="row__name">{r.name}</span>
+              <span className="row__num">
+                {num(r.avg, lang)} <small>µg/m³ NO2 · {t.list.average}</small>
+              </span>
+              <span className="row__peak">{t.list.peak} {String(r.peak).padStart(2, '0')}:00</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="facts" aria-labelledby="facts-h">
+        <h2 id="facts-h" className="facts__heading" data-split="lines">{t.model.heading}</h2>
+        <dl className="facts__grid" data-reveal="up">
+          <div><dt>NO2</dt><dd>{num(7.08, lang, 2)}</dd></div>
+          <div><dt>PM10</dt><dd>{num(6.07, lang, 2)}</dd></div>
+        </dl>
+        <p className="facts__body" data-reveal="fade">{t.model.body}</p>
+        <p className="facts__body" data-reveal="fade">{t.model.weak}</p>
+      </section>
+
+      <footer className="finale">
+        <p className="finale__built">{t.footer.built}</p>
+        <a className="finale__link roll" href={site.github} data-text={t.footer.code}>
+          <span>{t.footer.code}</span>
+        </a>
+        <p className="finale__credits">{t.footer.credits}</p>
+      </footer>
+    </>
+  );
+}
