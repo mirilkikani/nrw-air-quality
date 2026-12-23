@@ -39,7 +39,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           <br />
           {t.quote.source}
         </p>
-        <p className="quote__answer" data-split="lines">{t.quote.answer}</p>
+        <p className="quote__answer" data-reveal="fade">{t.quote.answer}</p>
       </section>
 
       <section className="list" aria-labelledby="list-h">
