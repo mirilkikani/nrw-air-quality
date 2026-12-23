@@ -72,8 +72,13 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Curtain (page transitions) */
 #curtain { position: fixed; inset: 0; z-index: var(--z-curtain); pointer-events: none; visibility: hidden; overflow: hidden; }
-/* No CSS transform here: GSAP owns it (CSS translate + yPercent would stack). #curtain visibility hides it. */
-.curtain__panel { position: absolute; inset: 0; background: var(--c-curtain); }
+/* One bar per hour of tomorrow, coloured by the forecast (--h 0 clean, 1 worst). No CSS transform here: GSAP owns it.
+   #curtain visibility hides the bars; they overlap by 1 px so no gap shows between them. */
+.curtain__bars { position: absolute; inset: 0; display: flex; }
+.curtain__bars i {
+  flex: 1; margin-right: -1px;
+  background: color-mix(in oklab, color-mix(in oklab, var(--c-clear), var(--c-smog) calc(var(--h) * 100%)), var(--c-curtain) 45%);
+}
 
 /* Cursor follower: decorative, never replaces the native cursor */
 #cursor {
