@@ -1,10 +1,13 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Finale } from '@/components/Finale';
 import { Globe } from '@/components/Globe';
+import { Pipeline } from '@/components/Pipeline';
 import { SkyHero } from '@/components/SkyHero';
 import forecast from '@/data/forecast.json';
 import { globeCountries } from '@/data/globe';
-import { copy, isLang, type Lang } from '@/data/site';
+import { pages } from '@/data/pages';
+import { copy, isLang, site, type Lang } from '@/data/site';
 
 const num = (v: number, lang: Lang, digits = 1) => v.toFixed(digits).replace('.', lang === 'de' ? ',' : '.');
 
@@ -24,6 +27,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = copy[lang];
+  const { pipe, hire } = pages[lang].home;
   const rows = ranking();
   const names = new Intl.DisplayNames([lang], { type: 'region' });
   const places = globeCountries().map((c) => ({ ...c, name: names.of(c.code) ?? c.code }));
@@ -72,6 +76,25 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         </dl>
         <p className="facts__body" data-reveal="fade">{t.model.body}</p>
         <p className="facts__body" data-reveal="fade">{t.model.weak}</p>
+      </section>
+
+      <Pipeline heading={pipe.h} steps={pipe.steps} />
+
+      <section className="hire" id="hire" aria-labelledby="hire-h">
+        <h2 id="hire-h" className="hire__heading" data-split="lines">{hire.h}</h2>
+        <div className="hire__side">
+          <p className="hire__lead" data-reveal="fade">{hire.lead}</p>
+          <p className="hire__links" data-reveal="up">
+            <a className="btn btn--fill" href={site.linkedin} rel="noopener"><span>{hire.linkedin}</span></a>
+            <a className="btn" href={site.github} rel="noopener"><span>{hire.code}</span></a>
+            <Link className="btn" href={`/${lang}/about`}><span>{hire.about}</span></Link>
+          </p>
+        </div>
+        <dl className="hire__proof">
+          {hire.proof.map((p) => (
+            <div key={p.h} data-reveal="up"><dt>{p.h}</dt><dd>{p.b}</dd></div>
+          ))}
+        </dl>
       </section>
 
       <Finale lang={lang} />
