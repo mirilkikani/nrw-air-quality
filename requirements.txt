@@ -6,3 +6,4 @@ dbt-duckdb
 scikit-learn
 joblib
 streamlit
+pytest
