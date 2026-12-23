@@ -201,15 +201,25 @@ AQI gauges, Inter, a blue-purple gradient, a Leaflet map. Changed:
   on home is three inputs with the same label, not a keyboard trap. Home phone fps in --crawl was 36 (load noise);
   solo runs: 60 fps, LCP 1.4-1.7 s.
 
+- 2026-12-23: Session 5. UBA tips page read in full (updated 2 Dec 2026) and re-worded into 7 tips; Tips, About &
+  Research, Questions (FAQ, details elements + FAQPage JSON-LD), Credits (Natural Earth, Open-Meteo, CAMS, UBA, EEA,
+  Archivo, tools). All copy in web/src/data/pages.ts. Designed 404 = app/global-not-found.tsx (experimental flag
+  `globalNotFound` in next.config.ts), has html lang="en" and a German line. OG image = app/[lang]/opengraph-image.tsx
+  (sky gradient, Brandt line, sun). Nav has About; footer links Tips, About, Questions, Credits. QA (Edge, 390 and 1440):
+  axe 0 findings on 11 pages, no horizontal overflow, 404 has lang. Bugs found: data-split on a <p> adds aria-label
+  (axe serious) so the home answer paragraph now uses data-reveal; two landmarks with the same name (section
+  aria-label equal to the h1); 404 headline at mega size overflowed a phone; six nav items wrapped "NRW Air" on 390 px.
+  Playwright's own Chromium is not installed here: the QA script uses channel 'msedge'.
+
 ## Open points (next sessions)
-- Credits page must name Natural Earth (public domain, credit optional but nice) for the globe land mask.
+- Deploy on Vercel (Miril signs up), then set the real URL in web/src/data/site.ts (placeholder nrw-air.vercel.app).
+- Replace the placeholder contact: About links only GitHub. Add LinkedIn/XING if wanted.
+- Miril reads the new German copy: Tips, About, FAQ, Credits, 404 (pages.ts), plus Globe, Check, band names.
+- Ranking page still has a section aria-label equal to its h1 (same landmark warning, not flagged by axe yet).
 - Still SVG globe (no WebGL / reduced motion) has no continents; could draw the land mask outline once in SVG.
 - Header (fixed) overlaps the station rows on desktop while scrolling (seen in the reduced-motion shot): step aside on scroll down.
 - History mobile scroll is 46 fps (home 60): the --haze tween restyles the page on every chapter change. Try fewer animated properties.
-- 404 has no lang attribute (axe html-has-lang): needs a designed root not-found.
-- OG image missing (audit WARN), Phase 5.
 - German copy on History is unchecked by Miril.
-- Pages still to build: Tips (review UBA tips first), About & Research, FAQ, Credits, designed 404 (with lang).
 - Refresh check.json daily: add `python src/export_check.py` after train_model/forecast in the run order (repo CLAUDE.md is Miril's file; he adds it).
 - German band names ("Mäßig", "Befriedigend") and the new Check/Globe German copy are unchecked by Miril.
 - EEA colours in web/src/data/bands.ts are UNVERIFIED (limits match two summaries; the EEA page itself was 503 on 2026-12-17 and 2026-12-22). Read the page when it is back, swap in its colours.
