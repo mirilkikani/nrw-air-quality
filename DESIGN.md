@@ -97,7 +97,8 @@ Index bands (EEA). Exact hex values to be verified against the EEA source before
 One family, two personalities. Covers German umlauts and every city name in the brief.
 
 Scale (tokens): mega clamp(4rem, 1.2rem + 14vw, 16rem) for the hero number; xl, l, m, body,
-s, xs as in typography.md.
+s, xs as in typography.md. Page titles (h1) use --t-title: 36 px phone to 64 px desktop. Section headings use --t-l (max 48 px),
+so a chapter is never bigger than its page title. Only the hero number and the pipeline layers stay huge.
 
 ### Grid & rhythm
 - 12 columns, gutter = outer margin = clamp(16px, 2vw, 32px). Phone: 4 columns.
@@ -115,7 +116,8 @@ Radius 0 everywhere. The only round thing is the sun (current-hour marker).
 - Drift in like haze: elements enter from opacity 0 with a small upward drift and a clip that
   opens like clearing cloud. No blur filters (too slow on phones).
 - Primary hovers: a sun-coloured line draws in under the label from the left and leaves to the right; fills rise from the bottom. Nothing slides sideways (judged old on 2026-12-23).
-- Page transition: the coal curtain rises from the ground over the page and lifts away upward (clip-path wipe), the new page clears behind it.
+- Page transition: tomorrow as a bar chart. 24 bars, one per hour, coloured by the NRW mean NO2 forecast (clear to smog, darkened), rise
+  from the ground one after the other and lift away upward. The coal curtain colour is now only mixed into the bars.
 - Reduced motion: no shader, no drift, no smooth scroll. The sky is a flat colour set for the
   current hour; all content visible.
 
@@ -235,9 +237,14 @@ AQI gauges, Inter, a blue-purple gradient, a Leaflet map. Changed:
   Last forecast from the visitor's clock. Exports handle 23 and 25 hour days. "15 tests" was wrong: dbt runs 11 tests
   (15 counts the 4 models). Vercel Hobby blocks commits by other authors on private repos, so the repo must be public.
 
+- 2026-12-23: Type and transition, after Miril's review. Page titles were 10vw (up to 176 px) and the hire heading up to 120 px:
+  now --t-title and --t-l. Chapter headings on History went down too, or they would be bigger than the title. Page heads are
+  shorter (46svh), so the data shows on the first screen. New 24-bar page transition (see Motion language). Real address in
+  site.ts: nrw-air-quality.vercel.app; the old placeholder was a 404 and sat in every canonical link. Header menu was cut off
+  at 320 px, it now wraps. QA: 8 pages x 2 languages x 3 widths, axe 0 serious, transitions, language switch, back, reduced motion.
+
 ## Open points (next sessions)
 - Known lint error: set-state-in-effect in RankingRace.tsx:50 (older code, works).
-- Deploy on Vercel (Miril signs up), then set the real URL in web/src/data/site.ts (placeholder nrw-air.vercel.app).
 - Miril reads the new German copy: Tips, About, FAQ, Credits, 404 (pages.ts), plus Globe, Check, band names.
 - Still SVG globe (no WebGL / reduced motion) has no continents; could draw the land mask outline once in SVG.
 - History mobile scroll is 46 fps (home 60): the --haze tween restyles the page on every chapter change. Try fewer animated properties.
