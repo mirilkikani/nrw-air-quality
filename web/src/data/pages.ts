@@ -58,7 +58,7 @@ const en = {
       h: 'How the forecast works',
       steps: [
         { h: '1. Download', b: 'Hourly NO2 and PM10 from 8 stations of the Umweltbundesamt, and hourly weather from Open-Meteo. From 1 January 2024.' },
-        { h: '2. Clean and check', b: 'The data goes into a DuckDB database. dbt builds the clean tables and runs 15 tests on them. A quality report lists gaps and odd values.' },
+        { h: '2. Clean and check', b: 'The data goes into a DuckDB database. dbt builds the clean tables and runs 11 tests on them. A quality report lists gaps and odd values.' },
         { h: '3. Train', b: 'A gradient boosting model (scikit-learn) learns from past pollution, weather and the calendar, one model per pollutant.' },
         { h: '4. Forecast', b: 'Every day it forecasts the 24 hours of tomorrow. It only uses measurements that are at least 48 hours old, because that is all that is really known when you forecast tomorrow.' },
       ] as Item[],
@@ -124,7 +124,7 @@ const en = {
       steps: [
         { h: 'Collect', n: '8 stations', b: 'Hourly NO2 and PM10 from the Umweltbundesamt, hourly weather from Open-Meteo, since January 2024.' },
         { h: 'Store', n: 'DuckDB', b: 'One database file, small enough for a laptop with 8 GB of memory.' },
-        { h: 'Check', n: '15 tests', b: 'dbt builds the clean tables and tests them. A report lists every gap.' },
+        { h: 'Check', n: '11 tests', b: 'dbt builds the clean tables and tests them. A report lists every gap.' },
         { h: 'Learn', n: '−39% error', b: 'Gradient boosting, one model per pollutant. NO2 misses 39% less than “same as two days earlier”, PM10 30% less.' },
         { h: 'Publish', n: '2 languages', b: 'The results become small JSON files. This site reads them and draws the sky.' },
       ],
@@ -133,7 +133,7 @@ const en = {
       h: 'Looking for a working student role or internship in data.',
       lead: 'I am Miril Kikani. I like the whole path: finding the data, cleaning it, modelling it, and showing it so people understand it. Anywhere in Germany, hybrid or remote.',
       proof: [
-        { h: 'Data engineering', b: 'Python, SQL, DuckDB, dbt with 15 tests.' },
+        { h: 'Data engineering', b: 'Python, SQL, DuckDB, dbt with 11 tests.' },
         { h: 'Modelling', b: 'scikit-learn, tested on more than 62,000 hours the model never saw.' },
         { h: 'Honesty', b: 'I found a data leak in my own model, fixed it, and published the worse, true numbers.' },
       ],
@@ -189,7 +189,7 @@ const de: typeof en = {
       h: 'Wie die Vorhersage funktioniert',
       steps: [
         { h: '1. Herunterladen', b: 'Stündliches NO2 und PM10 von 8 Stationen des Umweltbundesamts und stündliches Wetter von Open-Meteo. Ab dem 1. Januar 2024.' },
-        { h: '2. Säubern und prüfen', b: 'Die Daten kommen in eine DuckDB-Datenbank. dbt baut die sauberen Tabellen und lässt 15 Tests darüber laufen. Ein Qualitätsbericht listet Lücken und seltsame Werte.' },
+        { h: '2. Säubern und prüfen', b: 'Die Daten kommen in eine DuckDB-Datenbank. dbt baut die sauberen Tabellen und lässt 11 Tests darüber laufen. Ein Qualitätsbericht listet Lücken und seltsame Werte.' },
         { h: '3. Trainieren', b: 'Ein Gradient-Boosting-Modell (scikit-learn) lernt aus früherer Belastung, Wetter und Kalender, ein Modell pro Schadstoff.' },
         { h: '4. Vorhersagen', b: 'Jeden Tag sagt es die 24 Stunden von morgen voraus. Es nutzt nur Messwerte, die mindestens 48 Stunden alt sind, weil nur das beim Vorhersagen von morgen wirklich bekannt ist.' },
       ],
@@ -255,7 +255,7 @@ const de: typeof en = {
       steps: [
         { h: 'Sammeln', n: '8 Stationen', b: 'Stündliches NO2 und PM10 vom Umweltbundesamt, stündliches Wetter von Open-Meteo, seit Januar 2024.' },
         { h: 'Speichern', n: 'DuckDB', b: 'Eine Datenbankdatei, klein genug für einen Laptop mit 8 GB Arbeitsspeicher.' },
-        { h: 'Prüfen', n: '15 Tests', b: 'dbt baut die sauberen Tabellen und testet sie. Ein Bericht listet jede Lücke.' },
+        { h: 'Prüfen', n: '11 Tests', b: 'dbt baut die sauberen Tabellen und testet sie. Ein Bericht listet jede Lücke.' },
         { h: 'Lernen', n: '−39 % Fehler', b: 'Gradient Boosting, ein Modell pro Schadstoff. NO2 liegt 39 % weniger daneben als „wie vor zwei Tagen“, PM10 30 % weniger.' },
         { h: 'Zeigen', n: '2 Sprachen', b: 'Die Ergebnisse werden zu kleinen JSON-Dateien. Diese Seite liest sie und malt den Himmel.' },
       ],
@@ -264,7 +264,7 @@ const de: typeof en = {
       h: 'Auf der Suche nach einer Werkstudentenstelle oder einem Praktikum im Bereich Daten.',
       lead: 'Ich bin Miril Kikani. Mich interessiert der ganze Weg: Daten finden, säubern, modellieren und so zeigen, dass man sie versteht. Deutschlandweit, hybrid oder remote.',
       proof: [
-        { h: 'Data Engineering', b: 'Python, SQL, DuckDB, dbt mit 15 Tests.' },
+        { h: 'Data Engineering', b: 'Python, SQL, DuckDB, dbt mit 11 Tests.' },
         { h: 'Modellierung', b: 'scikit-learn, getestet an mehr als 62.000 Stunden, die das Modell nie gesehen hat.' },
         { h: 'Ehrlichkeit', b: 'Ich habe ein Datenleck im eigenen Modell gefunden, behoben und die schlechteren, wahren Zahlen veröffentlicht.' },
       ],

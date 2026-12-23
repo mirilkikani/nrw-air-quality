@@ -76,12 +76,16 @@ def main():
     for country, name, lat, lon in CITIES:
         hourly = fetch(session, lat, lon)["hourly"]
         rows = [i for i, t in enumerate(hourly["time"]) if t.startswith(day)]
-        if len(rows) != 24:
+        if len(rows) < 23:  # 23 is a full day when the clocks go forward
             print(f"  skip {name}: {len(rows)} hours for {day}")
             continue
 
         def pick(key):
-            return [None if hourly[key][i] is None else round(hourly[key][i], 1) for i in rows]
+            by_hour = {}
+            for i in rows:  # one value per clock hour, also on clock-change days
+                by_hour.setdefault(int(hourly["time"][i][11:13]), hourly[key][i])
+            values = [by_hour.get(h) for h in range(24)]
+            return [None if v is None else round(v, 1) for v in values]
 
         cities.append(
             {"country": country, "name": name, "lat": lat, "lon": lon,

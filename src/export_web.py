@@ -24,7 +24,8 @@ def main():
     ):
         entry = {"code": code, "name": name, "lat": lat, "lon": lon}
         for pollutant in ["NO2", "PM10"]:
-            values = part[part["pollutant"] == pollutant].set_index("hour")["forecast_ugm3"]
+            # clock-change days have 23 or 25 hours: first value per clock hour
+            values = part[part["pollutant"] == pollutant].groupby("hour")["forecast_ugm3"].first()
             entry[pollutant.lower()] = [
                 None if pd.isna(values.get(h)) else float(values[h]) for h in range(24)
             ]
