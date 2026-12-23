@@ -20,6 +20,8 @@ export const copy = {
     langSwitch: 'Deutsch',
     hero: {
       label: 'Tomorrow',
+      labelToday: 'Today',
+      labelOld: 'Last forecast',
       station: 'Station',
       pollutant: 'Pollutant',
       hour: 'Hour',
@@ -65,7 +67,7 @@ export const copy = {
       description:
         'Three years of NO2 and PM10 in North Rhine-Westphalia as a sky diary: one row per week, coloured by how hazy the air was.',
       h1: 'Three years of sky',
-      lead: 'Every row is one week of air over NRW, from January 2024 to December 2026. Light rows are clean weeks. Dark brown rows are hazy ones.',
+      lead: 'Every row is one week of air over NRW, from January 2024 to {to}. Light rows are clean weeks. Dark brown rows are hazy ones.',
       diaryLabel: 'Sky diary, one row per week. Left column NO2, right column PM10.',
       no2: 'NO2',
       pm10: 'PM10',
@@ -97,7 +99,7 @@ export const copy = {
       trend: {
         h: 'Is it getting bluer?',
         body: 'Not clearly. Three years are too short to call a trend, and the weather moves these numbers more than any year-to-year change.',
-        partial: 'until 16 December',
+        partial: 'until {to}',
         label: 'NO2 yearly average',
       },
     },
@@ -144,7 +146,7 @@ export const copy = {
       better: 'On this day the model was closer than its usual miss of {x} µg/m³.',
       worse: 'On this day the model missed by more than its usual {x} µg/m³.',
       tableCaption: 'Forecast and measured values by hour',
-      note: 'These 7 days are after the training period. The check uses the recorded weather of that day, not a weather forecast, so it is a little kinder than real life. Quiet winter days are also easier than average.',
+      note: 'These 7 days are after the training period. The check uses the recorded weather of that day, not a weather forecast, so it is a little kinder than real life. Quiet days are also easier than average.',
     },
     footer: {
       built: 'Designed and built by Miril Kikani. A data analytics project, from raw measurements to tomorrow’s forecast.',
@@ -162,6 +164,8 @@ export const copy = {
     langSwitch: 'English',
     hero: {
       label: 'Morgen',
+      labelToday: 'Heute',
+      labelOld: 'Letzte Vorhersage',
       station: 'Station',
       pollutant: 'Schadstoff',
       hour: 'Stunde',
@@ -207,7 +211,7 @@ export const copy = {
       description:
         'Drei Jahre NO2 und PM10 in Nordrhein-Westfalen als Himmelstagebuch: eine Zeile pro Woche, gefärbt nach der Luftqualität.',
       h1: 'Drei Jahre Himmel',
-      lead: 'Jede Zeile ist eine Woche Luft über NRW, von Januar 2024 bis Dezember 2026. Helle Zeilen sind saubere Wochen. Dunkelbraune Zeilen sind dunstige.',
+      lead: 'Jede Zeile ist eine Woche Luft über NRW, von Januar 2024 bis {to}. Helle Zeilen sind saubere Wochen. Dunkelbraune Zeilen sind dunstige.',
       diaryLabel: 'Himmelstagebuch, eine Zeile pro Woche. Linke Spalte NO2, rechte Spalte PM10.',
       no2: 'NO2',
       pm10: 'PM10',
@@ -239,7 +243,7 @@ export const copy = {
       trend: {
         h: 'Wird es blauer?',
         body: 'Nicht klar erkennbar. Drei Jahre sind zu kurz für einen Trend, und das Wetter bewegt diese Zahlen stärker als jede Veränderung von Jahr zu Jahr.',
-        partial: 'bis 16. Dezember',
+        partial: 'bis {to}',
         label: 'NO2 im Jahresmittel',
       },
     },
@@ -286,7 +290,7 @@ export const copy = {
       better: 'An diesem Tag lag das Modell näher dran als sein üblicher Fehler von {x} µg/m³.',
       worse: 'An diesem Tag lag das Modell weiter daneben als sein üblicher Fehler von {x} µg/m³.',
       tableCaption: 'Vorhersage und Messwerte nach Stunde',
-      note: 'Diese 7 Tage liegen nach der Trainingszeit. Der Check nutzt das gemessene Wetter des Tages, keine Wettervorhersage, und ist deshalb etwas milder als die Wirklichkeit. Ruhige Wintertage sind außerdem leichter als der Durchschnitt.',
+      note: 'Diese 7 Tage liegen nach der Trainingszeit. Der Check nutzt das gemessene Wetter des Tages, keine Wettervorhersage, und ist deshalb etwas milder als die Wirklichkeit. Ruhige Tage sind außerdem leichter als der Durchschnitt.',
     },
     footer: {
       built: 'Entworfen und entwickelt von Miril Kikani. Ein Data-Analytics-Projekt, von den Rohmessungen bis zur Vorhersage für morgen.',

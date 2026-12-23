@@ -10,6 +10,9 @@ const day = (iso: string, lang: Lang) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
   });
+const locale = (lang: Lang) => (lang === 'de' ? 'de-DE' : 'en-GB');
+const dayMonth = (iso: string, lang: Lang) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale(lang), { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const monthYear = (iso: string, lang: Lang) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale(lang), { month: 'long', year: 'numeric', timeZone: 'UTC' });
 // Sky level for a chapter: its NO2 value against the worst day, stretched so the chapters differ visibly.
 const hazeOf = (no2: number) => Math.min(1, (no2 / worstNo2Max) * 1.4);
 
@@ -42,7 +45,7 @@ export default async function HistoryPage({ params }: PageProps<'/[lang]/history
     <>
       <section className="hhero" aria-labelledby="hh">
         <h1 id="hh" className="hhero__title" data-split="lines" data-intro>{t.h1}</h1>
-        <p className="hhero__lead">{t.lead}</p>
+        <p className="hhero__lead">{t.lead.replace('{to}', monthYear(history.to, lang))}</p>
       </section>
 
       <HistoryStory
@@ -102,7 +105,7 @@ export default async function HistoryPage({ params }: PageProps<'/[lang]/history
           <h2 className="chapter__h" data-split="lines">{t.trend.h}</h2>
           <dl className="stats" data-reveal="up">
             {yearMeans.map((y) => (
-              <div key={y.year}><dt>{y.year}{y.year === 2026 ? ` (${t.trend.partial})` : ''}</dt><dd>{num(y.no2, lang)}</dd></div>
+              <div key={y.year}><dt>{y.year}{y.partial ? ` (${t.trend.partial.replace('{to}', dayMonth(history.to, lang))})` : ''}</dt><dd>{num(y.no2, lang)}</dd></div>
             ))}
           </dl>
           <p className="chapter__unit">{u} {t.trend.label}</p>
