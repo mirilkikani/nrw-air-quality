@@ -13,6 +13,7 @@ export function Engine({ setup }: { setup?: () => void }) {
   const pathname = usePathname();
   const mode = useRef<'idle' | 'push' | 'pop'>('idle');
   const first = useRef(true);
+  const watchdog = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { boot(setup); }, []);
@@ -31,6 +32,12 @@ export function Engine({ setup }: { setup?: () => void }) {
       router.prefetch(href);
       await leave();
       cleanup();
+      // Safety net: if the new page never arrives (slow or failed fetch), uncover the old one and give scroll and links back.
+      watchdog.current = setTimeout(() => {
+        if (mode.current !== 'push') return;
+        mode.current = 'idle';
+        enter({ transition: true, scrollTop: false });
+      }, 5000);
       router.push(href, { scroll: false });
     };
     const onPop = () => { mode.current = 'pop'; cleanup(); };
@@ -44,6 +51,7 @@ export function Engine({ setup }: { setup?: () => void }) {
 
   useEffect(() => {
     if (first.current) { first.current = false; return; }
+    if (watchdog.current) clearTimeout(watchdog.current);
     const pop = mode.current === 'pop';
     mode.current = 'idle';
     enter({ transition: !pop, scrollTop: !pop });

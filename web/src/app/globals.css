@@ -8,18 +8,15 @@ body { font-variant-numeric: tabular-nums; }
 ::selection { background: var(--c-accent); color: #161512; }
 :focus-visible { outline-color: var(--c-accent); }
 
-/* ---------- Hover: the label is pushed out by the wind and returns from the west ---------- */
-.roll { position: relative; display: inline-block; overflow: clip; vertical-align: bottom; }
-.roll > span { display: inline-block; transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+/* ---------- Hover ---------- */
+/* Links: a sun-coloured line draws in under the label, and leaves the other way. No sideways sliding. */
+.roll { position: relative; display: inline-block; vertical-align: bottom; }
 .roll::after {
-  content: attr(data-text); position: absolute; left: 0; top: 0;
-  transform: translateX(-105%); transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-  white-space: nowrap;
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0.1em; height: 2px; background: var(--c-accent);
+  transform: scaleX(0); transform-origin: right center; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.roll:hover > span { transform: translateX(105%); }
-.roll:hover::after { transform: translateX(0); }
-.roll:active > span, .roll:active::after { transition-duration: 0.2s; }
-.roll[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--c-accent); text-underline-offset: 0.3em; }
+.roll:hover::after, .roll:focus-visible::after { transform: scaleX(1); transform-origin: left center; }
+.roll[aria-current='page']::after { transform: scaleX(1); }
 
 /* ---------- Four-corner frame ---------- */
 .frame {
@@ -93,12 +90,26 @@ body { font-variant-numeric: tabular-nums; }
 }
 .field--toggle label::before {
   content: ''; position: absolute; inset: 0; background: var(--c-fg);
-  transform: translateX(-101%); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1;
+  transform: translateY(101%); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1;
 }
 .field--toggle label { isolation: isolate; transition: color 0.3s; }
 .field--toggle label.is-on { color: #161512; }
 .field--toggle label.is-on::before { transform: none; }
-.field--toggle label:hover:not(.is-on)::before { transform: translateX(-88%); }
+.field--toggle label:hover:not(.is-on)::before { transform: translateY(88%); }
+
+/* City chips on the hero */
+.hero__why { grid-column: 1 / -1; font-size: var(--t-s); color: var(--c-muted); margin-top: calc(var(--u) * 1.5); }
+.hero__cities { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5em; }
+.chip {
+  position: relative; overflow: clip; isolation: isolate; min-height: 44px; padding: 0 1.3em; border: 1px solid var(--c-line);
+  font: inherit; font-weight: 600; color: var(--c-fg); background: transparent; cursor: pointer; transition: color 0.3s, border-color 0.3s;
+}
+.chip::before { content: ''; position: absolute; inset: 0; background: var(--c-fg); transform: translateY(101%); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: -1; }
+.chip:hover { border-color: var(--c-fg); }
+.chip:hover:not(.is-on)::before { transform: translateY(88%); }
+.chip.is-on { color: #161512; border-color: var(--c-fg); }
+.chip.is-on::before { transform: none; }
+.chip:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
 .field--toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: transparent; border: 0; cursor: pointer; }
 .field--toggle input:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; border-radius: 0; }
 
