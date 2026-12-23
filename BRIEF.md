@@ -9,7 +9,7 @@ Date: 2026-12-17 · Route: Award · Status: waiting for go
 | Who visits | 1. Recruiters for data jobs in Germany. 2. People living in NRW. |
 | Main action | Pick a city and see tomorrow's air. For recruiters: a clear GitHub / contact button. |
 | Pages | Home (3D globe + NRW map + forecast), History (NRW, 3 years), Ranking (animated "race" of cities, European AQI colours), Forecast check ("how good was yesterday?"), Tips, About & Research, Questions (FAQ), Credits. No advertising section. |
-| Language | both: English first, DE/EN switch. Claude writes the German, Miril checks it; the About page states his German level honestly. |
+| Language | both: English first, DE/EN switch. German is drafted with help, Miril checks it; the About page states his German level honestly. |
 | Stack | New Next.js site in `web/` inside this repo. The Python pipeline writes small JSON files that the site reads. |
 | Goes live on | Vercel Hobby (free, non-commercial), address like `nrw-air.vercel.app`. Miril signs up and clicks Deploy himself. |
 | Effort | full polish, over several sessions |
@@ -36,6 +36,6 @@ Date: 2026-12-17 · Route: Award · Status: waiting for go
 Award: 3D/WebGL = yes (one globe on the home page only) · Motion = bold on home and page transitions, calm on data pages · Concept = (picked inside awwwards)
 
 ## Open points
-- Which UBA tips are useful for the Tips page (Claude reviews them before writing it)
+- Which UBA tips are useful for the Tips page (review them before writing it)
 - Exact city list per country
 - GitHub Actions to refresh the JSON files daily (Day 12)
