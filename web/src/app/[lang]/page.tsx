@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation';
 import { Finale } from '@/components/Finale';
+import { Globe } from '@/components/Globe';
 import { SkyHero } from '@/components/SkyHero';
 import forecast from '@/data/forecast.json';
+import { globeCountries } from '@/data/globe';
 import { copy, isLang, type Lang } from '@/data/site';
 
 const num = (v: number, lang: Lang, digits = 1) => v.toFixed(digits).replace('.', lang === 'de' ? ',' : '.');
@@ -23,6 +25,8 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   if (!isLang(lang)) notFound();
   const t = copy[lang];
   const rows = ranking();
+  const names = new Intl.DisplayNames([lang], { type: 'region' });
+  const places = globeCountries().map((c) => ({ ...c, name: names.of(c.code) ?? c.code }));
 
   return (
     <>
@@ -52,6 +56,12 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="globesec" aria-labelledby="globe-h">
+        <h2 id="globe-h" className="globesec__heading" data-split="lines">{t.globe.heading}</h2>
+        <p className="globesec__lead" data-reveal="fade">{t.globe.lead}</p>
+        <Globe countries={places} labels={t.globe} bands={copy[lang].ranking.bands} lang={lang} />
       </section>
 
       <section className="facts" aria-labelledby="facts-h">
