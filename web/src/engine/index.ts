@@ -101,10 +101,13 @@ export function cleanup() {
 /** Init the new page. `transition: false` for back/forward, where no leave ran. */
 export async function enter({ transition = true, scrollTop = true } = {}) {
   if (!booted) return;
-  cleanup(); // no-op if the adapter already cleaned up
-  if (scrollTop) resetScroll();
-  initPage();
-  if (transition) await playEnter();
-  startScroll();
+  try {
+    cleanup(); // no-op if the adapter already cleaned up
+    if (scrollTop) resetScroll();
+    initPage();
+    if (transition) await playEnter();
+  } finally {
+    startScroll(); // never leave the page without scroll, whatever failed above
+  }
   intro?.play();
 }
