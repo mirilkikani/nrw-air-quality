@@ -125,7 +125,7 @@ export function RankingRace({ places, labels, lang }: { places: Place[]; labels:
       </ol>
 
       <div className="sr-only" aria-live="off">
-        <h3>{labels.rankLabel} {hh}:00, {pollutant === 'no2' ? 'NO2' : 'PM10'} ({labels.unit})</h3>
+        <h2>{labels.rankLabel} {hh}:00, {pollutant === 'no2' ? 'NO2' : 'PM10'} ({labels.unit})</h2>
         <ol>
           {ranked.map(({ p, v }) => (<li key={p.id}>{p.name}, {p.country}: {fmt(v, lang)}</li>))}
         </ol>

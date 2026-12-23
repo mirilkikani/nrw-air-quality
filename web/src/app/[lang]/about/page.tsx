@@ -68,7 +68,10 @@ export default async function AboutPage({ params }: PageProps<'/[lang]/about'>) 
         <h2 id="ab-c" className="prose__h">{t.contact.h}</h2>
         <div className="prose__body">
           <p>{t.contact.body}</p>
-          <a className="prose__link" href={site.github} rel="noopener">{t.contact.link}</a>
+          <p className="hire__links">
+            <a className="btn btn--fill" href={site.linkedin} rel="noopener"><span>LinkedIn</span></a>
+            <a className="btn" href={site.github} rel="noopener"><span>{t.contact.link}</span></a>
+          </p>
         </div>
       </section>
 

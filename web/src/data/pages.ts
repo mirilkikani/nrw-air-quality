@@ -65,7 +65,7 @@ const en = {
     },
     result: {
       h: 'How good is it?',
-      body: 'Tested on every hour from 1 December 2025, which the model never saw in training. The model misses NO2 by 7.08 µg/m³ on average and PM10 by 6.07. The simple rule “same as two days earlier” misses by 11.62 and 8.65. That is 39 % and 30 % better.',
+      body: 'Tested on every hour from 1 December 2025, which the model never saw in training. The model misses NO2 by 7.08 µg/m³ on average and PM10 by 6.07. The simple rule “same as two days earlier” misses by 11.62 and 8.65. That is 39% and 30% better.',
       weak: 'It is weakest on sudden PM10 peaks, such as around New Year. There it forecasts about half of what was measured. The weather in the test is the recorded weather, not a real forecast, so real life will be a bit worse.',
     },
     wrong: {
@@ -76,7 +76,7 @@ const en = {
         { h: 'A loading screen.', b: 'I built one. On a throttled phone the page then took 6.5 seconds, so I removed it. The sky is the intro now.' },
       ] as Item[],
     },
-    contact: { h: 'Contact', body: 'The quickest way is GitHub.', link: 'Open the repository' },
+    contact: { h: 'Contact', body: 'Write to me on LinkedIn, or look at the code first.', link: 'Open the repository' },
   },
   faq: {
     title: 'Questions',
@@ -117,6 +117,30 @@ const en = {
       { name: 'Python, DuckDB, dbt, scikit-learn', text: 'The pipeline and the model behind the numbers.' },
     ],
     note: 'The quote on the home page is from Willy Brandt’s 1961 election campaign.',
+  },
+  home: {
+    pipe: {
+      h: 'From raw measurements to this page',
+      steps: [
+        { h: 'Collect', n: '8 stations', b: 'Hourly NO2 and PM10 from the Umweltbundesamt, hourly weather from Open-Meteo, since January 2024.' },
+        { h: 'Store', n: 'DuckDB', b: 'One database file, small enough for a laptop with 8 GB of memory.' },
+        { h: 'Check', n: '15 tests', b: 'dbt builds the clean tables and tests them. A report lists every gap.' },
+        { h: 'Learn', n: '−39% error', b: 'Gradient boosting, one model per pollutant. NO2 misses 39% less than “same as two days earlier”, PM10 30% less.' },
+        { h: 'Publish', n: '2 languages', b: 'The results become small JSON files. This site reads them and draws the sky.' },
+      ],
+    },
+    hire: {
+      h: 'Looking for a working student role or internship in data.',
+      lead: 'I am Miril Kikani. I like the whole path: finding the data, cleaning it, modelling it, and showing it so people understand it. Anywhere in Germany, hybrid or remote.',
+      proof: [
+        { h: 'Data engineering', b: 'Python, SQL, DuckDB, dbt with 15 tests.' },
+        { h: 'Modelling', b: 'scikit-learn, tested on more than 62,000 hours the model never saw.' },
+        { h: 'Honesty', b: 'I found a data leak in my own model, fixed it, and published the worse, true numbers.' },
+      ],
+      code: 'See the code',
+      linkedin: 'Write to me on LinkedIn',
+      about: 'How it works',
+    },
   },
   notFound: {
     title: 'Nothing here',
@@ -172,7 +196,7 @@ const de: typeof en = {
     },
     result: {
       h: 'Wie gut ist es?',
-      body: 'Getestet an jeder Stunde ab dem 1. Dezember 2025, die das Modell im Training nie gesehen hat. Das Modell liegt bei NO2 im Mittel 7,08 µg/m³ daneben, bei PM10 6,07. Die einfache Regel „wie vor zwei Tagen“ liegt 11,62 und 8,65 daneben. Das ist 39 % und 30 % besser.',
+      body: 'Getestet an jeder Stunde ab dem 1. Dezember 2025, die das Modell im Training nie gesehen hat. Das Modell liegt bei NO2 im Mittel 7,08 µg/m³ daneben, bei PM10 6,07. Die einfache Regel „wie vor zwei Tagen“ liegt 11,62 und 8,65 daneben. Das ist 39 % und 30 % besser.',
       weak: 'Am schwächsten ist es bei plötzlichen PM10-Spitzen, etwa rund um Silvester. Dort sagt es etwa die Hälfte des gemessenen Werts voraus. Im Test ist das Wetter das gemessene Wetter, keine echte Vorhersage, in der Wirklichkeit wird es also etwas schlechter sein.',
     },
     wrong: {
@@ -183,7 +207,7 @@ const de: typeof en = {
         { h: 'Ein Ladebildschirm.', b: 'Ich habe einen gebaut. Auf einem gedrosselten Handy dauerte die Seite dann 6,5 Sekunden, also habe ich ihn entfernt. Jetzt ist der Himmel das Intro.' },
       ],
     },
-    contact: { h: 'Kontakt', body: 'Am schnellsten geht es über GitHub.', link: 'Repository öffnen' },
+    contact: { h: 'Kontakt', body: 'Schreiben Sie mir auf LinkedIn, oder sehen Sie sich zuerst den Code an.', link: 'Repository öffnen' },
   },
   faq: {
     title: 'Fragen',
@@ -224,6 +248,30 @@ const de: typeof en = {
       { name: 'Python, DuckDB, dbt, scikit-learn', text: 'Die Pipeline und das Modell hinter den Zahlen.' },
     ],
     note: 'Das Zitat auf der Startseite stammt aus Willy Brandts Wahlkampf 1961.',
+  },
+  home: {
+    pipe: {
+      h: 'Von der Rohmessung bis zu dieser Seite',
+      steps: [
+        { h: 'Sammeln', n: '8 Stationen', b: 'Stündliches NO2 und PM10 vom Umweltbundesamt, stündliches Wetter von Open-Meteo, seit Januar 2024.' },
+        { h: 'Speichern', n: 'DuckDB', b: 'Eine Datenbankdatei, klein genug für einen Laptop mit 8 GB Arbeitsspeicher.' },
+        { h: 'Prüfen', n: '15 Tests', b: 'dbt baut die sauberen Tabellen und testet sie. Ein Bericht listet jede Lücke.' },
+        { h: 'Lernen', n: '−39 % Fehler', b: 'Gradient Boosting, ein Modell pro Schadstoff. NO2 liegt 39 % weniger daneben als „wie vor zwei Tagen“, PM10 30 % weniger.' },
+        { h: 'Zeigen', n: '2 Sprachen', b: 'Die Ergebnisse werden zu kleinen JSON-Dateien. Diese Seite liest sie und malt den Himmel.' },
+      ],
+    },
+    hire: {
+      h: 'Auf der Suche nach einer Werkstudentenstelle oder einem Praktikum im Bereich Daten.',
+      lead: 'Ich bin Miril Kikani. Mich interessiert der ganze Weg: Daten finden, säubern, modellieren und so zeigen, dass man sie versteht. Deutschlandweit, hybrid oder remote.',
+      proof: [
+        { h: 'Data Engineering', b: 'Python, SQL, DuckDB, dbt mit 15 Tests.' },
+        { h: 'Modellierung', b: 'scikit-learn, getestet an mehr als 62.000 Stunden, die das Modell nie gesehen hat.' },
+        { h: 'Ehrlichkeit', b: 'Ich habe ein Datenleck im eigenen Modell gefunden, behoben und die schlechteren, wahren Zahlen veröffentlicht.' },
+      ],
+      code: 'Code ansehen',
+      linkedin: 'Schreiben Sie mir auf LinkedIn',
+      about: 'So funktioniert es',
+    },
   },
   notFound: {
     title: 'Hier ist nichts',

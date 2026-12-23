@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react';
 import forecast from '@/data/forecast.json';
 import { copy, type Lang } from '@/data/site';
 import { setHaze } from '@/motion/sky';
@@ -21,26 +21,28 @@ function worstMoment() {
   return best;
 }
 
+const START = worstMoment();
+const KEY = 'nrw-air-station';
+
+// The visitor's city from an earlier visit (this browser only, nothing is sent anywhere). -1 = none.
+function readSaved() {
+  try { return forecast.stations.findIndex((st) => st.code === localStorage.getItem(KEY)); } catch { return -1; }
+}
+const noSubscribe = () => () => {};
+
 export function SkyHero({ lang }: { lang: Lang }) {
   const t = copy[lang].hero;
-  const start = useMemo(worstMoment, []);
-  const [station, setStation] = useState(start.station);
+  const saved = useSyncExternalStore(noSubscribe, readSaved, () => -1);
+  const [own, setOwn] = useState<number | null>(null);
+  const picked = own !== null || saved >= 0;
+  const station = own ?? (saved >= 0 ? saved : START.station);
   const [pollutant, setPollutant] = useState<Pollutant>('no2');
-  const [hour, setHour] = useState(start.hour);
-  const [picked, setPicked] = useState(false);
+  const [hour, setHour] = useState(START.hour);
   const id = useId();
 
-  // Remember the visitor's city (this browser only, nothing is sent anywhere).
-  useEffect(() => {
-    try {
-      const saved = forecast.stations.findIndex((st) => st.code === localStorage.getItem('nrw-air-station'));
-      if (saved >= 0) { setStation(saved); setPicked(true); }
-    } catch { /* storage blocked: keep the default */ }
-  }, []);
   const choose = (i: number) => {
-    setStation(i);
-    setPicked(true);
-    try { localStorage.setItem('nrw-air-station', forecast.stations[i].code); } catch { /* ignore */ }
+    setOwn(i);
+    try { localStorage.setItem(KEY, forecast.stations[i].code); } catch { /* ignore */ }
   };
   const cities = useMemo(() => [...new Set(forecast.stations.map((st) => city(st.name)))], []);
 
@@ -59,6 +61,9 @@ export function SkyHero({ lang }: { lang: Lang }) {
       <p className="hero__day" data-reveal="fade" data-intro>
         {t.label} · {formatDay(forecast.day, lang)}
       </p>
+      <p className="hero__by" data-reveal="fade" data-intro data-delay="0.1">
+        {t.by} <a href="#hire">{t.open}</a>
+      </p>
 
       <h1 id={`${id}-h`} className="hero__city" data-reveal="up" data-intro>
         {city(s.name)}
@@ -74,11 +79,8 @@ export function SkyHero({ lang }: { lang: Lang }) {
       </div>
       {value === null && <p className="hero__note">{t.noData}</p>}
 
-      <p className="hero__why" data-reveal="fade" data-intro data-delay="0.2">
-        {picked ? t.chosen : t.worst}
-      </p>
-
       <div className="hero__cities" role="group" aria-label={t.cityLabel} data-reveal="fade" data-intro data-delay="0.25">
+        <p className="hero__why">{picked ? t.chosen : t.worst}</p>
         {cities.map((c) => {
           const first = forecast.stations.findIndex((st) => city(st.name) === c && values(st, pollutant).some((v) => v !== null));
           const on = city(s.name) === c;

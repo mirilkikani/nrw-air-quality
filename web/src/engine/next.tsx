@@ -13,6 +13,7 @@ export function Engine({ setup }: { setup?: () => void }) {
   const pathname = usePathname();
   const mode = useRef<'idle' | 'push' | 'pop'>('idle');
   const first = useRef(true);
+  const shown = useRef(pathname);
   const watchdog = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -40,7 +41,12 @@ export function Engine({ setup }: { setup?: () => void }) {
       }, 5000);
       router.push(href, { scroll: false });
     };
-    const onPop = () => { mode.current = 'pop'; cleanup(); };
+    // A jump to a #hash also fires popstate. Same page = nothing to tear down, or it would never be rebuilt.
+    const onPop = () => {
+      if (location.pathname === shown.current) return;
+      mode.current = 'pop';
+      cleanup();
+    };
     document.addEventListener('click', onClick, true);
     addEventListener('popstate', onPop);
     return () => {
@@ -50,6 +56,7 @@ export function Engine({ setup }: { setup?: () => void }) {
   }, [router]);
 
   useEffect(() => {
+    shown.current = pathname;
     if (first.current) { first.current = false; return; }
     if (watchdog.current) clearTimeout(watchdog.current);
     const pop = mode.current === 'pop';

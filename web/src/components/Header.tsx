@@ -1,11 +1,24 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useRef } from 'react';
+import { onScroll } from '@/engine';
 import { copy, type Lang } from '@/data/site';
 
 // Four-corner frame: name top left, nav top right. The language switch keeps the current page.
 export function Header({ lang }: { lang: Lang }) {
   const pathname = usePathname();
+  const bar = useRef<HTMLElement>(null);
+
+  // Step aside while reading down, come back on the way up (keyboard focus always shows it, see CSS).
+  useEffect(() => {
+    bar.current?.classList.remove('is-away');
+    const off = onScroll(({ y, velocity }) => {
+      if (y < 120 || velocity < -0.5) bar.current?.classList.remove('is-away');
+      else if (velocity > 0.5) bar.current?.classList.add('is-away');
+    });
+    return () => { off(); };
+  }, [pathname]);
   const t = copy[lang];
   const other: Lang = lang === 'en' ? 'de' : 'en';
   const swapped = pathname.replace(/^\/(en|de)/, `/${other}`);
@@ -18,7 +31,7 @@ export function Header({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <header className="frame">
+    <header className="frame" ref={bar}>
       <Link className="frame__name roll" href={`/${lang}`} data-text="NRW Air">
         <span>NRW Air</span>
       </Link>
