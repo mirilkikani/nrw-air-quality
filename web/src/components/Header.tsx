@@ -13,6 +13,7 @@ export function Header({ lang }: { lang: Lang }) {
     { href: `/${lang}`, label: t.nav.forecast },
     { href: `/${lang}/history`, label: t.nav.history },
     { href: `/${lang}/ranking`, label: t.nav.ranking },
+    { href: `/${lang}/check`, label: t.nav.check },
   ];
 
   return (
