@@ -218,13 +218,20 @@ AQI gauges, Inter, a blue-purple gradient, a Leaflet map. Changed:
   (localStorage, this device only) now sit under the number, with a line that says why.
   Stale data: forecast.json on the live site still says Friday 18 December. Needs the daily refresh (Day 12).
 
+- 2026-12-23: Session 6, recruiter focus. References looked at: Dribbble (stacked index tabs), Awwwards data visualisation
+  list. Home: components/Pipeline.tsx = five full-width layers of air, smog to clear, that stick and stack (CSS sticky);
+  hire section with LinkedIn, code and method buttons; byline with "open to" link in the hero; hero re-laid so the hour
+  slider is on the first screen at 1440x900, 1366x680 and 390x844. Header steps aside on scroll down, returns on scroll up.
+  Bugs found: a #hash jump fires popstate, and the engine tore the page down without rebuilding it (hidden text, dead
+  links; also hit the skip link): now ignored when the path is unchanged. One haze tween per layer cost the throttled
+  phone its frame rate (16 fps): the sky now changes once, behind the layers (46 fps, same as the rest of the page).
+  QA: axe 0 serious on 14 pages x 2 sizes, no overflow, no clipped headings at 390 and 320 px.
+
 ## Open points (next sessions)
+- Known lint error: set-state-in-effect in RankingRace.tsx:50 (older code, works).
 - Deploy on Vercel (Miril signs up), then set the real URL in web/src/data/site.ts (placeholder nrw-air.vercel.app).
-- Replace the placeholder contact: About links only GitHub. Add LinkedIn/XING if wanted.
 - Miril reads the new German copy: Tips, About, FAQ, Credits, 404 (pages.ts), plus Globe, Check, band names.
-- Ranking page still has a section aria-label equal to its h1 (same landmark warning, not flagged by axe yet).
 - Still SVG globe (no WebGL / reduced motion) has no continents; could draw the land mask outline once in SVG.
-- Header (fixed) overlaps the station rows on desktop while scrolling (seen in the reduced-motion shot): step aside on scroll down.
 - History mobile scroll is 46 fps (home 60): the --haze tween restyles the page on every chapter change. Try fewer animated properties.
 - German copy on History is unchecked by Miril.
 - Refresh check.json daily: add `python src/export_check.py` after train_model/forecast in the run order (repo CLAUDE.md is Miril's file; he adds it).

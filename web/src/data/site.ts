@@ -7,6 +7,7 @@ export const site = {
   name: 'NRW Air',
   url: 'https://nrw-air.vercel.app', // placeholder until Vercel gives the real address
   github: 'https://github.com/mirilkikani/nrw-air-quality',
+  linkedin: 'https://www.linkedin.com/in/mirilkikani',
 };
 
 export const copy = {
@@ -25,6 +26,8 @@ export const copy = {
       unit: 'µg/m³',
       sliderHint: 'Drag the sun through tomorrow',
       cityLabel: 'Choose a city',
+      by: 'A data project by Miril Kikani.',
+      open: 'Open to working student roles and internships',
       worst: 'Opening on tomorrow’s highest NO2 reading in NRW. Choose your city:',
       chosen: 'Your city, remembered on this device:',
       relative: 'Sky colour: this hour compared with tomorrow’s worst hour for this pollutant.',
@@ -165,6 +168,8 @@ export const copy = {
       unit: 'µg/m³',
       sliderHint: 'Zieh die Sonne durch den morgigen Tag',
       cityLabel: 'Stadt wählen',
+      by: 'Ein Datenprojekt von Miril Kikani.',
+      open: 'Offen für Werkstudentenstellen und Praktika',
       worst: 'Du siehst den höchsten NO2-Wert von morgen in NRW. Wähl deine Stadt:',
       chosen: 'Deine Stadt, auf diesem Gerät gemerkt:',
       relative: 'Himmelsfarbe: diese Stunde im Vergleich zur schlechtesten Stunde morgen für diesen Schadstoff.',

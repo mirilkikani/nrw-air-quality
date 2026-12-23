@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- no router here: this page replaces the whole document */
 // Unmatched URLs (no /en or /de in front). Bypasses the layouts, so it brings its own html, fonts and CSS.
 import type { Metadata } from 'next';
 import { archivo } from './fonts';
