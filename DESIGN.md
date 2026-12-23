@@ -114,10 +114,8 @@ Radius 0 everywhere. The only round thing is the sun (current-hour marker).
   small things 0.35 to 0.5 s, stagger 40 ms.
 - Drift in like haze: elements enter from opacity 0 with a small upward drift and a clip that
   opens like clearing cloud. No blur filters (too slow on phones).
-- Primary hovers: the label slides out sideways like cloud pushed by wind and returns from the
-  other side (inner span moves). Utility links only change colour.
-- Page transition: the coal curtain drifts across from the west (the prevailing wind in NRW),
-  the new page clears behind it.
+- Primary hovers: a sun-coloured line draws in under the label from the left and leaves to the right; fills rise from the bottom. Nothing slides sideways (judged old on 2026-12-23).
+- Page transition: the coal curtain rises from the ground over the page and lifts away upward (clip-path wipe), the new page clears behind it.
 - Reduced motion: no shader, no drift, no smooth scroll. The sky is a flat colour set for the
   current hour; all content visible.
 
@@ -210,6 +208,15 @@ AQI gauges, Inter, a blue-purple gradient, a Leaflet map. Changed:
   (axe serious) so the home answer paragraph now uses data-reveal; two landmarks with the same name (section
   aria-label equal to the h1); 404 headline at mega size overflowed a phone; six nav items wrapped "NRW Air" on 390 px.
   Playwright's own Chromium is not installed here: the QA script uses channel 'msedge'.
+
+- 2026-12-23: Session 5 follow-ups after Miril's review of the live site. About copy: working student or internship,
+  anywhere in Germany, hybrid or remote; the "tell me if you find a mistake" line is gone; new professional footer line.
+  Scroll bug: scroll is switched off during a page transition and only came back when the new page mounted; a slow or
+  failed fetch left it frozen with links ignored. Now enter() restores scroll in a finally block and a 5 s watchdog
+  uncovers the old page. Not reproducible locally (wheel to the end on 6 routes, back button, fast clicks all fine).
+  Home hero opens on tomorrow's highest NO2 reading (that is why Dortmund); city chips and a remembered choice
+  (localStorage, this device only) now sit under the number, with a line that says why.
+  Stale data: forecast.json on the live site still says Friday 18 December. Needs the daily refresh (Day 12).
 
 ## Open points (next sessions)
 - Deploy on Vercel (Miril signs up), then set the real URL in web/src/data/site.ts (placeholder nrw-air.vercel.app).

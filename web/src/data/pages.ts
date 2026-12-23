@@ -47,12 +47,12 @@ const en = {
       h: 'Why I built it',
       body: [
         'I wanted a data project that answers one real question: what will the air be like tomorrow in the Ruhr area? Everything on this site comes from that question.',
-        'I am looking for a data job in Germany. The code is open on GitHub, so you can check every number you read here.',
+        'I am looking for a working student position or internship in data, anywhere in Germany, hybrid or remote. The code is open on GitHub, so you can check every number you read here.',
       ],
     },
     german: {
       h: 'About my German',
-      body: 'My German is at A2 level and I am working towards B1. The German pages of this site were drafted with help, and I am still going through them. If you find a mistake, please tell me. The English pages are the reference.',
+      body: 'My German is at A2 level and I am working towards B1. The German pages of this site were drafted with help, and I am still going through them. The English pages are the reference.',
     },
     method: {
       h: 'How the forecast works',
@@ -154,12 +154,12 @@ const de: typeof en = {
       h: 'Warum ich es gebaut habe',
       body: [
         'Ich wollte ein Datenprojekt, das eine echte Frage beantwortet: Wie wird morgen die Luft im Ruhrgebiet? Alles auf dieser Seite kommt aus dieser Frage.',
-        'Ich suche eine Stelle im Bereich Daten in Deutschland. Der Code ist auf GitHub offen, Sie können also jede Zahl hier prüfen.',
+        'Ich suche eine Werkstudentenstelle oder ein Praktikum im Bereich Daten, deutschlandweit, hybrid oder remote. Der Code ist auf GitHub offen, Sie können also jede Zahl hier prüfen.',
       ],
     },
     german: {
       h: 'Zu meinem Deutsch',
-      body: 'Mein Deutsch ist auf A2-Niveau, ich lerne gerade B1. Die deutschen Seiten wurden mit Hilfe entworfen, und ich gehe sie noch durch. Wenn Sie einen Fehler finden, sagen Sie es mir bitte. Die englischen Seiten sind die Vorlage.',
+      body: 'Mein Deutsch ist auf A2-Niveau, ich lerne gerade B1. Die deutschen Seiten wurden mit Hilfe entworfen, und ich gehe sie noch durch. Die englischen Seiten sind die Vorlage.',
     },
     method: {
       h: 'Wie die Vorhersage funktioniert',
