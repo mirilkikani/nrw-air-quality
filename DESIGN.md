@@ -177,11 +177,39 @@ AQI gauges, Inter, a blue-purple gradient, a Leaflet map. Changed:
   CAMS via Open-Meteo). Ranking page: race of 31 places (8 NRW stations from the own model + 23 CAMS cities),
   rows move to rank per hour, play button, NO2/PM10 toggle, sqrt bar scale. Phone header got a solid strip.
   QA: mobile LCP 1.9 s, 60 fps, axe 0, idle true.
+- 2026-12-23: Session 4. EEA limits in bands.ts now match two search summaries (the EEA page was still 503); the
+  colours stay our own, and the Ranking legend says so ("our own colours"). Home: globe section after the station
+  list (components/Globe.tsx, data/globe.ts). One fragment shader draws the sphere; 8 countries glow in their band
+  colour for the chosen hour (Germany = own model, 7 others = mean of their CAMS cities). Turns on the GSAP ticker
+  (one turn per minute), pauses off screen. No WebGL / reduced motion / Save-Data: still SVG globe. The text list
+  next to it always shows country, value and band. QA: phone 59-60 fps, LCP 1.2-1.5 s, axe 0 serious, no overflow.
+  Bug found: OGL 1.0.11 silently skips array uniforms passed as typed arrays; use plain arrays.
+  Coastlines (same day, after Miril's OK): Natural Earth 110m land (public domain, 138 KB GeoJSON, downloaded once
+  to the scratchpad, not kept in the repo) -> web/public/land-mask.png (1024x512, 44 KB, made with Pillow). The shader
+  samples it by lat/lon. Phone 58 fps, LCP 1.7 s, axe 0 serious. The still SVG fallback has no continents.
+  Check page ("How good was the forecast?"): src/export_check.py -> web/src/data/check.json (31 KB, last 7 days with
+  measurements, 2026-12-10 to 2026-12-16, all after the training period). Backtest = the same model and features as
+  the real forecast, using only measured values from before the day; weather is the recorded weather, not a forecast,
+  so it is a little kind (the page says so). 7-day mean miss about 4.5 NO2 and 3.9 PM10 against the test-period 7.08
+  and 6.07: quiet winter days are easier (the page says so too). components/CheckChart.tsx: day, station, pollutant,
+  hour slider; white line = measured, dashed sun line = forecast, band = the miss; stats and a verdict line. Nav now
+  has 5 items; below 480 px the header font is 13 px so it fits 390 px. QA: phone 60 fps, LCP 1.0-1.6 s, axe 0.
+  Bug found: a table inside .sr-only ignores the 1 px width and made the page 621 px wide on a 390 px phone (the
+  QA script's overflow check missed it because the layout viewport grew). Wrap tables in a div.sr-only. Measured
+  scrollWidth = clientWidth = 390 on /en, /de, history, ranking, check afterwards.
+  Checker notes: "skipLinkFirst false" on /de is a false alarm (it looks for the English word "skip"); "stuck: true"
+  on home is three inputs with the same label, not a keyboard trap. Home phone fps in --crawl was 36 (load noise);
+  solo runs: 60 fps, LCP 1.4-1.7 s.
 
 ## Open points (next sessions)
+- Credits page must name Natural Earth (public domain, credit optional but nice) for the globe land mask.
+- Still SVG globe (no WebGL / reduced motion) has no continents; could draw the land mask outline once in SVG.
+- Header (fixed) overlaps the station rows on desktop while scrolling (seen in the reduced-motion shot): step aside on scroll down.
 - History mobile scroll is 46 fps (home 60): the --haze tween restyles the page on every chapter change. Try fewer animated properties.
 - 404 has no lang attribute (axe html-has-lang): needs a designed root not-found.
 - OG image missing (audit WARN), Phase 5.
 - German copy on History is unchecked by Miril.
-- Pages still to build: Check, Tips, About & Research, FAQ, Credits, 404, globe.
-- EEA band thresholds and colours in web/src/data/bands.ts are UNVERIFIED (EEA site was down 2026-12-17). Verify, then remove the TODO.
+- Pages still to build: Tips (review UBA tips first), About & Research, FAQ, Credits, designed 404 (with lang).
+- Refresh check.json daily: add `python src/export_check.py` after train_model/forecast in the run order (repo CLAUDE.md is Miril's file; he adds it).
+- German band names ("Mäßig", "Befriedigend") and the new Check/Globe German copy are unchecked by Miril.
+- EEA colours in web/src/data/bands.ts are UNVERIFIED (limits match two summaries; the EEA page itself was 503 on 2026-12-17 and 2026-12-22). Read the page when it is back, swap in its colours.
