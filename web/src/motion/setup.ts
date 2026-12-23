@@ -12,13 +12,13 @@ export function setupMotion() {
       .to(root.querySelectorAll('[data-loader-out]'), { xPercent: 40, autoAlpha: 0, duration: 0.6, ease: ease.inOut, stagger: 0.05 })
       .to(root, { clipPath: 'inset(0% 0% 0% 100%)', duration: 1, ease: ease.inOut }, '-=0.3'),
   );
-  // Page change: a bank of coal dust drifts in from the west, then moves on to the east.
+  // Page change: coal dust rises from the ground over the page, then lifts away upward, like smog clearing.
   setTransition({
     leave: (c) => gsap.timeline()
       .set(c, { autoAlpha: 1 })
-      .fromTo(c.querySelector('.curtain__panel'), { xPercent: -100 }, { xPercent: 0, duration: 0.85, ease: ease.inOut }),
+      .fromTo(c.querySelector('.curtain__panel'), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: ease.inOut }),
     enter: (c) => gsap.timeline()
-      .to(c.querySelector('.curtain__panel'), { xPercent: 100, duration: 0.95, ease: ease.inOut })
+      .to(c.querySelector('.curtain__panel'), { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.9, ease: ease.inOut })
       .set(c, { autoAlpha: 0 }),
   });
   setupSky();

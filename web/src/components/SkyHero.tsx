@@ -27,7 +27,22 @@ export function SkyHero({ lang }: { lang: Lang }) {
   const [station, setStation] = useState(start.station);
   const [pollutant, setPollutant] = useState<Pollutant>('no2');
   const [hour, setHour] = useState(start.hour);
+  const [picked, setPicked] = useState(false);
   const id = useId();
+
+  // Remember the visitor's city (this browser only, nothing is sent anywhere).
+  useEffect(() => {
+    try {
+      const saved = forecast.stations.findIndex((st) => st.code === localStorage.getItem('nrw-air-station'));
+      if (saved >= 0) { setStation(saved); setPicked(true); }
+    } catch { /* storage blocked: keep the default */ }
+  }, []);
+  const choose = (i: number) => {
+    setStation(i);
+    setPicked(true);
+    try { localStorage.setItem('nrw-air-station', forecast.stations[i].code); } catch { /* ignore */ }
+  };
+  const cities = useMemo(() => [...new Set(forecast.stations.map((st) => city(st.name)))], []);
 
   const s = forecast.stations[station];
   const value = values(s, pollutant)[hour];
@@ -59,10 +74,26 @@ export function SkyHero({ lang }: { lang: Lang }) {
       </div>
       {value === null && <p className="hero__note">{t.noData}</p>}
 
-      <div className="hero__controls" data-reveal="fade" data-intro data-delay="0.25">
+      <p className="hero__why" data-reveal="fade" data-intro data-delay="0.2">
+        {picked ? t.chosen : t.worst}
+      </p>
+
+      <div className="hero__cities" role="group" aria-label={t.cityLabel} data-reveal="fade" data-intro data-delay="0.25">
+        {cities.map((c) => {
+          const first = forecast.stations.findIndex((st) => city(st.name) === c && values(st, pollutant).some((v) => v !== null));
+          const on = city(s.name) === c;
+          return (
+            <button key={c} type="button" className={`chip${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => choose(first < 0 ? 0 : first)}>
+              {c}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="hero__controls" data-reveal="fade" data-intro data-delay="0.3">
         <label className="field">
           <span className="field__label">{t.station}</span>
-          <select value={station} onChange={(e) => setStation(Number(e.target.value))}>
+          <select value={station} onChange={(e) => choose(Number(e.target.value))}>
             {forecast.stations.map((st, i) => <option key={st.code} value={i}>{st.name}</option>)}
           </select>
         </label>

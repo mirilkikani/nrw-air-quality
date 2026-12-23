@@ -24,6 +24,9 @@ export const copy = {
       hour: 'Hour',
       unit: 'µg/m³',
       sliderHint: 'Drag the sun through tomorrow',
+      cityLabel: 'Choose a city',
+      worst: 'Opening on tomorrow’s highest NO2 reading in NRW. Choose your city:',
+      chosen: 'Your city, remembered on this device:',
       relative: 'Sky colour: this hour compared with tomorrow’s worst hour for this pollutant.',
       noData: 'This station does not measure PM10.',
     },
@@ -141,7 +144,7 @@ export const copy = {
       note: 'These 7 days are after the training period. The check uses the recorded weather of that day, not a weather forecast, so it is a little kinder than real life. Quiet winter days are also easier than average.',
     },
     footer: {
-      built: 'Built by Miril Kikani as a data project.',
+      built: 'Designed and built by Miril Kikani. A data analytics project, from raw measurements to tomorrow’s forecast.',
       code: 'Code on GitHub',
       credits:
         'Air data: Umweltbundesamt, with data from the German state and federal networks. Weather: Open-Meteo.com (CC BY 4.0).',
@@ -161,6 +164,9 @@ export const copy = {
       hour: 'Stunde',
       unit: 'µg/m³',
       sliderHint: 'Zieh die Sonne durch den morgigen Tag',
+      cityLabel: 'Stadt wählen',
+      worst: 'Du siehst den höchsten NO2-Wert von morgen in NRW. Wähl deine Stadt:',
+      chosen: 'Deine Stadt, auf diesem Gerät gemerkt:',
       relative: 'Himmelsfarbe: diese Stunde im Vergleich zur schlechtesten Stunde morgen für diesen Schadstoff.',
       noData: 'Diese Station misst kein PM10.',
     },
@@ -278,7 +284,7 @@ export const copy = {
       note: 'Diese 7 Tage liegen nach der Trainingszeit. Der Check nutzt das gemessene Wetter des Tages, keine Wettervorhersage, und ist deshalb etwas milder als die Wirklichkeit. Ruhige Wintertage sind außerdem leichter als der Durchschnitt.',
     },
     footer: {
-      built: 'Gebaut von Miril Kikani als Datenprojekt.',
+      built: 'Entworfen und entwickelt von Miril Kikani. Ein Data-Analytics-Projekt, von den Rohmessungen bis zur Vorhersage für morgen.',
       code: 'Code auf GitHub',
       credits:
         'Luftdaten: Umweltbundesamt, mit Daten der Messnetze der Länder und des Bundes. Wetter: Open-Meteo.com (CC BY 4.0).',
