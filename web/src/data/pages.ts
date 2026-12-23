@@ -1,6 +1,6 @@
 // Copy for Tips, About, FAQ, Credits and the 404, English and German.
 // Numbers come from docs/results_model.md and docs/results_evaluation.md. German text is drafted
-// by Claude; Miril still has to read it (the About page says so honestly).
+// with help; Miril still has to read it (the About page says so honestly).
 import type { Lang } from './site';
 
 export const links = {
