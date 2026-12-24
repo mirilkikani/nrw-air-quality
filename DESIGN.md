@@ -255,6 +255,14 @@ AQI gauges, Inter, a blue-purple gradient, a Leaflet map. Changed:
   QA: home and check, EN/DE, 1440, 390 and 320 px: axe 0 serious, no overflow. Simulated phone (4x slower CPU): hero 60 fps,
   story 43 to 52 fps (33 before the dot colours were computed once), LCP 1.3 to 1.8 s, layout shift 0.
 
+- 2026-12-25: Session 9, design polish. Look only: no data, number, text or logic changed (visible text of all 16 pages compared
+  before and after). Spacing is a 4 px scale with fixed steps (--u, --gutter, --sec in tokens.css), no fluid values. Weight 800 only
+  for the city and the big number, 600 for the rest. Page titles all start at the same height. Hover 0.2 s, one curve.
+  Hero: softer dots (none hidden, each one is a real 0.1 µg), play button in line with the hour track, slider visible at 1366x680.
+  Station list: the invisible colour swatch is now a bar of the same value (0 = clean, full = tomorrow's worst hour).
+  Ranking: thinner bars, full station names on phones. Globe: sharp dots, small halo. Game box uses --c-night like How it works.
+  QA: 8 pages x 2 languages x 1440 and 390, plus 320, 820 and 1366 for key pages: axe 0 serious, no overflow, no cut-off names.
+
 ## Open points (next sessions)
 - Known lint error: set-state-in-effect in RankingRace.tsx:50 (older code, works).
 - Miril reads the new German copy: Tips, About, FAQ, Credits, 404 (pages.ts), plus Globe, Check, band names.
