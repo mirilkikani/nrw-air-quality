@@ -9,6 +9,7 @@
   --c-muted: rgb(255 255 255 / 0.9);
   --c-line: rgb(255 255 255 / 0.22);
   --c-accent: #ffd25a;         /* the sun: current hour and focus only */
+  --c-night: rgb(8 14 28 / 0.5); /* the dark sky of How it works and the game */
   --c-curtain: #161512;        /* coal dust */
 
   --f-display: var(--font-archivo), system-ui, sans-serif;
@@ -23,8 +24,13 @@
   --t-s: 0.875rem;
   --t-xs: 0.8125rem;
 
-  --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
-  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  /* Spacing on a 4 px scale: fixed steps, not fluid values. Desktop steps are below. */
+  --u: 0.5rem;
+  --gutter: 1rem;
+  --sec: 6rem;                 /* room above a section */
+
+  --quick: 0.2s;               /* hover, press, toggles */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --cols: 12;
   --radius: 0px;
 
@@ -35,3 +41,5 @@
   --z-curtain: 90;
   --z-loader: 100;
 }
+@media (min-width: 768px) { :root { --u: 0.75rem; --gutter: 1.5rem; --sec: 8rem; } }
+@media (min-width: 1200px) { :root { --u: 1rem; --gutter: 2rem; --sec: 10rem; } }
