@@ -60,13 +60,13 @@ void main() {
   // land: a lighter, desaturated blue, so the glows sit on real continents
   float land = texture2D(uLand, vec2(lon / 6.2831853 + 0.5, lat / 3.1415927 + 0.5)).r;
   col = mix(col, vec3(0.20, 0.30, 0.45) * (0.55 + 0.6 * clamp(light, 0.0, 1.0)), land * 0.75);
-  // the glow of each country
+  // each country: a sharp dot with a small halo, so the coastlines stay visible
   for (int i = 0; i < ${N}; i++) {
     float d = acos(clamp(dot(q, uC[i]), -1.0, 1.0));
-    float g = exp(-d * d * 9.0) * 0.55 + exp(-d * d * 120.0) * 0.4;
+    float g = (1.0 - smoothstep(0.036, 0.046, d)) * 1.2 + exp(-d * d * 90.0) * 0.4;
     g *= uS[i] * (0.9 + 0.1 * sin(uTime * 1.3 + float(i) * 1.7));
     // mix toward the band colour (not add), so the colour stays readable and never burns out to white
-    col = mix(col, uCol[i], clamp(g, 0.0, 0.92));
+    col = mix(col, uCol[i], clamp(g, 0.0, 0.95));
   }
   col += pow(1.0 - n.z, 3.0) * vec3(0.4, 0.6, 1.0) * 0.45;
   gl_FragColor = vec4(col, 1.0);
@@ -261,12 +261,13 @@ function StillGlobe({ rows }: { rows: { c: Named; band: number }[] }) {
         <radialGradient id="g-sea" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stopColor="#1b2d4d" /><stop offset="1" stopColor="#070d1a" /></radialGradient>
         {dots.map((d) => (
           <radialGradient key={d.code} id={`g-${d.code}`}>
-            <stop offset="0" stopColor={d.color} stopOpacity="0.95" /><stop offset="1" stopColor={d.color} stopOpacity="0" />
+            <stop offset="0" stopColor={d.color} stopOpacity="0.5" /><stop offset="1" stopColor={d.color} stopOpacity="0" />
           </radialGradient>
         ))}
       </defs>
       <circle r="40" fill="url(#g-sea)" />
-      {dots.map((d) => <circle key={d.code} cx={d.x * 0.87} cy={d.y * 0.87} r="8" fill={`url(#g-${d.code})`} />)}
+      {dots.map((d) => <circle key={d.code} cx={d.x * 0.87} cy={d.y * 0.87} r="4" fill={`url(#g-${d.code})`} />)}
+      {dots.map((d) => <circle key={d.code} cx={d.x * 0.87} cy={d.y * 0.87} r="1.5" fill={d.color} />)}
       <circle r="40" fill="none" stroke="rgb(140 170 220 / 0.35)" strokeWidth="0.6" />
     </svg>
   );
