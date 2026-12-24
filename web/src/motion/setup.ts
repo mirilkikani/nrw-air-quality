@@ -12,13 +12,14 @@ export function setupMotion() {
       .to(root.querySelectorAll('[data-loader-out]'), { xPercent: 40, autoAlpha: 0, duration: 0.6, ease: ease.inOut, stagger: 0.05 })
       .to(root, { clipPath: 'inset(0% 0% 0% 100%)', duration: 1, ease: ease.inOut }, '-=0.3'),
   );
-  // Page change: coal dust rises from the ground over the page, then lifts away upward, like smog clearing.
+  // Page change: tomorrow's 24 hours rise from the ground like a bar chart, then lift away, midnight to midnight.
   setTransition({
     leave: (c) => gsap.timeline()
       .set(c, { autoAlpha: 1 })
-      .fromTo(c.querySelector('.curtain__panel'), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: ease.inOut }),
+      .fromTo(c.querySelectorAll('.curtain__bars i'), { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: 0.55, ease: 'power3.inOut', stagger: 0.012 }),
     enter: (c) => gsap.timeline()
-      .to(c.querySelector('.curtain__panel'), { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.9, ease: ease.inOut })
+      .set(c.querySelectorAll('.curtain__bars i'), { transformOrigin: '50% 0%' })
+      .to(c.querySelectorAll('.curtain__bars i'), { scaleY: 0, duration: 0.6, ease: 'power3.inOut', stagger: 0.012 })
       .set(c, { autoAlpha: 0 }),
   });
   setupSky();
