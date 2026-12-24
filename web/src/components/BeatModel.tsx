@@ -33,7 +33,8 @@ export function BeatModel({ days, labels: t, lang }: { days: (StationDay & { lab
   const verdict = fmt(miss) === fmt(day.miss) ? t.tie : miss < day.miss ? t.win : t.lose;
 
   const paint = useCallback((part: number) => {
-    const { x: c, w, h } = prepare(canvas.current!);
+    if (!canvas.current) return; // a late resize while the page is being left
+    const { x: c, w, h } = prepare(canvas.current);
     const base = h - PAD.b;
     const X = (i: number) => PAD.l + (i * (w - PAD.l - PAD.r)) / 23;
     const Y = (v: number) => base - (v / top) * (base - PAD.t);
