@@ -1,6 +1,6 @@
 'use client';
 // The air in the hero, made visible: one dark dot per 0.1 µg in a cubic metre. More pollution, more dots.
-// Dark on purpose: white text on top only gains contrast. The pointer blows them away like wind.
+// Dark on purpose: white text on top only gains contrast; soft, so small text stays easy to read. The pointer blows them away like wind.
 import { useEffect, useRef } from 'react';
 import { prefersReducedMotion } from '@/engine';
 import { prepare, random, whileVisible } from '@/motion/dots';
@@ -32,7 +32,7 @@ export function AirDots({ count, max }: { count: number; max: number }) {
       const { x: c, w, h } = prepare(canvas);
       const reach = w < 700 ? 90 : 190;
       const scale = w < 700 ? 0.65 : 1;
-      c.fillStyle = 'rgb(16 15 13 / 0.6)';
+      c.fillStyle = 'rgb(16 15 13 / 0.34)';
       c.beginPath();
       dots.forEach((d, i) => {
         const on = i < target.current ? 1 : 0;
