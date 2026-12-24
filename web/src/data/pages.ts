@@ -119,14 +119,15 @@ const en = {
     note: 'The quote on the home page is from Willy Brandt’s 1961 election campaign.',
   },
   home: {
-    pipe: {
-      h: 'From raw measurements to this page',
+    how: {
+      h: 'How it works',
+      labels: { dirty: 'dirty air ↑', calm: 'calm', windy: 'windy →' },
       steps: [
-        { h: 'Collect', n: '8 stations', b: 'Hourly NO2 and PM10 from the Umweltbundesamt, hourly weather from Open-Meteo, since January 2024.' },
-        { h: 'Store', n: 'DuckDB', b: 'One database file, small enough for a laptop with 8 GB of memory.' },
-        { h: 'Check', n: '11 tests', b: 'dbt builds the clean tables and tests them. A report lists every gap.' },
-        { h: 'Learn', n: '−39% error', b: 'Gradient boosting, one model per pollutant. NO2 misses 39% less than “same as two days earlier”, PM10 30% less.' },
-        { h: 'Publish', n: '2 languages', b: 'The results become small JSON files. This site reads them and draws the sky.' },
+        { h: 'We measure.', b: '8 stations measure the air every hour. Each dot is one real hour at one station. Follow the dots.', tech: 'Python · data from the Umweltbundesamt and Open-Meteo, since January 2024' },
+        { h: 'We sort and clean.', b: 'The dots line up in a table. Sometimes a station has no value. Those empty dots fall out: {empty} of these {all}.', tech: 'DuckDB · dbt with 11 tests' },
+        { h: 'The computer looks for patterns.', b: 'Left is calm, right is windy, up is dirty. See it? Wind cleans the air. Calm hours average {calm} µg/m³ of NO2, windy hours {windy}. The model learns many patterns like this one.', tech: 'scikit-learn, gradient boosting · calm: under 5 km/h, windy: 20 km/h or more' },
+        { h: 'It forecasts a day.', b: 'With the weather, the calendar and older measurements, the model builds 24 columns, one for each hour. Higher means dirtier air.', tech: 'Only measurements that are at least 48 hours old' },
+        { h: 'Then we check it.', b: 'The white line is what the station really measured. On this day the model was off by {miss} µg/m³ on average. Over the whole test it is {test}.', tech: 'NO2: 39% better than “same as two days earlier” · PM10: 30% better' },
       ],
     },
     hire: {
@@ -250,14 +251,15 @@ const de: typeof en = {
     note: 'Das Zitat auf der Startseite stammt aus Willy Brandts Wahlkampf 1961.',
   },
   home: {
-    pipe: {
-      h: 'Von der Rohmessung bis zu dieser Seite',
+    how: {
+      h: 'So funktioniert es',
+      labels: { dirty: 'schmutzige Luft ↑', calm: 'windstill', windy: 'windig →' },
       steps: [
-        { h: 'Sammeln', n: '8 Stationen', b: 'Stündliches NO2 und PM10 vom Umweltbundesamt, stündliches Wetter von Open-Meteo, seit Januar 2024.' },
-        { h: 'Speichern', n: 'DuckDB', b: 'Eine Datenbankdatei, klein genug für einen Laptop mit 8 GB Arbeitsspeicher.' },
-        { h: 'Prüfen', n: '11 Tests', b: 'dbt baut die sauberen Tabellen und testet sie. Ein Bericht listet jede Lücke.' },
-        { h: 'Lernen', n: '−39 % Fehler', b: 'Gradient Boosting, ein Modell pro Schadstoff. NO2 liegt 39 % weniger daneben als „wie vor zwei Tagen“, PM10 30 % weniger.' },
-        { h: 'Zeigen', n: '2 Sprachen', b: 'Die Ergebnisse werden zu kleinen JSON-Dateien. Diese Seite liest sie und malt den Himmel.' },
+        { h: 'Wir messen.', b: '8 Stationen messen jede Stunde die Luft. Jeder Punkt ist eine echte Stunde an einer Station. Folge den Punkten.', tech: 'Python · Daten vom Umweltbundesamt und von Open-Meteo, seit Januar 2024' },
+        { h: 'Wir sortieren und säubern.', b: 'Die Punkte stellen sich in einer Tabelle auf. Manchmal fehlt ein Wert. Diese leeren Punkte fallen heraus: {empty} von diesen {all}.', tech: 'DuckDB · dbt mit 11 Tests' },
+        { h: 'Der Computer sucht Muster.', b: 'Links ist es windstill, rechts windig, oben ist die Luft schmutzig. Siehst du es? Wind macht die Luft sauber. In ruhigen Stunden sind es im Mittel {calm} µg/m³ NO2, in windigen {windy}. Das Modell lernt viele solche Muster.', tech: 'scikit-learn, Gradient Boosting · windstill: unter 5 km/h, windig: ab 20 km/h' },
+        { h: 'Es sagt einen Tag voraus.', b: 'Aus Wetter, Kalender und älteren Messwerten baut das Modell 24 Säulen, eine pro Stunde. Höher heißt: schmutzigere Luft.', tech: 'Nur Messwerte, die mindestens 48 Stunden alt sind' },
+        { h: 'Dann prüfen wir es.', b: 'Die weiße Linie ist, was die Station wirklich gemessen hat. An diesem Tag lag das Modell im Mittel {miss} µg/m³ daneben. Im ganzen Test sind es {test}.', tech: 'NO2: 39 % besser als „wie vor zwei Tagen“ · PM10: 30 % besser' },
       ],
     },
     hire: {

@@ -44,6 +44,7 @@ body { font-variant-numeric: tabular-nums; }
 .hero__day { grid-column: 1 / 8; font-size: var(--t-s); }
 .hero__by { grid-column: 8 / -1; font-size: var(--t-s); }
 .hero__by a { text-decoration: underline; text-decoration-color: var(--c-accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.hero__by a + a { white-space: nowrap; }
 .hero__by a:hover { text-decoration-thickness: 4px; }
 .hero__city {
   grid-column: 1 / -1;
@@ -464,32 +465,55 @@ body { font-variant-numeric: tabular-nums; }
 }
 .btn:active > span { translate: 0 1px; }
 
-/* ---------- Pipeline: five layers of air, each cleaner than the last ---------- */
-.pipe { position: relative; padding-block: 12vh 0; row-gap: calc(var(--u) * 5); }
-.pipe__heading { grid-column: 1 / 10; font-family: var(--f-display); font-weight: 800; font-size: var(--t-xl); line-height: 0.95; letter-spacing: -0.035em; font-stretch: 112%; }
-.pipe__stack { --tab: 3.25rem; grid-column: 1 / -1; list-style: none; padding: 0; margin-inline: calc(var(--gutter) * -1); }
-.pipe__band {
-  position: sticky; top: calc(var(--i) * var(--tab)); min-height: clamp(20rem, 100svh - 5 * var(--tab) - 1rem, 34rem); padding: 0 var(--gutter) calc(var(--gutter) * 1.5);
-  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: var(--tab) 1fr; column-gap: var(--gutter);
-  background: color-mix(in oklab, var(--c-clear), var(--c-smog) calc(var(--h) * 100%)); border-top: 1px solid rgb(255 255 255 / 0.4);
+/* ---------- The air in the hero: dark dots behind the text ---------- */
+.hero { position: relative; isolation: isolate; }
+.airdots { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.hours { position: relative; }
+.hours__play {
+  position: absolute; right: 0; top: 0; translate: 0 -40%; z-index: 1; min-height: 44px; padding-inline: 0.9em; border: 1px solid var(--c-fg);
+  font-size: var(--t-s); font-weight: 700; transition: background-color 0.3s, color 0.3s;
 }
-.pipe__tab { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; font-size: var(--t-m); font-weight: 700; letter-spacing: -0.01em; }
-.pipe__tab span + span { font-size: var(--t-s); font-weight: 500; }
-.pipe__n {
-  grid-column: 1 / 9; align-self: end; font-family: var(--f-display); font-weight: 800; font-size: clamp(2.875rem, 0.5rem + 9.5vw, 10.5rem);
-  line-height: 0.86; letter-spacing: -0.05em; margin-left: -0.04em; font-stretch: calc(125% - 50% * var(--h));
-}
-.pipe__b { grid-column: 9 / -1; align-self: end; font-size: var(--t-m); line-height: 1.3; }
+.hours__play:hover { background: var(--c-fg); color: #161512; }
+
+/* ---------- How it works: 640 dots, moved by the scroll ---------- */
+#main > section.how { display: block; position: relative; height: 640vh; padding: 0; background: linear-gradient(transparent, rgb(8 14 28 / 0.5) 60vh, rgb(8 14 28 / 0.5) calc(100% - 60vh), transparent); }
+.how__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.how__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.how__heading { position: absolute; left: var(--gutter); top: calc(var(--gutter) * 3.2); font-family: var(--f-display); font-weight: 800; font-size: var(--t-l); line-height: 1; letter-spacing: -0.03em; font-stretch: 112%; }
+.how__bars { position: absolute; right: var(--gutter); top: calc(var(--gutter) * 3.2); display: flex; gap: 0.4rem; }
+.how__bars i { width: 1.75rem; height: 4px; background: rgb(255 255 255 / 0.28); transition: background-color 0.3s; }
+.how__bars i.is-on { background: var(--c-accent); }
+.how__steps { list-style: none; padding: 0; }
+.how__steps li { max-width: 36vw; display: grid; gap: 0.7rem; }
+.how__steps h3 { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem); line-height: 1.04; letter-spacing: -0.03em; font-stretch: 112%; }
+.how__steps p { font-size: var(--t-m); line-height: 1.35; max-width: 36ch; }
+.how__steps .how__tech { font-size: var(--t-xs); color: var(--c-muted); max-width: 48ch; }
+.js .how__steps li { position: absolute; left: var(--gutter); bottom: calc(var(--gutter) * 1.5); opacity: 0; translate: 0 0.8rem; transition: opacity 0.35s, translate 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.js .how__steps li.is-on { opacity: 1; translate: none; }
+html:not(.js) .how__stage { position: static; height: auto; padding: 9rem var(--gutter) 4rem; }
+html:not(.js) #main > section.how { height: auto; }
+html:not(.js) .how__steps { display: grid; gap: 3rem; }
 @media (max-width: 767px) {
-  .pipe__heading { grid-column: 1 / -1; }
-  .pipe__stack { --tab: 2.75rem; }
-  .pipe__band { min-height: 27rem; grid-template-rows: var(--tab) 1fr auto; row-gap: calc(var(--u) * 2); }
-  .pipe__n, .pipe__b { grid-column: 1 / -1; }
+  .js .how__steps li { right: var(--gutter); max-width: none; top: 62svh; bottom: auto; align-content: start; }
+  .how__steps p { font-size: var(--t-body); }
+  .how__bars { right: auto; left: var(--gutter); top: calc(var(--gutter) * 3.2 + 2.6rem); }
 }
-/* No room to stack (landscape phones, zoomed text) or no motion wanted: a plain list of layers. */
-@media (max-height: 640px), (prefers-reduced-motion: reduce) {
-  .pipe__band { position: relative; top: auto; min-height: 0; row-gap: calc(var(--u) * 3); }
-}
+
+/* ---------- The game: draw your forecast ---------- */
+.game { grid-column: 1 / -1; display: grid; gap: calc(var(--u) * 1.5); padding: calc(var(--gutter) * 1.2); background: rgb(16 15 13 / 0.72); }
+.game__h, .check__h { font-family: var(--f-display); font-weight: 800; font-size: var(--t-l); line-height: 1.02; letter-spacing: -0.03em; font-stretch: 112%; }
+.check__h { grid-column: 1 / -1; }
+.check__h + .hhero__lead { margin-bottom: calc(var(--u) * 3); }
+.game__task { max-width: 62ch; }
+.game__plot { display: block; width: 100%; height: clamp(15rem, 44svh, 26rem); touch-action: none; cursor: crosshair; }
+.game__key { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4em 1.6em; font-size: var(--t-s); }
+.game__key li::before { content: ''; display: inline-block; width: 1.6em; border-top: 4px solid; margin-right: 0.5em; vertical-align: middle; }
+.game__key .is-you::before { border-color: #8fd0ff; }
+.game__key .is-model::before { border-color: var(--c-accent); border-top-style: dotted; }
+.game__end { display: flex; flex-wrap: wrap; gap: 0.75em; align-items: center; min-height: 5.5em; }
+.game__say { flex: 1 1 20rem; }
+.game__say strong { display: block; font-family: var(--f-display); font-size: var(--t-l); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+.game__note { font-size: var(--t-xs); color: var(--c-muted); max-width: 70ch; }
 
 /* ---------- Hire ---------- */
 .hire { padding-block: 16vh 12vh; row-gap: calc(var(--u) * 4); }
