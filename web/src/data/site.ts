@@ -5,7 +5,7 @@ export const isLang = (v: string): v is Lang => (langs as readonly string[]).inc
 
 export const site = {
   name: 'NRW Air',
-  url: 'https://nrw-air.vercel.app', // placeholder until Vercel gives the real address
+  url: 'https://nrw-air-quality.vercel.app',
   github: 'https://github.com/mirilkikani/nrw-air-quality',
   linkedin: 'https://www.linkedin.com/in/mirilkikani',
 };

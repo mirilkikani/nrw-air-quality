@@ -12,9 +12,9 @@ export type Transition = {
 let current: Transition = {
   leave: (c) => gsap.timeline()
     .set(c, { autoAlpha: 1 })
-    .fromTo(c.querySelector('.curtain__panel'), { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: ease.inOut }),
+    .fromTo(c, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: ease.inOut }),
   enter: (c) => gsap.timeline()
-    .to(c.querySelector('.curtain__panel'), { yPercent: -100, duration: 0.9, ease: ease.inOut })
+    .to(c, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.9, ease: ease.inOut })
     .set(c, { autoAlpha: 0 }),
 };
 
