@@ -39,8 +39,10 @@ def day_hours(day):
 
 
 def values(frame, hours):
-    """24 values in the order of `hours`, None where missing."""
+    """One value per German clock hour 0 to 23, None where missing (also on clock-change days)."""
     s = frame.set_index("hour_utc")["ugm3"].reindex(hours)
+    clock = hours.tz_localize("UTC").tz_convert(ZONE).hour
+    s = s.groupby(clock).first().reindex(range(24))
     return [None if pd.isna(v) else round(float(v), 1) for v in s]
 
 

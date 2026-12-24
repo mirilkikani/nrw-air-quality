@@ -1,0 +1,9 @@
+# Exact versions for the daily job, so it runs the same every day (no Streamlit).
+requests==2.34.2
+pandas==3.1.2
+numpy==2.5.5
+duckdb==2.0.1
+dbt-core==1.12.8
+dbt-duckdb==1.12.0
+scikit-learn==1.10.0
+joblib==1.6.0

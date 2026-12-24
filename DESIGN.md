@@ -227,6 +227,14 @@ AQI gauges, Inter, a blue-purple gradient, a Leaflet map. Changed:
   phone its frame rate (16 fps): the sky now changes once, behind the layers (46 fps, same as the rest of the page).
   QA: axe 0 serious on 14 pages x 2 sizes, no overflow, no clipped headings at 390 and 320 px.
 
+- 2026-12-23: Daily refresh. .github/workflows/daily-refresh.yml runs the pipeline twice each morning and force-pushes
+  main + the 4 data JSON files to the branch "live" (Vercel production branch). It never touches main. A push to main
+  only republishes with the newest data from live. src/check_web_data.py is the gate: wrong day, missing stations,
+  empty hours, wrong units, missing cities or old measurements stop the job and the site keeps its last data.
+  Site text no longer has fixed end dates (history lead, partial year, year list); the hero says Tomorrow, Today or
+  Last forecast from the visitor's clock. Exports handle 23 and 25 hour days. "15 tests" was wrong: dbt runs 11 tests
+  (15 counts the 4 models). Vercel Hobby blocks commits by other authors on private repos, so the repo must be public.
+
 ## Open points (next sessions)
 - Known lint error: set-state-in-effect in RankingRace.tsx:50 (older code, works).
 - Deploy on Vercel (Miril signs up), then set the real URL in web/src/data/site.ts (placeholder nrw-air.vercel.app).
@@ -234,6 +242,5 @@ AQI gauges, Inter, a blue-purple gradient, a Leaflet map. Changed:
 - Still SVG globe (no WebGL / reduced motion) has no continents; could draw the land mask outline once in SVG.
 - History mobile scroll is 46 fps (home 60): the --haze tween restyles the page on every chapter change. Try fewer animated properties.
 - German copy on History is unchecked by Miril.
-- Refresh check.json daily: add `python src/export_check.py` after train_model/forecast in the run order (repo CLAUDE.md is Miril's file; he adds it).
 - German band names ("Mäßig", "Befriedigend") and the new Check/Globe German copy are unchecked by Miril.
 - EEA colours in web/src/data/bands.ts are UNVERIFIED (limits match two summaries; the EEA page itself was 503 on 2026-12-17 and 2026-12-22). Read the page when it is back, swap in its colours.
