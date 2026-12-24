@@ -6,7 +6,7 @@
 // Opt a link out with data-no-transition. Back/forward re-inits the page without the curtain.
 import { useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { boot, cleanup, enter, leave, onPage, type PageFn } from './index';
+import { boot, cleanup, enter, leave, onPage, scrollToTarget, type PageFn } from './index';
 
 export function Engine({ setup }: { setup?: () => void }) {
   const router = useRouter();
@@ -25,7 +25,14 @@ export function Engine({ setup }: { setup?: () => void }) {
       const a = (e.target as Element).closest('a');
       if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download') || a.hasAttribute('data-no-transition')) return;
       const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || url.pathname === location.pathname) return; // external, hash or same page
+      if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return; // external or hash
+      if (url.pathname === location.pathname) { // already on this page: glide back to the top
+        e.preventDefault();
+        if (mode.current !== 'idle') return;
+        if (location.hash) history.pushState(null, '', url.pathname + url.search);
+        scrollToTarget(0);
+        return;
+      }
       e.preventDefault(); // next/link sees defaultPrevented and stands down
       if (mode.current !== 'idle') return;
       mode.current = 'push';
