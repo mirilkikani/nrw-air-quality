@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react';
+import { AirDots } from '@/components/AirDots';
 import forecast from '@/data/forecast.json';
 import { copy, type Lang } from '@/data/site';
 import { setHaze } from '@/motion/sky';
@@ -20,6 +21,10 @@ function worstMoment() {
   );
   return best;
 }
+
+// Dots per pollutant: 0.1 µg each, or more per dot when tomorrow is so dirty that the screen would be full.
+const MOST = 1200;
+const perDot = (p: Pollutant) => Math.max(1, Math.ceil((dayMax(p) * 10) / MOST)) / 10;
 
 const START = worstMoment();
 const KEY = 'nrw-air-station';
@@ -45,6 +50,7 @@ export function SkyHero({ lang }: { lang: Lang }) {
   const station = own ?? (saved >= 0 ? saved : START.station);
   const [pollutant, setPollutant] = useState<Pollutant>('no2');
   const [hour, setHour] = useState(START.hour);
+  const [playing, setPlaying] = useState(false);
   const id = useId();
 
   const choose = (i: number) => {
@@ -60,16 +66,23 @@ export function SkyHero({ lang }: { lang: Lang }) {
 
   useEffect(() => { setHaze(haze); }, [haze]);
 
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setInterval(() => setHour((h) => (h + 1) % 24), 800);
+    return () => clearInterval(timer);
+  }, [playing]);
+
   const hh = String(hour).padStart(2, '0');
   const label = pollutant === 'no2' ? 'NO2' : 'PM10';
 
   return (
     <section className="hero" aria-labelledby={`${id}-h`}>
+      <AirDots count={Math.round((value ?? 0) / perDot(pollutant))} max={MOST} />
       <p className="hero__day" data-reveal="fade" data-intro>
         {t[age]} · {formatDay(forecast.day, lang)}
       </p>
       <p className="hero__by" data-reveal="fade" data-intro data-delay="0.1">
-        {t.by} <a href="#hire">{t.open}</a>
+        {t.by} <a href="#hire">{t.open}</a> · <a href="#how">{t.how}</a>
       </p>
 
       <h1 id={`${id}-h`} className="hero__city" data-reveal="up" data-intro>
@@ -119,6 +132,7 @@ export function SkyHero({ lang }: { lang: Lang }) {
       </div>
 
       <div className="hours" data-reveal="fade" data-intro data-delay="0.35">
+        <button type="button" className="hours__play" onClick={() => setPlaying((on) => !on)}>{playing ? t.pause : t.play}</button>
         <label htmlFor={`${id}-hour`} className="field__label">
           {t.hour} <output htmlFor={`${id}-hour`} className="hours__now">{hh}:00</output>
           <span className="hours__hint"> · {t.sliderHint}</span>
@@ -131,14 +145,14 @@ export function SkyHero({ lang }: { lang: Lang }) {
           max={23}
           step={1}
           value={hour}
-          onChange={(e) => setHour(Number(e.target.value))}
+          onChange={(e) => { setPlaying(false); setHour(Number(e.target.value)); }}
           aria-valuetext={`${hh}:00, ${label} ${value ?? 'no data'} ${t.unit}`}
           style={{ '--p': hour / 23 } as React.CSSProperties}
         />
         <div className="hours__scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
       </div>
 
-      <p className="hero__foot">{s.name} · {hh}:00 · {t.relative}</p>
+      <p className="hero__foot">{s.name} · {hh}:00 · {t.relative}{value !== null && <> {t.dots.replace('{x}', String(perDot(pollutant)).replace('.', lang === 'de' ? ',' : '.')).replace('{p}', label)}</>}</p>
     </section>
   );
 }
