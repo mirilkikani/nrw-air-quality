@@ -243,6 +243,18 @@ AQI gauges, Inter, a blue-purple gradient, a Leaflet map. Changed:
   site.ts: nrw-air-quality.vercel.app; the old placeholder was a 404 and sat in every canonical link. Header menu was cut off
   at 320 px, it now wraps. QA: 8 pages x 2 languages x 3 widths, axe 0 serious, transitions, language switch, back, reduced motion.
 
+- 2026-12-24: Session 8, three playable ideas approved by Miril and built. One object carries them: the dot.
+  A) Hero: components/AirDots.tsx, one dark dot per 0.1 µg in a cubic metre of air (more per dot on very dirty days), the pointer
+  blows them away, "Play the day" runs the hours. Dark, so white text only gains contrast.
+  B) How it works: components/HowItWorks.tsx replaces Pipeline.tsx (five layers) and sits right after the quote. 640 real
+  station-hours (src/export_story.py -> story.json, run by hand, not daily) go from stations to table to wind pattern to
+  forecast to check. Scroll position alone sets every dot, so it also runs backwards. The technical facts are the small line per
+  step. The day in steps 4 and 5 comes from check.json (biggest swing of the last 7 days), so it changes daily.
+  C) Check page: components/BeatModel.tsx, draw a forecast and compare with the model. Mouse, finger or keyboard.
+  Reduced motion: dots stand still, the story jumps from picture to picture. Without JavaScript the five steps are a plain list.
+  QA: home and check, EN/DE, 1440, 390 and 320 px: axe 0 serious, no overflow. Simulated phone (4x slower CPU): hero 60 fps,
+  story 43 to 52 fps (33 before the dot colours were computed once), LCP 1.3 to 1.8 s, layout shift 0.
+
 ## Open points (next sessions)
 - Known lint error: set-state-in-effect in RankingRace.tsx:50 (older code, works).
 - Miril reads the new German copy: Tips, About, FAQ, Credits, 404 (pages.ts), plus Globe, Check, band names.
