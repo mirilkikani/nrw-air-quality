@@ -80,23 +80,23 @@ export const copy = {
       method:
         'City average: the mean of all stations that measure the pollutant. Days with fewer than 150 hourly values are left out. German time.',
       winter: {
-        h: 'Winters weigh more.',
+        h: 'Winters weigh more',
         body: 'Stable, cold air keeps exhaust near the ground. The rows for December to February are the darkest.',
         a: 'Dec to Feb',
         b: 'Jun to Aug',
       },
       sunday: {
-        h: 'Sundays are cleaner.',
+        h: 'Sundays are cleaner',
         body: 'Traffic is the main source of NO2 in cities, and on Sundays there is less of it.',
         a: 'Mon to Fri',
         b: 'Sunday',
       },
       newYear: {
-        h: 'The year starts with a cloud.',
+        h: 'The year starts with a cloud',
         body: 'PM10 in the first hour of the year, average of the stations. A normal hour is about {mean}. Within a few hours the air is back to normal.',
       },
       worst: {
-        h: 'The worst days.',
+        h: 'The worst days',
         no2: 'Highest NO2 days',
         pm10: 'Highest PM10 days',
         body: 'Daily averages across all stations. The rows with these days are lit.',
@@ -247,23 +247,23 @@ export const copy = {
       method:
         'Stadtmittel: der Mittelwert aller Stationen, die den Schadstoff messen. Tage mit weniger als 150 Stundenwerten sind nicht enthalten. Deutsche Zeit.',
       winter: {
-        h: 'Winter wiegen schwerer.',
+        h: 'Winter wiegen schwerer',
         body: 'Stabile, kalte Luft hält Abgase nahe am Boden. Die Zeilen von Dezember bis Februar sind die dunkelsten.',
         a: 'Dez bis Feb',
         b: 'Jun bis Aug',
       },
       sunday: {
-        h: 'Sonntage sind sauberer.',
+        h: 'Sonntage sind sauberer',
         body: 'Verkehr ist die Hauptquelle für NO2 in Städten, und sonntags gibt es davon weniger.',
         a: 'Mo bis Fr',
         b: 'Sonntag',
       },
       newYear: {
-        h: 'Das Jahr beginnt mit einer Wolke.',
+        h: 'Das Jahr beginnt mit einer Wolke',
         body: 'PM10 in der ersten Stunde des Jahres, Mittel der Stationen. Eine normale Stunde liegt bei etwa {mean}. Nach wenigen Stunden ist die Luft wieder normal.',
       },
       worst: {
-        h: 'Die schlimmsten Tage.',
+        h: 'Die schlimmsten Tage',
         no2: 'Tage mit dem höchsten NO2',
         pm10: 'Tage mit dem höchsten PM10',
         body: 'Tagesmittel über alle Stationen. Die Zeilen dieser Tage leuchten.',
