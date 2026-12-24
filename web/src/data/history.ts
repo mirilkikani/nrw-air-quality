@@ -45,13 +45,17 @@ export const weekHaze = weeks.map((w) => ({ no2: sNo2(w.no2), pm10: sPm10(w.pm10
 /** Weeks whose Monday falls in December, January or February. */
 export const winterWeeks = weeks.flatMap((w, i) => ([12, 1, 2].includes(Number(w.start.slice(5, 7))) ? [i] : []));
 
-export const yearMeans = [2024, 2025, 2026].map((year) => {
+const years = [...new Set(days.map(([d]) => Number(d.slice(0, 4))))];
+
+/** Yearly NO2 averages. A year joins after 90 days: a few January days are not a yearly average. */
+export const yearMeans = years.flatMap((year) => {
   const part = days.filter(([d]) => d.startsWith(String(year)));
-  return { year, no2: part.reduce((a, d) => a + d[1], 0) / part.length };
+  if (part.length < 90) return [];
+  return [{ year, no2: part.reduce((a, d) => a + d[1], 0) / part.length, partial: raw.to.startsWith(String(year)) && !raw.to.endsWith('-12-31') }];
 });
 
 /** Year ticks for the diary: the row where each year starts. */
-export const yearMarks = [2024, 2025, 2026].map((year) => ({ year, week: Math.max(0, weekOf(`${year}-01-01`)) }));
+export const yearMarks = years.map((year) => ({ year, week: Math.max(0, weekOf(`${year}-01-01`)) }));
 
 export const history = raw;
 export const worstNo2Max = Math.max(...raw.worst.no2.map((d) => d.value));

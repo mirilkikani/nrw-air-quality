@@ -18,7 +18,7 @@ MIN_VALUES = 150  # a full day has about 190 values (8 stations x 24 h); drop pa
 
 
 def r(x, digits=1):
-    return None if x is None else round(float(x), digits)
+    return None if x is None or x != x else round(float(x), digits)  # x != x: NaN
 
 
 def main():

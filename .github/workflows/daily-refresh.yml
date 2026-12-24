@@ -1,0 +1,109 @@
+# Keeps the website's forecast fresh.
+#
+# Every morning: download new data, build and test the tables, train, forecast, check the result,
+# then publish main + the fresh data files to the branch "live". Vercel shows "live" as production.
+# This job never pushes to main. If any step fails, "live" stays as it was and GitHub sends an email.
+#
+# After a merge into main it only republishes: new code with the newest data from "live".
+name: Daily refresh
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # 03:17 in German winter, 04:17 in summer; yesterday is complete by then
+    - cron: "17 6 * * *" # second try, also picks up late measurements
+  push:
+    branches: [main]
+  workflow_dispatch: # "Run workflow" button: always a full run
+
+permissions:
+  contents: write # to push the branch "live"
+
+concurrency:
+  group: daily-refresh # one at a time, never two pushes at once
+
+env:
+  TZ: Europe/Berlin # the scripts use "today"; it must be the German day
+  PYTHONUTF8: "1"
+  DATA_FILES: web/src/data/forecast.json web/src/data/countries.json web/src/data/history.json web/src/data/check.json
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150 # the first run downloads three years (over an hour); later runs take minutes
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: After a merge, reuse the newest data
+        id: reuse
+        if: github.event_name == 'push'
+        run: |
+          if git fetch --depth=1 origin live; then
+            git checkout FETCH_HEAD -- $DATA_FILES
+            echo "done=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No live branch yet: doing a full run."
+          fi
+
+      - uses: actions/setup-python@v7
+        if: steps.reuse.outputs.done != 'true'
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements-pipeline.txt
+
+      - name: Install packages
+        if: steps.reuse.outputs.done != 'true'
+        run: pip install -r requirements-pipeline.txt
+
+      # Finished months never change, so keep them between runs. Only recent months are downloaded again.
+      - uses: actions/cache/restore@v6
+        if: steps.reuse.outputs.done != 'true'
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: raw-
+
+      - name: Download
+        if: steps.reuse.outputs.done != 'true'
+        run: |
+          python src/download_uba.py
+          python src/download_weather.py
+
+      # Saved even when a download failed half way, so the next run continues instead of starting again.
+      - uses: actions/cache/save@v6
+        if: always() && steps.reuse.outputs.done != 'true'
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Build and test the tables
+        if: steps.reuse.outputs.done != 'true'
+        run: |
+          python src/load_raw.py
+          dbt build --project-dir dbt --profiles-dir dbt
+
+      - name: Train and forecast
+        if: steps.reuse.outputs.done != 'true'
+        run: |
+          python src/train_model.py
+          python src/forecast.py
+
+      - name: Write and check the website data
+        if: steps.reuse.outputs.done != 'true'
+        run: |
+          python src/export_web.py
+          python src/export_countries.py
+          python src/export_history.py
+          python src/export_check.py
+          python src/check_web_data.py
+
+      - name: Publish to the branch "live"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B live
+          git add $DATA_FILES
+          git commit --allow-empty -m "Data refresh $(date +%F)"
+          git push --force origin live

@@ -30,9 +30,16 @@ function readSaved() {
 }
 const noSubscribe = () => () => {};
 
+// Is the forecast really for tomorrow? The page is static, so only the visitor's clock can tell (German date).
+function forecastAge(): 'label' | 'labelToday' | 'labelOld' {
+  const day = (shift: number) => new Date(Date.now() + shift * 86_400_000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+  return forecast.day >= day(1) ? 'label' : forecast.day === day(0) ? 'labelToday' : 'labelOld';
+}
+
 export function SkyHero({ lang }: { lang: Lang }) {
   const t = copy[lang].hero;
   const saved = useSyncExternalStore(noSubscribe, readSaved, () => -1);
+  const age = useSyncExternalStore(noSubscribe, forecastAge, () => 'label' as const);
   const [own, setOwn] = useState<number | null>(null);
   const picked = own !== null || saved >= 0;
   const station = own ?? (saved >= 0 ? saved : START.station);
@@ -59,7 +66,7 @@ export function SkyHero({ lang }: { lang: Lang }) {
   return (
     <section className="hero" aria-labelledby={`${id}-h`}>
       <p className="hero__day" data-reveal="fade" data-intro>
-        {t.label} · {formatDay(forecast.day, lang)}
+        {t[age]} · {formatDay(forecast.day, lang)}
       </p>
       <p className="hero__by" data-reveal="fade" data-intro data-delay="0.1">
         {t.by} <a href="#hire">{t.open}</a>
