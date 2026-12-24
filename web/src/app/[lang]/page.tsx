@@ -2,12 +2,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Finale } from '@/components/Finale';
 import { Globe } from '@/components/Globe';
-import { Pipeline } from '@/components/Pipeline';
+import { HowItWorks } from '@/components/HowItWorks';
 import { SkyHero } from '@/components/SkyHero';
+import { liveliestDays, longDay } from '@/data/days';
 import forecast from '@/data/forecast.json';
 import { globeCountries } from '@/data/globe';
 import { pages } from '@/data/pages';
 import { copy, isLang, site, type Lang } from '@/data/site';
+import story from '@/data/story.json';
 
 const num = (v: number, lang: Lang, digits = 1) => v.toFixed(digits).replace('.', lang === 'de' ? ',' : '.');
 
@@ -27,10 +29,21 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = copy[lang];
-  const { pipe, hire } = pages[lang].home;
+  const { how, hire } = pages[lang].home;
   const rows = ranking();
   const names = new Intl.DisplayNames([lang], { type: 'region' });
   const places = globeCountries().map((c) => ({ ...c, name: names.of(c.code) ?? c.code }));
+
+  const [day] = liveliestDays(1);
+  const facts: Record<string, string> = {
+    empty: String(story.dots.filter((d) => d[1] === null).length),
+    all: String(story.dots.length),
+    calm: num(story.calm, lang),
+    windy: num(story.windy, lang),
+    miss: day ? num(day.miss, lang) : '',
+    test: num(7.08, lang, 2),
+  };
+  const steps = how.steps.map((s) => ({ ...s, b: s.b.replace(/\{(\w+)\}/g, (_, k: string) => facts[k]) }));
 
   return (
     <>
@@ -45,6 +58,8 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         </p>
         <p className="quote__answer" data-reveal="fade">{t.quote.answer}</p>
       </section>
+
+      {day && <HowItWorks heading={how.h} steps={steps} labels={how.labels} day={day} dayLabel={`${day.name}, ${longDay(day.day, lang)}`} />}
 
       <section className="list" aria-labelledby="list-h">
         <h2 id="list-h" className="list__heading" data-split="lines">{t.list.heading}</h2>
@@ -76,9 +91,8 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         </dl>
         <p className="facts__body" data-reveal="fade">{t.model.body}</p>
         <p className="facts__body" data-reveal="fade">{t.model.weak}</p>
+        <p className="facts__body" data-reveal="up"><Link className="btn" href={`/${lang}/check`}><span>{t.model.game}</span></Link></p>
       </section>
-
-      <Pipeline heading={pipe.h} steps={pipe.steps} />
 
       <section className="hire" id="hire" aria-labelledby="hire-h">
         <h2 id="hire-h" className="hire__heading" data-split="lines">{hire.h}</h2>
