@@ -545,3 +545,9 @@ html:not(.js) .how__steps { display: grid; gap: 3rem; }
 }
 /* Small laptops: the hour slider stays on the first screen. */
 @media (min-width: 768px) and (max-height: 760px) { .hero { row-gap: 0.75rem; padding-top: 5rem; } }
+/* Station and pollutant stay on one line on laptops. */
+@media (min-width: 1100px) {
+  .hero__controls { flex-wrap: nowrap; }
+  .hero__controls .field--toggle { flex: none; width: min-content; flex-wrap: wrap; min-width: 9.5rem; }
+  .hero__controls label.field { min-width: 0; }
+}
