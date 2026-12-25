@@ -15,7 +15,7 @@ export default function GlobalNotFound() {
       <body className="nf">
         <main className="nf__main" id="main">
           <p className="nf__code">404</p>
-          <h1 className="nf__title">Nothing here.</h1>
+          <h1 className="nf__title">Nothing here</h1>
           <p className="nf__sub">At least the air is clean.</p>
           <p className="nf__sub" lang="de">Hier ist nichts. Wenigstens ist die Luft sauber.</p>
           <p className="nf__links">
