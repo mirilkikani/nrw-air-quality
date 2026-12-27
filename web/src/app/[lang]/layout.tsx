@@ -5,7 +5,7 @@ import { Header } from '@/components/Header';
 import { Motion } from '@/components/Motion';
 import forecast from '@/data/forecast.json';
 import { copy, isLang, langs, site } from '@/data/site';
-import { archivo } from '../fonts';
+import { archivo, serif } from '../fonts';
 import '../globals.css';
 
 export const dynamicParams = false;
@@ -55,7 +55,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
     description: t.description,
   };
   return (
-    <html lang={lang} className={archivo.variable} suppressHydrationWarning>
+    <html lang={lang} className={`${archivo.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: flags }} />
       </head>

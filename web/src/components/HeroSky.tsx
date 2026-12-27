@@ -8,7 +8,7 @@ import { program, SKY, SMOKE } from '@/motion/heroGl';
 type Props = { day: string; hour: number; haze: number; widest: string; paused: boolean; onSlow: () => void };
 
 // Sunrise and sunset in Essen as German clock hours (8.6 = 08:36), so the sky fits the season.
-function sunTimes(day: string) {
+export function sunTimes(day: string) {
   const rad = Math.PI / 180;
   const noonUtc = new Date(day + 'T12:00:00Z');
   const dayOfYear = (noonUtc.getTime() - Date.UTC(noonUtc.getUTCFullYear(), 0, 0)) / 864e5;
@@ -55,7 +55,7 @@ export function HeroSky(props: Props) {
 
     const num = () => hero.querySelector<HTMLElement>('.hero__num');
 
-    // Picture of the number for the shader, in the same place and width as the real text.
+    // Picture of the number for the shader. It has room around it, so the smoke is not cut off.
     function picture(value: string) {
       const c = document.createElement('canvas');
       c.width = 2048;
@@ -63,18 +63,16 @@ export function HeroSky(props: Props) {
       const el = num();
       if (!value || !el) return c;
       const g = c.getContext('2d')!;
-      const style = getComputedStyle(el);
       const w = box[2] / 1.2, h = box[3] / 1.4;
       g.scale(2048 / box[2], 1024 / box[3]);
-      g.font = `800 ${parseFloat(style.fontSize)}px ${style.fontFamily}`;
+      const family = getComputedStyle(el).fontFamily;
+      const font = (px: number) => (g.font = `700 ${px}px ${family}`);
+      font(100);
+      // one size for the whole day, so the number does not jump
       const widest = g.measureText(live.current.widest).width;
+      font(Math.min(h * 1.12, ((w * 0.98) / widest) * 100));
       const m = g.measureText(value);
-      // the real text decides the width; wide (clean) or narrow (hazy) like the rest of the page
-      const now = g.measureText(el.textContent || value).width;
-      const fit = Math.min(w / now, w / Math.min(m.width, widest));
-      g.translate(w * 0.1, h * 0.2 + h / 2);
-      g.scale(fit, 1);
-      g.fillText(value, 0, (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+      g.fillText(value, w * 0.1 + (w * 0.98 - m.width) * (W < 900 ? 0.5 : 0.6), h * 0.7 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
       return c;
     }
     function load(unit: number, value: string) {
@@ -84,18 +82,20 @@ export function HeroSky(props: Props) {
       gl.generateMipmap(gl.TEXTURE_2D);
     }
     function place() {
-      const el = num();
-      if (!el) return;
+      const stage = hero.querySelector('.sh-stage');
+      const say = hero.querySelector('.sh-say');
+      if (!stage || !say) return;
       const h = hero.getBoundingClientRect();
-      const s = el.getBoundingClientRect();
-      box = [s.left - h.left - s.width * 0.1, s.top - h.top - s.height * 0.2, s.width * 1.2, s.height * 1.4];
+      const st = stage.getBoundingClientRect();
+      const room = say.getBoundingClientRect().top - st.top - 16;
+      box = [st.left - h.left - st.width * 0.1, st.top - h.top - room * 0.2, st.width * 1.2, room * 1.4];
     }
-    function setNumber(force = false) {
+    function setNumber() {
       const el = num();
       if (!smoke || !el || !W) return;
       const value = el.textContent || '';
-      const key = `${value} ${Math.round(el.getBoundingClientRect().width)} ${W} ${H}`;
-      if (key === shown && !force) return;
+      const key = `${value} ${live.current.widest} ${W} ${H}`;
+      if (key === shown) return;
       place();
       load(0, text || value);
       load(1, value);
@@ -158,7 +158,7 @@ export function HeroSky(props: Props) {
       };
       const ease = (perSecond: number) => (still() ? 1 : 1 - Math.exp(-perSecond * dt));
       for (const k of ['day', 'dusk', 'haze'] as const) now[k] += (goal[k] - now[k]) * ease(3);
-      const dot = hero.querySelector<HTMLElement>('.curve__sun');
+      const dot = hero.querySelector<HTMLElement>('.sh-sun');
       if (dot) {
         const h = hero.getBoundingClientRect();
         const d = dot.getBoundingClientRect();
