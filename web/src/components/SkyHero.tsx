@@ -100,13 +100,13 @@ export function SkyHero({ lang }: { lang: Lang }) {
             {de ? `Ich sage die Luft in ${city(s.name)} voraus.` : `I forecast the air over ${city(s.name)}.`}
           </h1>
           <p className="sh-lede">
-            {de ? 'Ich bin Miril Kikani, Datenanalyst und M.Sc.-Student, ab sofort bereit für eine Werkstudentenstelle.' : 'I’m Miril Kikani, data analyst and M.Sc. student, ready for a Werkstudent role now.'}
+            {de
+              ? 'Die Luft von morgen, Stunde für Stunde, an 8 Messstationen in 4 Städten in NRW, aus amtlichen Luft- und Wetterdaten.'
+              : 'Tomorrow’s air, hour by hour, at 8 stations in 4 NRW cities, built from official air and weather data.'}
           </p>
-          <p className="sh-buttons">
-            <a className="btn btn--fill" href="https://www.mirilkikani.com/work"><span>{de ? 'Meine Projekte' : 'See my work'}</span></a>
-            <a className="btn" href="https://www.mirilkikani.com/cv/Miril_Kikani_CV.pdf"><span>{de ? 'Lebenslauf' : 'Download CV'}</span></a>
+          <p className="sh-facts">
+            {de ? 'Ein Projekt von' : 'A project by'} <a className="sh-by" href="https://www.mirilkikani.com">Miril Kikani</a>
           </p>
-          <p className="sh-facts">{de ? 'Bis zu 20 Std. pro Woche, Englisch C1, Deutsch A2' : 'Up to 20 h a week, English C1, German A2'}</p>
         </div>
         <div className="sh-stage">
           <p className="hero__num" aria-hidden="true">{show(value)}</p>
@@ -118,29 +118,35 @@ export function SkyHero({ lang }: { lang: Lang }) {
 
       <div className="sh-ctl">
         <div className="sh-row">
-          <div className="sh-cities" role="group" aria-label={t.cityLabel}>
-            {cities.map((c) => {
-              const first = forecast.stations.findIndex((st) => city(st.name) === c && values(st, pollutant).some((v) => v !== null));
-              const on = city(s.name) === c;
-              return (
-                <button key={c} type="button" className={`chip${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => choose(first < 0 ? 0 : first)}>
-                  {c}
+          <label className="sh-pick">
+            <span>{de ? '1. Stadt wählen' : '1. Choose your city'}</span>
+            <select className="sh-station" value={station} onChange={(e) => choose(Number(e.target.value))}>
+              {cities.map((c) => (
+                <optgroup key={c} label={c}>
+                  {forecast.stations.map((st, i) => (city(st.name) === c ? <option key={st.code} value={i}>{st.name}</option> : null))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          <div className="sh-pick" role="group" aria-label={de ? 'Messwert' : 'What to show'}>
+            <span aria-hidden="true">{de ? '2. Was anzeigen' : '2. What to show'}</span>
+            <div className="sh-pair">
+              {(['no2', 'pm10'] as const).map((p) => (
+                <button key={p} type="button" className={`chip${pollutant === p ? ' is-on' : ''}`} aria-pressed={pollutant === p} onClick={() => setPollutant(p)}>
+                  {p === 'no2' ? (de ? 'Abgase (NO₂)' : 'Traffic gas (NO₂)') : (de ? 'Feinstaub (PM10)' : 'Fine dust (PM10)')}
                 </button>
-              );
-            })}
+              ))}
+            </div>
           </div>
-          <select className="sh-station" aria-label={t.station} value={station} onChange={(e) => choose(Number(e.target.value))}>
-            {forecast.stations.map((st, i) => <option key={st.code} value={i}>{st.name}</option>)}
-          </select>
-          {(['no2', 'pm10'] as const).map((p) => (
-            <button key={p} type="button" className={`chip${pollutant === p ? ' is-on' : ''}`} aria-pressed={pollutant === p} onClick={() => setPollutant(p)}>
-              {p === 'no2' ? 'NO₂' : 'PM10'}
-            </button>
-          ))}
-          <button type="button" className="chip" onClick={() => setPlaying((on) => !on)}>{playing ? t.pause : t.play}</button>
-          <button type="button" className="chip" onClick={() => setStill((v) => !v)}>
-            {still ? (de ? 'Bewegung fortsetzen' : 'Resume motion') : (de ? 'Bewegung anhalten' : 'Pause motion')}
-          </button>
+          <div className="sh-pick sh-pick--end">
+            <span>{de ? '3. Orangen Punkt ziehen, oder' : '3. Drag the orange dot, or'}</span>
+            <div className="sh-pair">
+              <button type="button" className="chip" onClick={() => setPlaying((on) => !on)}>{playing ? t.pause : t.play}</button>
+              <button type="button" className="sh-motion" onClick={() => setStill((v) => !v)}>
+                {still ? (de ? 'Bewegung fortsetzen' : 'Resume motion') : (de ? 'Bewegung anhalten' : 'Pause motion')}
+              </button>
+            </div>
+          </div>
         </div>
 
         <div className="sh-path">
