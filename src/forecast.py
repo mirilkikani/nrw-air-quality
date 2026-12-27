@@ -6,7 +6,6 @@ Writes app/forecast_tomorrow.csv (small, so it can go to GitHub).
 Run after download_uba, download_weather, load_raw and `dbt build`:
     python src/forecast.py
 """
-from datetime import timedelta
 from pathlib import Path
 
 import duckdb
@@ -23,7 +22,8 @@ ZONE = "Europe/Berlin"
 
 def tomorrow_hours():
     """All hours of tomorrow in German time, as UTC without time zone."""
-    start = pd.Timestamp.now(tz=ZONE).normalize() + timedelta(days=1)
+    # DateOffset counts calendar days; 24 fixed hours would be wrong when the clocks change
+    start = pd.Timestamp.now(tz=ZONE).normalize() + pd.DateOffset(days=1)
     end = start + pd.DateOffset(days=1)
     hours = pd.date_range(start, end, freq="h", inclusive="left")
     return hours.tz_convert("UTC").tz_localize(None)
