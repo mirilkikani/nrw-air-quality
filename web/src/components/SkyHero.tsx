@@ -97,7 +97,7 @@ export function SkyHero({ lang }: { lang: Lang }) {
       <div className="sh-top">
         <div className="sh-copy">
           <h1 id={`${id}-h`} className="sh-title" data-reveal="up" data-intro>
-            {de ? `Ich sage die Luft in ${city(s.name)} voraus.` : `I forecast the air over ${city(s.name)}.`}
+            {de ? `Ich sage die Luftqualität in ${city(s.name)} voraus.` : `I forecast the air over ${city(s.name)}.`}
           </h1>
           <p className="sh-lede">
             {de
