@@ -8,12 +8,16 @@ import type { Transition } from '@/engine/transition';
 const DUR = 1.6; // seconds
 const NS = 'http://www.w3.org/2000/svg';
 
-const SMOKE = `precision mediump float;
+const SMOKE = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
 uniform vec2 res; uniform float t;
 float hash(vec2 p){ p=fract(p*vec2(.1031,.1137)); p+=dot(p,p.yx+19.19); return fract((p.x+p.y)*p.x); }
 float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
-float fbm(vec2 p){ p/=512.; return .5*vn(mod(p*5.,64.))+.27*vn(p*10.+7.)+.15*vn(p*21.+3.)+.08*vn(p*43.); }
+float fbm(vec2 p){ p/=512.; return .5*vn(p*5.)+.27*vn(p*10.+7.)+.15*vn(p*21.+3.)+.08*vn(p*43.); }
 void main(){
   vec2 uv=vec2(gl_FragCoord.x/res.x, 1.-gl_FragCoord.y/res.y);
   vec2 q=uv*vec2(426.,240.);
@@ -106,9 +110,6 @@ export function wind(): Transition {
       filter.setAttribute(key, String(value));
       image.setAttribute(key, String(value));
     }
-    const top = box.scrollTop;
-    image.setAttribute('y', String(top - 100));
-    filter.setAttribute('y', String(top - 100));
     sky.width = Math.round(w * 0.5);
     sky.height = Math.round(h * 0.5);
     smoke?.gl.viewport(0, 0, sky.width, sky.height);
