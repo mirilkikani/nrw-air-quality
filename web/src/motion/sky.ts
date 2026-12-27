@@ -53,8 +53,8 @@ const state = { haze: 0.35 };
 export function setupSky() {
   program = setBackground(frag, {
     uHaze: { value: state.haze },
-    uClear: { value: rgb('#285fae') },
-    uSmog: { value: rgb('#6f665a') },
+    uClear: { value: rgb('#1b2750') },
+    uSmog: { value: rgb('#5a3a3c') },
   });
   apply();
 }
