@@ -19,6 +19,16 @@ The model is weakest on sudden PM10 peaks. On 25 January 2026 the stations measu
 
 More detail: [model](docs/results_model.md), [baselines](docs/results_baselines.md), [error per station, hour and day](docs/results_evaluation.md), [data quality](docs/data_quality.md).
 
+## Tableau dashboard
+
+**[Can you breathe today? (Tableau Public)](https://public.tableau.com/app/profile/mirl.kikani/viz/Canyoubreathetoday/Dashboard1)**
+
+A dark map of the 8 stations and NO2 month by month. Click a station to filter the trend. Data: the same pipeline, exported with [tableau/export_tableau.py](tableau/export_tableau.py). The short explanations on the dashboard were written with AI from the data. They are fixed text, not generated live.
+
+- The two highest stations average about 31 µg/m³ NO2, almost double the lowest (16).
+- Days with little wind average 28, windy days 17.
+- At 7 am, weekdays average 29 and weekends 18.
+
 ## How it works
 
 ```
