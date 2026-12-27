@@ -586,3 +586,19 @@ html:not(.js) .how__steps { display: grid; gap: 3rem; }
 body:has(.hero) .frame { font-family: var(--font-mono), monospace; font-weight: 400; text-transform: uppercase; font-size: 0.8rem; }
 body:has(.hero) .frame__name { font-weight: 400; text-transform: none; }
 @media (max-width: 767px) { body:has(.hero) .frame { font-size: 0.68rem; } }
+
+/* ---------- One look on every page: the home page's faces and shapes ---------- */
+/* The font variables are set on <html>, so the tokens resolve there. */
+h1, h2, h3, .tip__h, .finale__link, .game__say strong, .nf__title, #main .how__heading, #main .how__steps h3 {
+  font-family: var(--f-display); font-weight: 500; font-stretch: normal; letter-spacing: -0.01em;
+}
+/* numbers keep their bold sans figures */
+.facts__grid dd, .globe__val, .stats dd, .check__read dd, .check__stats dd { font-family: var(--font-figure), system-ui, sans-serif; font-weight: 700; }
+.btn { font-family: var(--font-mono), monospace; font-weight: 400; font-size: 0.875rem; border-radius: 8px; overflow: clip; }
+.chip, select { border-radius: 8px; }
+.frame { font-family: var(--font-mono), monospace; font-weight: 400; text-transform: uppercase; font-size: 0.8rem; }
+.frame__name { font-weight: 400; text-transform: none; }
+@media (max-width: 767px) { .frame { font-size: 0.68rem; } }
+.globe__all, .prose__link, .nf__links a, .race__play, .hours__play { border-radius: 8px; }
+.field--toggle label:first-of-type { border-radius: 8px 0 0 8px; }
+.field--toggle label:last-of-type { border-radius: 0 8px 8px 0; }
