@@ -511,15 +511,16 @@ html:not(.js) .how__steps { display: grid; gap: 3rem; }
   color: var(--c-fg); background: linear-gradient(#101a33, #24304a 55%, #6d3a28); /* seen without WebGL */
 }
 .sh-top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 2rem; align-items: center; padding-block: 0.75rem; }
-.sh-day { margin: 0 0 0.75rem; font-size: var(--t-s); color: var(--c-muted); }
-.sh-title { margin: 0 0 1.1rem; font-family: var(--font-serif), Georgia, serif; font-weight: 500; font-size: clamp(2.3rem, 4.8vw, 4.5rem); line-height: 1.05; text-wrap: balance; overflow-wrap: break-word; }
-.sh-lede { margin: 0 0 1.25rem; max-width: 36ch; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.45; }
+.sh-title { margin: 0 0 1.25rem; font-family: var(--font-serif), Georgia, serif; font-weight: 500; font-size: clamp(2.5rem, 5.2vw, 4.75rem); line-height: 1.05; text-wrap: balance; overflow-wrap: break-word; }
+.sh-lede { margin: 0 0 1.6rem; max-width: 34ch; font-size: 1.19rem; line-height: 1.5; }
+.sh-facts { margin: 1rem 0 0; font-size: 0.9375rem; }
+.sh-proof a { color: inherit; text-decoration: underline; }
 .sh-lede a { text-decoration: underline; text-decoration-color: var(--c-accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .sh-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
 .sh-stage { display: flex; flex-direction: column; justify-content: flex-end; align-self: stretch; min-height: 16rem; min-width: 0; }
-.hero__num { margin: auto 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(6.5rem, 19vw, 16rem); line-height: 1; text-align: center; }
+.hero__num { margin: auto 0; font-family: var(--font-figure), var(--f-display); font-weight: 700; font-size: clamp(7rem, 21vw, 17rem); line-height: 1; text-align: center; }
 .smoking .hero__num { visibility: hidden; }
-.sh-say { margin: 0; font-size: var(--t-s); }
+.sh-say { margin: 0; font-size: 1rem; }
 .sh-ctl { display: grid; gap: 0.5rem; }
 .sh-row, .sh-cities { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .sh-cities { margin-right: auto; }
@@ -539,7 +540,7 @@ html:not(.js) .how__steps { display: grid; gap: 3rem; }
 .sh-hrs span { position: absolute; translate: -50%; }
 .sh-hrs span:first-child { translate: -1rem; }
 .sh-hrs span:last-child { translate: calc(-100% + 1rem); }
-.sh-proof { margin: 0; font-size: var(--t-xs); color: var(--c-muted); }
+.sh-proof { margin: 0; font-size: 0.9375rem; }
 @media (max-width: 900px) {
   .sh-top { grid-template-columns: minmax(0, 1fr); align-content: space-evenly; gap: 0.75rem; }
   .sh-stage { min-height: 11rem; }
@@ -547,8 +548,9 @@ html:not(.js) .how__steps { display: grid; gap: 3rem; }
 @media (max-width: 600px) {
   #main > section.hero { padding-block: 4rem 1rem; }
   .sh-title { font-size: clamp(2rem, 10vw, 2.6rem); margin-bottom: 0.6rem; }
-  .sh-day { margin-bottom: 0.4rem; }
-  .sh-lede { margin-bottom: 0.8rem; font-size: var(--t-s); }
+  .sh-lede { margin-bottom: 1rem; font-size: 1.0625rem; }
+  .sh-facts { margin-top: 0.7rem; font-size: 0.875rem; }
+  .sh-say, .sh-proof { font-size: 0.875rem; }
   .hero .chip { padding-inline: 0.65rem; }
   .sh-path { height: 4rem; }
 }
@@ -568,3 +570,11 @@ html:not(.js) .how__steps { display: grid; gap: 3rem; }
 
 .hero .btn--fill { background: var(--c-accent); border-color: var(--c-accent); color: #111111; }
 .hero .btn--fill::before { background: var(--c-accent); }
+
+/* The hero's faces and shapes: plain text in Inter, menu, buttons and hours in mono. */
+#main > section.hero { font-family: var(--font-body), system-ui, sans-serif; font-weight: 400; }
+.hero .chip, .hero .sh-station { font-family: var(--font-body), system-ui, sans-serif; font-weight: 500; font-size: 0.9375rem; border-radius: 8px; }
+.hero .btn { font-family: var(--font-mono), monospace; font-weight: 400; font-size: 0.875rem; border-radius: 8px; }
+body:has(.hero) .frame { font-family: var(--font-mono), monospace; font-weight: 400; text-transform: uppercase; font-size: 0.8rem; }
+body:has(.hero) .frame__name { font-weight: 400; text-transform: none; }
+@media (max-width: 767px) { body:has(.hero) .frame { font-size: 0.68rem; } }
