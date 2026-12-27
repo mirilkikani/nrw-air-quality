@@ -2,7 +2,7 @@
 import { useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react';
 import { HeroSky, sunTimes } from '@/components/HeroSky';
 import forecast from '@/data/forecast.json';
-import { copy, site, type Lang } from '@/data/site';
+import { copy, type Lang } from '@/data/site';
 import { setHaze } from '@/motion/sky';
 
 type Pollutant = 'no2' | 'pm10';
@@ -36,18 +36,10 @@ function readSaved() {
 }
 const noSubscribe = () => () => {};
 
-// Is the forecast really for tomorrow? The page is static, so only the visitor's clock can tell (German date).
-function forecastAge(): 'label' | 'labelToday' | 'labelOld' {
-  const day = (shift: number) => new Date(Date.now() + shift * 86_400_000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
-  return forecast.day >= day(1) ? 'label' : forecast.day === day(0) ? 'labelToday' : 'labelOld';
-}
-
 export function SkyHero({ lang }: { lang: Lang }) {
   const t = copy[lang].hero;
   const saved = useSyncExternalStore(noSubscribe, readSaved, () => -1);
-  const age = useSyncExternalStore(noSubscribe, forecastAge, () => 'label' as const);
   const [own, setOwn] = useState<number | null>(null);
-  const picked = own !== null || saved >= 0;
   const station = own ?? (saved >= 0 ? saved : START.station);
   const [pollutant, setPollutant] = useState<Pollutant>('no2');
   const [hour, setHour] = useState(START.hour);
@@ -104,15 +96,17 @@ export function SkyHero({ lang }: { lang: Lang }) {
 
       <div className="sh-top">
         <div className="sh-copy">
-          <p className="sh-day">{t[age]} · {formatDay(forecast.day, lang)}</p>
           <h1 id={`${id}-h`} className="sh-title" data-reveal="up" data-intro>
             {de ? `Ich sage die Luft in ${city(s.name)} voraus.` : `I forecast the air over ${city(s.name)}.`}
           </h1>
-          <p className="sh-lede">{t.by} <a href="#hire">{t.open}</a></p>
-          <p className="sh-buttons">
-            <a className="btn btn--fill" href="#how"><span>{t.how}</span></a>
-            <a className="btn" href={site.github} rel="noopener"><span>GitHub</span></a>
+          <p className="sh-lede">
+            {de ? 'Ich bin Miril Kikani, Datenanalyst und M.Sc.-Student, ab sofort bereit für eine Werkstudentenstelle.' : 'I’m Miril Kikani, data analyst and M.Sc. student, ready for a Werkstudent role now.'}
           </p>
+          <p className="sh-buttons">
+            <a className="btn btn--fill" href="https://www.mirilkikani.com/work"><span>{de ? 'Meine Projekte' : 'See my work'}</span></a>
+            <a className="btn" href="https://www.mirilkikani.com/cv/Miril_Kikani_CV.pdf"><span>{de ? 'Lebenslauf' : 'Download CV'}</span></a>
+          </p>
+          <p className="sh-facts">{de ? 'Bis zu 20 Std. pro Woche, Englisch C1, Deutsch A2' : 'Up to 20 h a week, English C1, German A2'}</p>
         </div>
         <div className="sh-stage">
           <p className="hero__num" aria-hidden="true">{show(value)}</p>
@@ -164,8 +158,9 @@ export function SkyHero({ lang }: { lang: Lang }) {
         </div>
         <p className="sh-proof">
           {de
-            ? `Meine ${gas}-Vorhersage. Der Fehler meines Modells ist ${BETTER[pollutant]} % kleiner als bei einer einfachen Vergleichsmethode. ${picked ? '' : 'Start: die Station mit dem höchsten NO₂-Wert, bei Sonnenuntergang.'}`
-            : `My model’s ${gas} forecast. Its error is ${BETTER[pollutant]}% lower than a simple baseline. ${picked ? '' : 'Opening on the station with the highest NO₂, at sunset.'}`}
+            ? `Die ${gas}-Vorhersage meines Modells für ${formatDay(forecast.day, lang)}. Ihr Fehler ist ${BETTER[pollutant]} % kleiner als bei einer einfachen Vergleichsmethode.`
+            : `My model’s ${gas} forecast for ${formatDay(forecast.day, lang)}. Its error is ${BETTER[pollutant]}% lower than a simple baseline.`}{' '}
+          <a href="#how">{t.how}</a>
         </p>
       </div>
     </section>
