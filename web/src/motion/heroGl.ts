@@ -47,7 +47,7 @@ void main(){
     trail+=a*T(p-vec2(f*u*(.16+.5*haze),-f*u*.1)+vec2(j*.25,j*.75)*u*f*(.5+haze),2.+f*4.);sum+=a;
   }
   trail/=sum;
-  float puff=trail*(.35+1.1*smoothstep(.3,.7,c))*(.35+1.05*haze);
+  float puff=trail*(.4+1.25*smoothstep(.3,.7,c))*(.55+1.15*haze);
   float eat=1.-smoothstep(.62-.22*haze,.95,c+.35*smoothstep(0.,1.,(q.y-box.y/u)*.6)*haze+near*.5)*.75;
   float al=clamp(core*eat+puff*(1.-core*eat),0.,1.);
   vec3 cream=vec3(.945,.922,.867);
