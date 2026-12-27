@@ -203,7 +203,7 @@ export const copy = {
       noData: 'Diese Station misst kein PM10.',
       play: 'Tag abspielen',
       pause: 'Pause',
-      dots: 'Jeder dunkle Punkt ist {x} µg {p} in einem Kubikmeter Luft. Puste sie mit dem Zeiger weg.',
+      dots: 'Jeder dunkle Punkt steht für {x} µg {p} in einem Kubikmeter Luft. Puste sie mit dem Zeiger weg.',
       how: 'So geht’s',
     },
     quote: {
@@ -230,8 +230,8 @@ export const copy = {
     },
     model: {
       heading: 'Wie gut ist die Vorhersage?',
-      body: 'Getestet an jeder Stunde ab dem 1. Dezember 2025: Das Modell liegt bei NO2 im Mittel 7,08 µg/m³ daneben, bei PM10 6,07. Der Wert von vor zwei Tagen liegt 11,62 und 8,65 daneben.',
-      weak: 'Die Schwäche: plötzliche PM10-Spitzen. An den schlimmsten Tagen sagte es etwa die Hälfte des gemessenen Werts voraus.',
+      body: 'Getestet an jeder Stunde ab dem 1. Dezember 2025: Das Modell liegt bei NO2 im Mittel 7,08 µg/m³ daneben, bei PM10 6,07. Wer einfach den Wert von vor zwei Tagen nimmt, liegt 11,62 bzw. 8,65 daneben.',
+      weak: 'Die Schwäche: plötzliche PM10-Spitzen. An den schlimmsten Tagen sagte das Modell etwa die Hälfte des gemessenen Werts voraus.',
       game: 'Schlägst du das Modell?',
     },
     history: {
@@ -239,7 +239,7 @@ export const copy = {
       description:
         'Drei Jahre NO2 und PM10 in Nordrhein-Westfalen als Himmelstagebuch: eine Zeile pro Woche, gefärbt nach der Luftqualität.',
       h1: 'Drei Jahre Himmel',
-      lead: 'Jede Zeile ist eine Woche Luft über NRW, von Januar 2024 bis {to}. Helle Zeilen sind saubere Wochen. Dunkelbraune Zeilen sind dunstige.',
+      lead: 'Jede Zeile ist eine Woche Luft über NRW, von Januar 2024 bis {to}. Helle Zeilen sind saubere Wochen. Dunkelbraune Zeilen sind diesige Wochen.',
       diaryLabel: 'Himmelstagebuch, eine Zeile pro Woche. Linke Spalte NO2, rechte Spalte PM10.',
       no2: 'NO2',
       pm10: 'PM10',
@@ -247,7 +247,7 @@ export const copy = {
       method:
         'Stadtmittel: der Mittelwert aller Stationen, die den Schadstoff messen. Tage mit weniger als 150 Stundenwerten sind nicht enthalten. Deutsche Zeit.',
       winter: {
-        h: 'Winter wiegen schwerer',
+        h: 'Im Winter ist die Luft schlechter',
         body: 'Stabile, kalte Luft hält Abgase nahe am Boden. Die Zeilen von Dezember bis Februar sind die dunkelsten.',
         a: 'Dez bis Feb',
         b: 'Jun bis Aug',
@@ -270,7 +270,7 @@ export const copy = {
       },
       trend: {
         h: 'Wird es blauer?',
-        body: 'Nicht klar erkennbar. Drei Jahre sind zu kurz für einen Trend, und das Wetter bewegt diese Zahlen stärker als jede Veränderung von Jahr zu Jahr.',
+        body: 'Nicht eindeutig. Drei Jahre sind zu kurz für einen Trend, und das Wetter bewegt diese Zahlen stärker als jede Veränderung von Jahr zu Jahr.',
         partial: 'bis {to}',
         label: 'NO2 im Jahresmittel',
       },
@@ -318,7 +318,7 @@ export const copy = {
       better: 'An diesem Tag lag das Modell näher dran als sein üblicher Fehler von {x} µg/m³.',
       worse: 'An diesem Tag lag das Modell weiter daneben als sein üblicher Fehler von {x} µg/m³.',
       tableCaption: 'Vorhersage und Messwerte nach Stunde',
-      note: 'Diese 7 Tage liegen nach der Trainingszeit. Der Check nutzt das gemessene Wetter des Tages, keine Wettervorhersage, und ist deshalb etwas milder als die Wirklichkeit. Ruhige Tage sind außerdem leichter als der Durchschnitt.',
+      note: 'Diese 7 Tage liegen nach der Trainingszeit. Der Check nutzt das gemessene Wetter des Tages, keine Wettervorhersage, und schneidet deshalb etwas besser ab als in der Praxis. Ruhige Tage sind außerdem leichter als der Durchschnitt.',
       details: 'Jede Stunde, jede Station',
     },
     game: {
