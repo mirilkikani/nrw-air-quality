@@ -47,7 +47,6 @@ export function HeroSky(props: Props) {
     let sky = program(skyCanvas, SKY, ['r', 's', 't', 'day', 'dusk', 'haze']);
     let smoke = program(smokeCanvas, SMOKE, ['A', 'B', 'r', 'm', 'box', 't', 'k', 'haze', 'px', 'push']);
     const still = () => calm || stopped.current;
-    const mouse = { x: -9e3, y: -9e3, on: 0 };
     const now = { day: 0.3, dusk: 1, haze: live.current.haze };
     const sun = [0.7, 0.2];
     let W = 0, H = 0, box = [0, 0, 1, 1], fade = 1, shown = '', text = '';
@@ -136,17 +135,6 @@ export function HeroSky(props: Props) {
     smokeCanvas.addEventListener('webglcontextlost', lost);
     if (!sky) skyCanvas.hidden = true;
 
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      const b = hero.getBoundingClientRect();
-      mouse.x = e.clientX - b.left;
-      mouse.y = e.clientY - b.top;
-      mouse.on = 1;
-    };
-    const leave = () => (mouse.on = 0);
-    hero.addEventListener('pointermove', move);
-    hero.addEventListener('pointerleave', leave);
-
     let raf = 0, seen = true, clock = 0, last = 0, slow = 0;
     function draw(dt: number) {
       const { day, hour, haze } = live.current;
@@ -182,8 +170,8 @@ export function HeroSky(props: Props) {
         gl.uniform2f(u.r, smokeCanvas.width, smokeCanvas.height);
         gl.uniform1f(u.px, sharp);
         gl.uniform4f(u.box, box[0], box[1], box[2], box[3]);
-        gl.uniform2f(u.m, mouse.x, mouse.y);
-        gl.uniform1f(u.push, still() ? 0 : mouse.on);
+        gl.uniform2f(u.m, -9e3, -9e3); // no pointer effect on the number
+        gl.uniform1f(u.push, 0);
         gl.uniform1f(u.t, clock + 20);
         gl.uniform1f(u.k, fade * fade * (3 - 2 * fade));
         gl.uniform1f(u.haze, now.haze);
@@ -249,8 +237,6 @@ export function HeroSky(props: Props) {
       watch?.disconnect();
       sizes.disconnect();
       sight.disconnect();
-      hero.removeEventListener('pointermove', move);
-      hero.removeEventListener('pointerleave', leave);
       smokeCanvas.removeEventListener('webglcontextlost', lost);
       hero.classList.remove('smoking');
       for (const k of ['pointerdown', 'keydown', 'wheel', 'touchmove']) removeEventListener(k, open);
