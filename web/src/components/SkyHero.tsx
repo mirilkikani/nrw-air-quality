@@ -100,8 +100,12 @@ export function SkyHero({ lang }: { lang: Lang }) {
             {de ? `Ich sage die Luft in ${city(s.name)} voraus.` : `I forecast the air over ${city(s.name)}.`}
           </h1>
           <p className="sh-lede">
-            {de ? 'Ein Datenprojekt von Miril Kikani.' : 'A data project by Miril Kikani.'}{' '}
-            <a href="#hire">{de ? 'Offen für Werkstudentenstellen und Praktika' : 'Open to working student roles and internships'}</a>
+            {de
+              ? 'Die Luft von morgen, Stunde für Stunde, an 8 Messstationen in 4 Städten in NRW, aus amtlichen Luft- und Wetterdaten.'
+              : 'Tomorrow’s air, hour by hour, at 8 stations in 4 NRW cities, built from official air and weather data.'}
+          </p>
+          <p className="sh-facts">
+            {de ? 'Ein Projekt von' : 'A project by'} <a className="sh-by" href="https://www.mirilkikani.com">Miril Kikani</a>
           </p>
         </div>
         <div className="sh-stage">
