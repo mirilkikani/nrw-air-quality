@@ -34,7 +34,7 @@ Open-Meteo (weather)         ─┘   raw       clean   scikit-   checked      N
 4. **Forecast.** Every hour of tomorrow, for each station.
 5. **Check and publish.** A last script stops the update if the day is wrong, a station is missing or values look broken. The site then keeps its last good data.
 
-A GitHub Actions job ([daily-refresh.yml](.github/workflows/daily-refresh.yml)) runs all of this every morning.
+A GitHub Actions job ([daily-refresh.yml](.github/workflows/daily-refresh.yml)) runs all of this every morning. It then rebuilds [mirilkikani.com](https://www.mirilkikani.com), which shows the forecast on its first screen.
 
 ## What went wrong
 

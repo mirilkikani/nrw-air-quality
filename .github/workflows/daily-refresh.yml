@@ -107,3 +107,17 @@ jobs:
           git add $DATA_FILES
           git commit --allow-empty -m "Data refresh $(date +%F)"
           git push --force origin live
+
+      # The first screen of mirilkikani.com shows this forecast. It reads the file when it is built.
+      - name: Rebuild the portfolio site
+        if: steps.reuse.outputs.done != 'true'
+        env:
+          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }} # secret link, never in the code
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "No deploy hook set, skipping."
+            exit 0
+          fi
+          sleep 330 # GitHub serves the old file for up to 5 minutes after a push
+          curl -fsS -X POST -o /dev/null "$DEPLOY_HOOK"
+          echo "Portfolio rebuild started."
