@@ -59,9 +59,9 @@ export function BeatModel({ days, labels: t, lang }: { days: (StationDay & { lab
       c.restore();
     };
     stroke(mine, '#8fd0ff', 5);
-    if (keys && !done && mine[hour] !== null) { c.fillStyle = '#ffd25a'; c.beginPath(); c.arc(X(hour), Y(mine[hour]!), 8, 0, 6.29); c.fill(); }
+    if (keys && !done && mine[hour] !== null) { c.fillStyle = '#ff7a4d'; c.beginPath(); c.arc(X(hour), Y(mine[hour]!), 8, 0, 6.29); c.fill(); }
     if (done) {
-      stroke(day.forecast, '#ffd25a', 3.5, part, [2, 8]);
+      stroke(day.forecast, '#ff7a4d', 3.5, part, [2, 8]);
       stroke(day.measured, '#fff', 4, part);
     }
   }, [day, done, hour, keys, mine, top]);
