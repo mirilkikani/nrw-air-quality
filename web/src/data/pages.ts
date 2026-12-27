@@ -13,7 +13,7 @@ export const links = {
   cams: 'https://atmosphere.copernicus.eu',
   naturalEarth: 'https://www.naturalearthdata.com',
   uba_data: 'https://luftdaten.umweltbundesamt.de',
-  archivo: 'https://fonts.google.com/specimen/Archivo',
+  fonts: 'https://fonts.google.com/',
 };
 
 type Item = { h: string; b: string };
@@ -89,7 +89,7 @@ const en = {
       { q: 'Where does the data come from?', a: 'Air data: Umweltbundesamt, with data from the German state and federal networks. Weather and the world view: Open-Meteo. See the Credits page.' },
       { q: 'How far can I trust the forecast?', a: 'It is a statistical model, not a promise. On average it misses NO2 by 7.08 µg/m³ and PM10 by 6.07. It is weak on sudden PM10 peaks. Use it as a guide, not for health decisions.' },
       { q: 'Why does it only use values 48 hours old?', a: 'When you forecast tomorrow today, yesterday’s late values are not in yet. Using them would be cheating. The model sticks to what is really known.' },
-      { q: 'Why is the sky brown?', a: 'The page colour is the data. Blue is clean air, brown-grey is the worst hour of that day for the pollutant you picked. The colour compares an hour with the worst hour of tomorrow, not with a legal limit.' },
+      { q: 'Why is the sky brown?', a: 'The page colour is the data. Deep blue is clean air, warm red-brown is the worst hour of that day for the pollutant you picked. The colour compares an hour with the worst hour of tomorrow, not with a legal limit.' },
       { q: 'Are the colours the official air quality index?', a: 'The limits follow the European Air Quality Index. The exact colours are my own. I could not read the index page itself when I built this, so I matched the limits from summaries.' },
       { q: 'Why only eight stations?', a: 'These are the stations in Dortmund, Essen, Düsseldorf and Köln that this project downloads. The same code could take more.' },
       { q: 'Does the site track me?', a: 'No cookies, no analytics and no adverts. The site only loads its own files.' },
@@ -110,7 +110,7 @@ const en = {
       { name: 'European Air Quality Index', text: 'The limits of the bands follow the index of the European Environment Agency. The colours are our own.', href: links.eea },
     ],
     tools_items: [
-      { name: 'Archivo', text: 'Typeface by Omnibus-Type, SIL Open Font License, via Google Fonts. Its width axis carries the haze.', href: links.archivo },
+      { name: 'Google Fonts', text: 'Playfair Display for headlines, Inter for text, DM Mono for menu and buttons, Archivo for numbers. SIL Open Font License, via Google Fonts.', href: links.fonts },
       { name: 'Next.js and React', text: 'The site.' },
       { name: 'GSAP and Lenis', text: 'Motion and smooth scrolling.' },
       { name: 'OGL', text: 'WebGL for the sky and the globe.' },
@@ -221,7 +221,7 @@ const de: typeof en = {
       { q: 'Woher kommen die Daten?', a: 'Luftdaten: Umweltbundesamt, mit Daten der Messnetze der Länder und des Bundes. Wetter und Weltansicht: Open-Meteo. Siehe die Seite Quellen.' },
       { q: 'Wie weit kann ich der Vorhersage trauen?', a: 'Sie ist ein statistisches Modell, kein Versprechen. Im Mittel liegt sie bei NO2 7,08 µg/m³ daneben und bei PM10 6,07. Bei plötzlichen PM10-Spitzen ist sie schwach. Nutzen Sie sie als Orientierung, nicht für Gesundheitsentscheidungen.' },
       { q: 'Warum nutzt es nur 48 Stunden alte Werte?', a: 'Wer heute morgen vorhersagt, hat die späten Werte von gestern noch nicht. Sie zu nutzen wäre geschummelt. Das Modell bleibt bei dem, was wirklich bekannt ist.' },
-      { q: 'Warum ist der Himmel braun?', a: 'Die Seitenfarbe sind die Daten. Blau ist saubere Luft, braungrau ist die schlechteste Stunde des Tages für den gewählten Schadstoff. Die Farbe vergleicht eine Stunde mit der schlechtesten Stunde von morgen, nicht mit einem Grenzwert.' },
+      { q: 'Warum ist der Himmel braun?', a: 'Die Seitenfarbe sind die Daten. Dunkelblau ist saubere Luft, warmes Rotbraun ist die schlechteste Stunde des Tages für den gewählten Schadstoff. Die Farbe vergleicht eine Stunde mit der schlechtesten Stunde von morgen, nicht mit einem Grenzwert.' },
       { q: 'Sind die Farben der offizielle Luftqualitätsindex?', a: 'Die Grenzen folgen dem Europäischen Luftqualitätsindex. Die genauen Farben sind meine eigenen. Die Indexseite selbst konnte ich beim Bauen nicht lesen, deshalb habe ich die Grenzen aus Zusammenfassungen übernommen.' },
       { q: 'Warum nur acht Stationen?', a: 'Das sind die Stationen in Dortmund, Essen, Düsseldorf und Köln, die dieses Projekt herunterlädt. Derselbe Code könnte mehr verarbeiten.' },
       { q: 'Verfolgt mich die Seite?', a: 'Keine Cookies, keine Analyse und keine Werbung. Die Seite lädt nur ihre eigenen Dateien.' },
@@ -242,7 +242,7 @@ const de: typeof en = {
       { name: 'Europäischer Luftqualitätsindex', text: 'Die Grenzen der Stufen folgen dem Index der Europäischen Umweltagentur. Die Farben sind unsere eigenen.', href: links.eea },
     ],
     tools_items: [
-      { name: 'Archivo', text: 'Schrift von Omnibus-Type, SIL Open Font License, über Google Fonts. Ihre Breitenachse trägt den Dunst.', href: links.archivo },
+      { name: 'Google Fonts', text: 'Playfair Display für Überschriften, Inter für Text, DM Mono für Menü und Buttons, Archivo für Zahlen. SIL Open Font License, über Google Fonts.', href: links.fonts },
       { name: 'Next.js und React', text: 'Die Seite.' },
       { name: 'GSAP und Lenis', text: 'Bewegung und weiches Scrollen.' },
       { name: 'OGL', text: 'WebGL für Himmel und Globus.' },

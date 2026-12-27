@@ -2,18 +2,18 @@
 @property --haze { syntax: '<number>'; inherits: true; initial-value: 0.35; }
 
 :root {
-  --c-clear: #285fae;          /* clear Ruhr winter sky, white text 6.4:1 */
-  --c-smog: #6f665a;           /* brown-grey industrial haze, white text 5.6:1 */
+  --c-clear: #1b2750;          /* clear Ruhr winter sky, white text 6.4:1 */
+  --c-smog: #5a3a3c;           /* brown-grey industrial haze, white text 5.6:1 */
   --c-bg: color-mix(in oklab, var(--c-clear), var(--c-smog) calc(var(--haze) * 100%));
-  --c-fg: #ffffff;
-  --c-muted: rgb(255 255 255 / 0.9);
-  --c-line: rgb(255 255 255 / 0.22);
-  --c-accent: #ffd25a;         /* the sun: current hour and focus only */
+  --c-fg: #f1ebdd;
+  --c-muted: rgb(241 235 221 / 0.85);
+  --c-line: rgb(241 235 221 / 0.3);
+  --c-accent: #ff7a4d;         /* the sun: current hour and focus only */
   --c-night: rgb(8 14 28 / 0.5); /* the dark sky of How it works and the game */
   --c-curtain: #161512;        /* coal dust */
 
-  --f-display: var(--font-archivo), system-ui, sans-serif;
-  --f-body: var(--font-archivo), system-ui, sans-serif;
+  --f-display: var(--font-serif), Georgia, serif;
+  --f-body: var(--font-body), system-ui, sans-serif;
 
   --t-mega: clamp(6rem, 1rem + 22vw, 22rem);
   --t-xl: clamp(2.5rem, 1.4rem + 4.8vw, 6rem);
