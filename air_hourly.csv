@@ -1,0 +1,385 @@
+station_name,day_type,hour,no2,pm10
+Dortmund Brackeler Straße,Weekday,0,25.0,15.5
+Dortmund Brackeler Straße,Weekday,1,21.5,14.5
+Dortmund Brackeler Straße,Weekday,2,20.6,14.1
+Dortmund Brackeler Straße,Weekday,3,22.2,14.1
+Dortmund Brackeler Straße,Weekday,4,27.5,14.8
+Dortmund Brackeler Straße,Weekday,5,32.1,16.0
+Dortmund Brackeler Straße,Weekday,6,35.2,17.8
+Dortmund Brackeler Straße,Weekday,7,36.5,19.2
+Dortmund Brackeler Straße,Weekday,8,34.1,19.7
+Dortmund Brackeler Straße,Weekday,9,30.7,19.2
+Dortmund Brackeler Straße,Weekday,10,29.0,18.1
+Dortmund Brackeler Straße,Weekday,11,28.5,17.4
+Dortmund Brackeler Straße,Weekday,12,30.2,16.9
+Dortmund Brackeler Straße,Weekday,13,32.4,16.8
+Dortmund Brackeler Straße,Weekday,14,35.1,16.7
+Dortmund Brackeler Straße,Weekday,15,37.2,16.3
+Dortmund Brackeler Straße,Weekday,16,38.7,16.1
+Dortmund Brackeler Straße,Weekday,17,40.2,16.4
+Dortmund Brackeler Straße,Weekday,18,41.4,17.2
+Dortmund Brackeler Straße,Weekday,19,41.5,17.5
+Dortmund Brackeler Straße,Weekday,20,40.9,17.7
+Dortmund Brackeler Straße,Weekday,21,39.3,17.7
+Dortmund Brackeler Straße,Weekday,22,36.4,17.4
+Dortmund Brackeler Straße,Weekday,23,31.5,16.8
+Dortmund Brackeler Straße,Weekend,0,30.7,17.2
+Dortmund Brackeler Straße,Weekend,1,27.2,16.4
+Dortmund Brackeler Straße,Weekend,2,24.4,15.6
+Dortmund Brackeler Straße,Weekend,3,23.0,15.3
+Dortmund Brackeler Straße,Weekend,4,23.0,15.2
+Dortmund Brackeler Straße,Weekend,5,23.4,15.1
+Dortmund Brackeler Straße,Weekend,6,22.4,15.3
+Dortmund Brackeler Straße,Weekend,7,21.4,15.4
+Dortmund Brackeler Straße,Weekend,8,20.9,15.3
+Dortmund Brackeler Straße,Weekend,9,22.1,15.0
+Dortmund Brackeler Straße,Weekend,10,22.4,14.6
+Dortmund Brackeler Straße,Weekend,11,23.4,14.5
+Dortmund Brackeler Straße,Weekend,12,25.2,14.5
+Dortmund Brackeler Straße,Weekend,13,27.0,14.3
+Dortmund Brackeler Straße,Weekend,14,28.9,14.2
+Dortmund Brackeler Straße,Weekend,15,30.2,14.3
+Dortmund Brackeler Straße,Weekend,16,32.4,14.5
+Dortmund Brackeler Straße,Weekend,17,35.6,15.3
+Dortmund Brackeler Straße,Weekend,18,38.8,16.0
+Dortmund Brackeler Straße,Weekend,19,40.0,16.9
+Dortmund Brackeler Straße,Weekend,20,41.6,17.5
+Dortmund Brackeler Straße,Weekend,21,38.8,17.1
+Dortmund Brackeler Straße,Weekend,22,35.0,16.5
+Dortmund Brackeler Straße,Weekend,23,30.7,16.0
+Dortmund-Eving,Weekday,0,19.2,15.5
+Dortmund-Eving,Weekday,1,17.8,14.9
+Dortmund-Eving,Weekday,2,17.0,14.7
+Dortmund-Eving,Weekday,3,17.2,14.8
+Dortmund-Eving,Weekday,4,19.0,15.2
+Dortmund-Eving,Weekday,5,22.0,16.8
+Dortmund-Eving,Weekday,6,25.0,19.8
+Dortmund-Eving,Weekday,7,25.7,22.5
+Dortmund-Eving,Weekday,8,23.3,22.4
+Dortmund-Eving,Weekday,9,20.3,21.6
+Dortmund-Eving,Weekday,10,17.4,20.1
+Dortmund-Eving,Weekday,11,15.3,19.0
+Dortmund-Eving,Weekday,12,14.5,18.9
+Dortmund-Eving,Weekday,13,14.3,18.1
+Dortmund-Eving,Weekday,14,14.5,17.9
+Dortmund-Eving,Weekday,15,15.7,17.6
+Dortmund-Eving,Weekday,16,17.2,16.9
+Dortmund-Eving,Weekday,17,18.8,16.5
+Dortmund-Eving,Weekday,18,20.5,16.7
+Dortmund-Eving,Weekday,19,22.0,16.9
+Dortmund-Eving,Weekday,20,22.8,17.2
+Dortmund-Eving,Weekday,21,22.9,17.6
+Dortmund-Eving,Weekday,22,23.0,17.1
+Dortmund-Eving,Weekday,23,22.1,17.0
+Dortmund-Eving,Weekend,0,22.1,18.4
+Dortmund-Eving,Weekend,1,20.1,16.8
+Dortmund-Eving,Weekend,2,18.0,16.0
+Dortmund-Eving,Weekend,3,16.7,15.9
+Dortmund-Eving,Weekend,4,15.8,15.2
+Dortmund-Eving,Weekend,5,14.8,15.0
+Dortmund-Eving,Weekend,6,14.5,15.3
+Dortmund-Eving,Weekend,7,13.9,14.9
+Dortmund-Eving,Weekend,8,13.0,15.0
+Dortmund-Eving,Weekend,9,12.2,14.9
+Dortmund-Eving,Weekend,10,11.3,14.7
+Dortmund-Eving,Weekend,11,10.5,14.1
+Dortmund-Eving,Weekend,12,10.0,14.0
+Dortmund-Eving,Weekend,13,9.6,13.7
+Dortmund-Eving,Weekend,14,9.8,13.7
+Dortmund-Eving,Weekend,15,11.2,14.0
+Dortmund-Eving,Weekend,16,13.3,14.8
+Dortmund-Eving,Weekend,17,16.3,16.5
+Dortmund-Eving,Weekend,18,18.2,17.4
+Dortmund-Eving,Weekend,19,20.3,17.5
+Dortmund-Eving,Weekend,20,22.8,18.7
+Dortmund-Eving,Weekend,21,24.1,19.3
+Dortmund-Eving,Weekend,22,23.9,19.0
+Dortmund-Eving,Weekend,23,22.5,18.4
+Düsseldorf Corneliusstraße,Weekday,0,23.7,16.1
+Düsseldorf Corneliusstraße,Weekday,1,21.4,15.2
+Düsseldorf Corneliusstraße,Weekday,2,20.3,14.8
+Düsseldorf Corneliusstraße,Weekday,3,20.3,14.8
+Düsseldorf Corneliusstraße,Weekday,4,24.3,15.3
+Düsseldorf Corneliusstraße,Weekday,5,31.4,16.5
+Düsseldorf Corneliusstraße,Weekday,6,37.5,18.6
+Düsseldorf Corneliusstraße,Weekday,7,38.5,19.8
+Düsseldorf Corneliusstraße,Weekday,8,36.1,20.3
+Düsseldorf Corneliusstraße,Weekday,9,33.9,20.2
+Düsseldorf Corneliusstraße,Weekday,10,32.4,20.4
+Düsseldorf Corneliusstraße,Weekday,11,31.8,19.9
+Düsseldorf Corneliusstraße,Weekday,12,32.3,19.0
+Düsseldorf Corneliusstraße,Weekday,13,32.5,18.7
+Düsseldorf Corneliusstraße,Weekday,14,34.4,18.3
+Düsseldorf Corneliusstraße,Weekday,15,36.6,17.8
+Düsseldorf Corneliusstraße,Weekday,16,38.8,17.6
+Düsseldorf Corneliusstraße,Weekday,17,40.8,17.5
+Düsseldorf Corneliusstraße,Weekday,18,39.8,17.9
+Düsseldorf Corneliusstraße,Weekday,19,39.1,18.4
+Düsseldorf Corneliusstraße,Weekday,20,38.1,18.3
+Düsseldorf Corneliusstraße,Weekday,21,36.3,18.0
+Düsseldorf Corneliusstraße,Weekday,22,33.0,17.4
+Düsseldorf Corneliusstraße,Weekday,23,29.2,16.9
+Düsseldorf Corneliusstraße,Weekend,0,29.8,16.9
+Düsseldorf Corneliusstraße,Weekend,1,27.0,16.4
+Düsseldorf Corneliusstraße,Weekend,2,24.4,16.0
+Düsseldorf Corneliusstraße,Weekend,3,22.5,16.0
+Düsseldorf Corneliusstraße,Weekend,4,22.4,15.8
+Düsseldorf Corneliusstraße,Weekend,5,22.9,16.0
+Düsseldorf Corneliusstraße,Weekend,6,23.0,16.2
+Düsseldorf Corneliusstraße,Weekend,7,22.6,16.1
+Düsseldorf Corneliusstraße,Weekend,8,22.8,16.3
+Düsseldorf Corneliusstraße,Weekend,9,22.8,16.2
+Düsseldorf Corneliusstraße,Weekend,10,22.4,15.8
+Düsseldorf Corneliusstraße,Weekend,11,22.4,15.7
+Düsseldorf Corneliusstraße,Weekend,12,23.8,15.8
+Düsseldorf Corneliusstraße,Weekend,13,25.0,15.4
+Düsseldorf Corneliusstraße,Weekend,14,26.2,15.1
+Düsseldorf Corneliusstraße,Weekend,15,27.5,14.9
+Düsseldorf Corneliusstraße,Weekend,16,29.8,15.0
+Düsseldorf Corneliusstraße,Weekend,17,33.0,15.2
+Düsseldorf Corneliusstraße,Weekend,18,36.0,16.1
+Düsseldorf Corneliusstraße,Weekend,19,37.3,16.9
+Düsseldorf Corneliusstraße,Weekend,20,37.0,17.1
+Düsseldorf Corneliusstraße,Weekend,21,34.9,16.7
+Düsseldorf Corneliusstraße,Weekend,22,32.7,16.7
+Düsseldorf Corneliusstraße,Weekend,23,29.2,16.1
+Düsseldorf-Lörick,Weekday,0,17.7,13.8
+Düsseldorf-Lörick,Weekday,1,16.7,13.8
+Düsseldorf-Lörick,Weekday,2,15.5,13.7
+Düsseldorf-Lörick,Weekday,3,15.2,13.5
+Düsseldorf-Lörick,Weekday,4,15.9,13.6
+Düsseldorf-Lörick,Weekday,5,18.0,13.7
+Düsseldorf-Lörick,Weekday,6,21.5,15.2
+Düsseldorf-Lörick,Weekday,7,23.2,16.6
+Düsseldorf-Lörick,Weekday,8,21.7,16.3
+Düsseldorf-Lörick,Weekday,9,18.7,16.0
+Düsseldorf-Lörick,Weekday,10,15.8,16.1
+Düsseldorf-Lörick,Weekday,11,13.6,15.5
+Düsseldorf-Lörick,Weekday,12,12.0,14.6
+Düsseldorf-Lörick,Weekday,13,11.1,14.1
+Düsseldorf-Lörick,Weekday,14,11.2,13.8
+Düsseldorf-Lörick,Weekday,15,11.8,13.4
+Düsseldorf-Lörick,Weekday,16,13.4,13.2
+Düsseldorf-Lörick,Weekday,17,15.4,13.2
+Düsseldorf-Lörick,Weekday,18,17.0,13.2
+Düsseldorf-Lörick,Weekday,19,19.0,13.4
+Düsseldorf-Lörick,Weekday,20,20.0,13.6
+Düsseldorf-Lörick,Weekday,21,20.7,13.9
+Düsseldorf-Lörick,Weekday,22,20.3,14.0
+Düsseldorf-Lörick,Weekday,23,19.4,14.0
+Düsseldorf-Lörick,Weekend,0,19.0,14.4
+Düsseldorf-Lörick,Weekend,1,17.9,14.2
+Düsseldorf-Lörick,Weekend,2,17.3,14.5
+Düsseldorf-Lörick,Weekend,3,16.2,14.4
+Düsseldorf-Lörick,Weekend,4,16.0,14.1
+Düsseldorf-Lörick,Weekend,5,16.4,14.2
+Düsseldorf-Lörick,Weekend,6,16.9,14.5
+Düsseldorf-Lörick,Weekend,7,16.8,14.5
+Düsseldorf-Lörick,Weekend,8,15.5,14.2
+Düsseldorf-Lörick,Weekend,9,13.8,13.9
+Düsseldorf-Lörick,Weekend,10,12.3,13.4
+Düsseldorf-Lörick,Weekend,11,11.0,13.1
+Düsseldorf-Lörick,Weekend,12,10.0,13.1
+Düsseldorf-Lörick,Weekend,13,9.4,12.8
+Düsseldorf-Lörick,Weekend,14,9.6,12.2
+Düsseldorf-Lörick,Weekend,15,10.4,11.9
+Düsseldorf-Lörick,Weekend,16,11.4,11.5
+Düsseldorf-Lörick,Weekend,17,12.4,11.6
+Düsseldorf-Lörick,Weekend,18,14.9,11.8
+Düsseldorf-Lörick,Weekend,19,16.8,12.2
+Düsseldorf-Lörick,Weekend,20,18.6,12.5
+Düsseldorf-Lörick,Weekend,21,18.8,12.8
+Düsseldorf-Lörick,Weekend,22,18.5,13.1
+Düsseldorf-Lörick,Weekend,23,17.9,13.2
+Essen-Ost Steeler Straße,Weekday,0,18.0,14.5
+Essen-Ost Steeler Straße,Weekday,1,16.3,13.5
+Essen-Ost Steeler Straße,Weekday,2,16.0,13.3
+Essen-Ost Steeler Straße,Weekday,3,16.5,13.4
+Essen-Ost Steeler Straße,Weekday,4,19.6,13.8
+Essen-Ost Steeler Straße,Weekday,5,24.8,14.8
+Essen-Ost Steeler Straße,Weekday,6,28.7,16.3
+Essen-Ost Steeler Straße,Weekday,7,29.6,17.6
+Essen-Ost Steeler Straße,Weekday,8,27.4,18.3
+Essen-Ost Steeler Straße,Weekday,9,24.7,18.3
+Essen-Ost Steeler Straße,Weekday,10,22.6,17.7
+Essen-Ost Steeler Straße,Weekday,11,21.4,17.4
+Essen-Ost Steeler Straße,Weekday,12,21.1,18.3
+Essen-Ost Steeler Straße,Weekday,13,21.5,17.9
+Essen-Ost Steeler Straße,Weekday,14,23.0,17.0
+Essen-Ost Steeler Straße,Weekday,15,24.5,16.6
+Essen-Ost Steeler Straße,Weekday,16,26.3,16.1
+Essen-Ost Steeler Straße,Weekday,17,28.3,15.9
+Essen-Ost Steeler Straße,Weekday,18,29.6,15.9
+Essen-Ost Steeler Straße,Weekday,19,29.6,16.0
+Essen-Ost Steeler Straße,Weekday,20,29.0,16.0
+Essen-Ost Steeler Straße,Weekday,21,27.5,15.5
+Essen-Ost Steeler Straße,Weekday,22,24.5,15.1
+Essen-Ost Steeler Straße,Weekday,23,21.3,14.6
+Essen-Ost Steeler Straße,Weekend,0,21.4,15.3
+Essen-Ost Steeler Straße,Weekend,1,19.3,14.7
+Essen-Ost Steeler Straße,Weekend,2,18.2,14.6
+Essen-Ost Steeler Straße,Weekend,3,17.4,14.5
+Essen-Ost Steeler Straße,Weekend,4,17.5,14.6
+Essen-Ost Steeler Straße,Weekend,5,17.9,14.5
+Essen-Ost Steeler Straße,Weekend,6,18.4,14.6
+Essen-Ost Steeler Straße,Weekend,7,18.2,14.7
+Essen-Ost Steeler Straße,Weekend,8,18.1,14.7
+Essen-Ost Steeler Straße,Weekend,9,17.2,14.5
+Essen-Ost Steeler Straße,Weekend,10,15.9,14.6
+Essen-Ost Steeler Straße,Weekend,11,15.8,14.9
+Essen-Ost Steeler Straße,Weekend,12,16.1,15.4
+Essen-Ost Steeler Straße,Weekend,13,16.8,14.9
+Essen-Ost Steeler Straße,Weekend,14,17.5,14.6
+Essen-Ost Steeler Straße,Weekend,15,18.6,14.7
+Essen-Ost Steeler Straße,Weekend,16,20.6,14.6
+Essen-Ost Steeler Straße,Weekend,17,23.5,14.7
+Essen-Ost Steeler Straße,Weekend,18,25.0,15.1
+Essen-Ost Steeler Straße,Weekend,19,26.7,15.2
+Essen-Ost Steeler Straße,Weekend,20,27.5,15.0
+Essen-Ost Steeler Straße,Weekend,21,25.9,15.0
+Essen-Ost Steeler Straße,Weekend,22,23.7,14.7
+Essen-Ost Steeler Straße,Weekend,23,21.3,14.3
+Essen-Schuir (LANUV),Weekday,0,16.2,
+Essen-Schuir (LANUV),Weekday,1,14.9,
+Essen-Schuir (LANUV),Weekday,2,15.0,
+Essen-Schuir (LANUV),Weekday,3,16.0,
+Essen-Schuir (LANUV),Weekday,4,17.3,
+Essen-Schuir (LANUV),Weekday,5,19.9,
+Essen-Schuir (LANUV),Weekday,6,21.3,
+Essen-Schuir (LANUV),Weekday,7,21.9,
+Essen-Schuir (LANUV),Weekday,8,21.4,
+Essen-Schuir (LANUV),Weekday,9,19.6,
+Essen-Schuir (LANUV),Weekday,10,18.4,
+Essen-Schuir (LANUV),Weekday,11,17.7,
+Essen-Schuir (LANUV),Weekday,12,17.3,
+Essen-Schuir (LANUV),Weekday,13,17.9,
+Essen-Schuir (LANUV),Weekday,14,18.8,
+Essen-Schuir (LANUV),Weekday,15,19.9,
+Essen-Schuir (LANUV),Weekday,16,21.5,
+Essen-Schuir (LANUV),Weekday,17,22.6,
+Essen-Schuir (LANUV),Weekday,18,23.6,
+Essen-Schuir (LANUV),Weekday,19,24.5,
+Essen-Schuir (LANUV),Weekday,20,23.4,
+Essen-Schuir (LANUV),Weekday,21,22.9,
+Essen-Schuir (LANUV),Weekday,22,21.1,
+Essen-Schuir (LANUV),Weekday,23,18.5,
+Essen-Schuir (LANUV),Weekend,0,18.0,
+Essen-Schuir (LANUV),Weekend,1,17.3,
+Essen-Schuir (LANUV),Weekend,2,16.3,
+Essen-Schuir (LANUV),Weekend,3,16.2,
+Essen-Schuir (LANUV),Weekend,4,16.6,
+Essen-Schuir (LANUV),Weekend,5,17.1,
+Essen-Schuir (LANUV),Weekend,6,16.7,
+Essen-Schuir (LANUV),Weekend,7,16.1,
+Essen-Schuir (LANUV),Weekend,8,15.6,
+Essen-Schuir (LANUV),Weekend,9,14.6,
+Essen-Schuir (LANUV),Weekend,10,14.0,
+Essen-Schuir (LANUV),Weekend,11,14.0,
+Essen-Schuir (LANUV),Weekend,12,13.9,
+Essen-Schuir (LANUV),Weekend,13,14.8,
+Essen-Schuir (LANUV),Weekend,14,15.9,
+Essen-Schuir (LANUV),Weekend,15,16.4,
+Essen-Schuir (LANUV),Weekend,16,17.8,
+Essen-Schuir (LANUV),Weekend,17,20.2,
+Essen-Schuir (LANUV),Weekend,18,21.8,
+Essen-Schuir (LANUV),Weekend,19,23.1,
+Essen-Schuir (LANUV),Weekend,20,23.2,
+Essen-Schuir (LANUV),Weekend,21,21.7,
+Essen-Schuir (LANUV),Weekend,22,20.5,
+Essen-Schuir (LANUV),Weekend,23,18.2,
+Köln Turiner Straße,Weekday,0,23.9,13.9
+Köln Turiner Straße,Weekday,1,22.2,13.0
+Köln Turiner Straße,Weekday,2,21.1,12.6
+Köln Turiner Straße,Weekday,3,21.1,12.4
+Köln Turiner Straße,Weekday,4,23.5,12.7
+Köln Turiner Straße,Weekday,5,27.9,14.0
+Köln Turiner Straße,Weekday,6,32.6,17.3
+Köln Turiner Straße,Weekday,7,33.7,23.0
+Köln Turiner Straße,Weekday,8,32.1,27.4
+Köln Turiner Straße,Weekday,9,28.5,25.5
+Köln Turiner Straße,Weekday,10,25.8,25.8
+Köln Turiner Straße,Weekday,11,23.7,23.4
+Köln Turiner Straße,Weekday,12,22.4,22.0
+Köln Turiner Straße,Weekday,13,22.5,22.0
+Köln Turiner Straße,Weekday,14,23.4,21.2
+Köln Turiner Straße,Weekday,15,25.1,18.0
+Köln Turiner Straße,Weekday,16,27.1,16.5
+Köln Turiner Straße,Weekday,17,29.0,15.5
+Köln Turiner Straße,Weekday,18,30.7,15.4
+Köln Turiner Straße,Weekday,19,31.4,15.4
+Köln Turiner Straße,Weekday,20,31.7,15.3
+Köln Turiner Straße,Weekday,21,31.7,15.0
+Köln Turiner Straße,Weekday,22,30.4,14.6
+Köln Turiner Straße,Weekday,23,27.7,14.3
+Köln Turiner Straße,Weekend,0,28.1,15.0
+Köln Turiner Straße,Weekend,1,25.3,14.3
+Köln Turiner Straße,Weekend,2,22.8,14.2
+Köln Turiner Straße,Weekend,3,20.8,13.6
+Köln Turiner Straße,Weekend,4,21.0,13.3
+Köln Turiner Straße,Weekend,5,22.4,13.3
+Köln Turiner Straße,Weekend,6,22.8,14.7
+Köln Turiner Straße,Weekend,7,21.8,17.4
+Köln Turiner Straße,Weekend,8,21.1,16.8
+Köln Turiner Straße,Weekend,9,19.7,16.0
+Köln Turiner Straße,Weekend,10,18.5,15.6
+Köln Turiner Straße,Weekend,11,17.6,14.8
+Köln Turiner Straße,Weekend,12,17.7,14.0
+Köln Turiner Straße,Weekend,13,18.2,13.4
+Köln Turiner Straße,Weekend,14,19.3,12.8
+Köln Turiner Straße,Weekend,15,20.9,12.8
+Köln Turiner Straße,Weekend,16,23.4,13.2
+Köln Turiner Straße,Weekend,17,26.3,13.9
+Köln Turiner Straße,Weekend,18,29.7,14.8
+Köln Turiner Straße,Weekend,19,32.1,15.1
+Köln Turiner Straße,Weekend,20,31.7,14.8
+Köln Turiner Straße,Weekend,21,30.8,14.4
+Köln Turiner Straße,Weekend,22,29.6,14.1
+Köln Turiner Straße,Weekend,23,27.4,13.9
+Köln-Rodenkirchen,Weekday,0,18.7,12.5
+Köln-Rodenkirchen,Weekday,1,16.5,12.3
+Köln-Rodenkirchen,Weekday,2,15.3,12.0
+Köln-Rodenkirchen,Weekday,3,14.7,12.0
+Köln-Rodenkirchen,Weekday,4,15.4,11.8
+Köln-Rodenkirchen,Weekday,5,18.1,12.1
+Köln-Rodenkirchen,Weekday,6,20.9,13.1
+Köln-Rodenkirchen,Weekday,7,21.7,14.2
+Köln-Rodenkirchen,Weekday,8,20.3,14.8
+Köln-Rodenkirchen,Weekday,9,17.9,14.9
+Köln-Rodenkirchen,Weekday,10,15.3,14.4
+Köln-Rodenkirchen,Weekday,11,13.4,13.9
+Köln-Rodenkirchen,Weekday,12,12.3,13.2
+Köln-Rodenkirchen,Weekday,13,12.3,12.9
+Köln-Rodenkirchen,Weekday,14,12.6,12.6
+Köln-Rodenkirchen,Weekday,15,13.8,12.3
+Köln-Rodenkirchen,Weekday,16,15.4,12.1
+Köln-Rodenkirchen,Weekday,17,18.0,12.1
+Köln-Rodenkirchen,Weekday,18,20.4,12.2
+Köln-Rodenkirchen,Weekday,19,22.5,12.4
+Köln-Rodenkirchen,Weekday,20,24.0,13.0
+Köln-Rodenkirchen,Weekday,21,24.8,13.2
+Köln-Rodenkirchen,Weekday,22,24.1,13.0
+Köln-Rodenkirchen,Weekday,23,21.9,13.1
+Köln-Rodenkirchen,Weekend,0,20.9,13.5
+Köln-Rodenkirchen,Weekend,1,18.0,13.3
+Köln-Rodenkirchen,Weekend,2,15.6,13.3
+Köln-Rodenkirchen,Weekend,3,14.2,12.9
+Köln-Rodenkirchen,Weekend,4,13.9,12.7
+Köln-Rodenkirchen,Weekend,5,13.9,12.7
+Köln-Rodenkirchen,Weekend,6,14.5,12.6
+Köln-Rodenkirchen,Weekend,7,14.3,12.5
+Köln-Rodenkirchen,Weekend,8,13.6,12.8
+Köln-Rodenkirchen,Weekend,9,12.2,13.0
+Köln-Rodenkirchen,Weekend,10,11.0,12.3
+Köln-Rodenkirchen,Weekend,11,9.9,11.9
+Köln-Rodenkirchen,Weekend,12,9.3,11.9
+Köln-Rodenkirchen,Weekend,13,9.3,11.5
+Köln-Rodenkirchen,Weekend,14,9.4,11.2
+Köln-Rodenkirchen,Weekend,15,10.2,11.1
+Köln-Rodenkirchen,Weekend,16,11.7,11.2
+Köln-Rodenkirchen,Weekend,17,14.4,11.3
+Köln-Rodenkirchen,Weekend,18,18.1,11.8
+Köln-Rodenkirchen,Weekend,19,20.8,11.9
+Köln-Rodenkirchen,Weekend,20,22.5,12.5
+Köln-Rodenkirchen,Weekend,21,22.8,12.6
+Köln-Rodenkirchen,Weekend,22,21.6,12.9
+Köln-Rodenkirchen,Weekend,23,20.0,12.7
