@@ -514,6 +514,7 @@ html:not(.js) .how__steps { display: grid; gap: 3rem; }
 .sh-title { margin: 0 0 1.25rem; font-family: var(--font-serif), Georgia, serif; font-weight: 500; font-size: clamp(2.5rem, 5.2vw, 4.75rem); line-height: 1.05; text-wrap: balance; overflow-wrap: break-word; }
 .sh-lede { margin: 0 0 1.6rem; max-width: 34ch; font-size: 1.19rem; line-height: 1.5; }
 .sh-facts { margin: 1rem 0 0; font-size: 0.9375rem; }
+.sh-by { display: inline-block; padding-block: 0.4rem; text-decoration: underline; text-decoration-color: var(--c-accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .sh-proof a { color: inherit; text-decoration: underline; }
 .sh-lede a { text-decoration: underline; text-decoration-color: var(--c-accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .sh-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
