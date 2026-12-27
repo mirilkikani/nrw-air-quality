@@ -59,7 +59,7 @@ export type Uniforms = Record<string, WebGLUniformLocation | null>;
 
 // Returns null when WebGL is missing or a shader fails; the page then shows its plain version.
 export function program(canvas: HTMLCanvasElement, fragment: string, names: string[]) {
-  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: true });
+  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: true });
   if (!gl) return null;
   const p = gl.createProgram()!;
   for (const [type, src] of [
