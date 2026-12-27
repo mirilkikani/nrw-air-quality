@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react';
-import { AirDots } from '@/components/AirDots';
+import { HeroSky } from '@/components/HeroSky';
 import forecast from '@/data/forecast.json';
 import { copy, type Lang } from '@/data/site';
 import { setHaze } from '@/motion/sky';
@@ -22,10 +22,8 @@ function worstMoment() {
   return best;
 }
 
-// Dots per pollutant: 0.1 µg each, or more per dot when tomorrow is so dirty that the screen would be full.
-const MOST = 1200;
-const perDot = (p: Pollutant) => Math.max(1, Math.ceil((dayMax(p) * 10) / MOST)) / 10;
-
+// Same haze scale every day, so a clean day also looks clean.
+const FULL = { no2: 40, pm10: 40 };
 const START = worstMoment();
 const KEY = 'nrw-air-station';
 
@@ -52,6 +50,7 @@ export function SkyHero({ lang }: { lang: Lang }) {
   const [hour, setHour] = useState(START.hour);
   const [playing, setPlaying] = useState(false);
   const id = useId();
+  const [still, setStill] = useState(false);
 
   const choose = (i: number) => {
     setOwn(i);
@@ -77,7 +76,14 @@ export function SkyHero({ lang }: { lang: Lang }) {
 
   return (
     <section className="hero" aria-labelledby={`${id}-h`}>
-      <AirDots count={Math.round((value ?? 0) / perDot(pollutant))} max={MOST} />
+      <HeroSky
+        day={forecast.day}
+        hour={hour}
+        haze={Math.min(1, (value ?? 0) / FULL[pollutant])}
+        widest={max.toFixed(1)}
+        paused={still}
+        onSlow={() => setStill(true)}
+      />
       <p className="hero__day" data-reveal="fade" data-intro>
         {t[age]} · {formatDay(forecast.day, lang)}
       </p>
@@ -92,10 +98,17 @@ export function SkyHero({ lang }: { lang: Lang }) {
 
       <div className="hero__main">
         <p className="hero__value" aria-hidden="true">
-          {value === null ? '–' : value.toFixed(1).replace('.', lang === 'de' ? ',' : '.')}
+          <span className="hero__num">{value === null ? '–' : value.toFixed(1).replace('.', lang === 'de' ? ',' : '.')}</span>
           <span className="hero__unit">{t.unit}<br />{label}</span>
         </p>
-        <SunPath series={values(s, pollutant)} max={max} hour={hour} />
+        <SunPath
+          series={values(s, pollutant)}
+          max={max}
+          hour={hour}
+          onHour={(h) => { setPlaying(false); setHour(h); }}
+          id={`${id}-hour`}
+          text={`${hh}:00, ${label} ${value ?? 'no data'} ${t.unit}`}
+        />
       </div>
       {value === null && <p className="hero__note">{t.noData}</p>}
 
@@ -137,28 +150,18 @@ export function SkyHero({ lang }: { lang: Lang }) {
           {t.hour} <output htmlFor={`${id}-hour`} className="hours__now">{hh}:00</output>
           <span className="hours__hint"> · {t.sliderHint}</span>
         </label>
-        <input
-          id={`${id}-hour`}
-          className="hours__range"
-          type="range"
-          min={0}
-          max={23}
-          step={1}
-          value={hour}
-          onChange={(e) => { setPlaying(false); setHour(Number(e.target.value)); }}
-          aria-valuetext={`${hh}:00, ${label} ${value ?? 'no data'} ${t.unit}`}
-          style={{ '--p': hour / 23 } as React.CSSProperties}
-        />
-        <div className="hours__scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+        <button type="button" className="herosky__pause" onClick={() => setStill((v) => !v)}>
+          {still ? (lang === 'de' ? 'Bewegung fortsetzen' : 'Resume motion') : (lang === 'de' ? 'Bewegung anhalten' : 'Pause motion')}
+        </button>
       </div>
 
-      <p className="hero__foot">{s.name} · {hh}:00 · {t.relative}{value !== null && <> {t.dots.replace('{x}', String(perDot(pollutant)).replace('.', lang === 'de' ? ',' : '.')).replace('{p}', label)}</>}</p>
+      <p className="hero__foot">{s.name} · {hh}:00 · {t.relative}</p>
     </section>
   );
 }
 
 // The sun's path through tomorrow: the 24 hourly values as a line, the sun on the chosen hour.
-function SunPath({ series, max, hour }: { series: (number | null)[]; max: number; hour: number }) {
+function SunPath({ series, max, hour, onHour, id, text }: { series: (number | null)[]; max: number; hour: number; onHour: (h: number) => void; id: string; text: string }) {
   const y = (v: number) => 8 + 84 * (1 - v / max);
   let d = '';
   let pen = false;
@@ -169,13 +172,15 @@ function SunPath({ series, max, hour }: { series: (number | null)[]; max: number
   });
   const v = series[hour];
   return (
-    <div className="curve" aria-hidden="true">
-      <svg viewBox="0 0 23 100" preserveAspectRatio="none">
+    <div className="curve">
+      <svg viewBox="0 0 23 100" preserveAspectRatio="none" aria-hidden="true">
         <line x1="0" x2="23" y1="92" y2="92" className="curve__base" />
         <path d={d} className="curve__line" />
       </svg>
       {v !== null && <span className="curve__sun" style={{ left: `${(hour / 23) * 100}%`, top: `${y(v)}%` }} />}
-      <span className="curve__ticks"><span>00</span><span>12</span><span>23</span></span>
+      {/* the sun itself is the hour slider */}
+      <input id={id} className="curve__drag" type="range" min={0} max={23} step={1} value={hour} aria-valuetext={text} onChange={(e) => onHour(Number(e.target.value))} />
+      <span className="curve__ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></span>
     </div>
   );
 }
