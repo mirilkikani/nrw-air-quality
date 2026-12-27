@@ -602,3 +602,12 @@ h1, h2, h3, .tip__h, .finale__link, .game__say strong, .nf__title, #main .how__h
 .globe__all, .prose__link, .nf__links a, .race__play, .hours__play { border-radius: 8px; }
 .field--toggle label:first-of-type { border-radius: 8px 0 0 8px; }
 .field--toggle label:last-of-type { border-radius: 0 8px 8px 0; }
+
+/* ---------- Page change: the haze that travels with the wind ---------- */
+.wind-haze {
+  position: fixed; inset: 0 -40vw; z-index: var(--z-curtain); pointer-events: none; visibility: hidden;
+  background:
+    radial-gradient(40% 30% at 30% 35%, rgb(214 190 178 / 0.2), transparent 70%),
+    radial-gradient(35% 26% at 62% 68%, rgb(214 190 178 / 0.18), transparent 70%),
+    radial-gradient(30% 22% at 80% 22%, rgb(214 190 178 / 0.14), transparent 70%);
+}
