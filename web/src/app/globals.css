@@ -611,3 +611,10 @@ h1, h2, h3, .tip__h, .finale__link, .game__say strong, .nf__title, #main .how__h
     radial-gradient(35% 26% at 62% 68%, rgb(214 190 178 / 0.18), transparent 70%),
     radial-gradient(30% 22% at 80% 22%, rgb(214 190 178 / 0.14), transparent 70%);
 }
+.wind-haze.is-rain {
+  inset: -40vh 0;
+  background:
+    repeating-linear-gradient(96deg, transparent 0 23px, rgb(190 215 255 / 0.22) 23px 24px, transparent 24px 61px),
+    repeating-linear-gradient(96deg, transparent 0 41px, rgb(190 215 255 / 0.14) 41px 43px, transparent 43px 97px);
+  mask: repeating-linear-gradient(to bottom, #000 0 70px, transparent 70px 120px);
+}

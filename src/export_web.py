@@ -31,7 +31,10 @@ def main():
             ]
         stations.append(entry)
 
-    result = {"day": data["time_german"].iloc[0][:10], "stations": stations}
+    # Rain for the whole day in mm, averaged over the stations. The site uses it for its page change.
+    hourly = data.drop_duplicates(["station_code", "time_german"])
+    rain = float(round(hourly.groupby("station_code")["rain_mm"].sum().mean(), 1))
+    result = {"day": data["time_german"].iloc[0][:10], "rain_mm": rain, "stations": stations}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Wrote {len(stations)} stations for {result['day']} to {OUT.relative_to(ROOT)}")

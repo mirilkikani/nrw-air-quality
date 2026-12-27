@@ -73,6 +73,7 @@ def main():
         "time_german",
         "forecast_ugm3",
         "has_recent_data",
+        "rain_mm",
     ]
     OUT.parent.mkdir(exist_ok=True)
     result[columns].sort_values(columns[:1] + ["pollutant", "time_german"]).to_csv(
