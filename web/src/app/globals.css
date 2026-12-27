@@ -518,7 +518,7 @@ html:not(.js) .how__steps { display: grid; gap: 3rem; }
 .sh-lede a { text-decoration: underline; text-decoration-color: var(--c-accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .sh-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
 .sh-stage { display: flex; flex-direction: column; justify-content: flex-end; align-self: stretch; min-height: 16rem; min-width: 0; }
-.hero__num { margin: auto 0; font-family: var(--font-figure), var(--f-display); font-weight: 700; font-size: clamp(7rem, 21vw, 17rem); line-height: 1; text-align: center; }
+.hero__num { margin: auto 0; font-family: var(--font-figure), var(--f-display); font-weight: 700; font-size: clamp(6rem, 17vw, 13.5rem); line-height: 1; text-align: center; }
 .smoking .hero__num { visibility: hidden; }
 .sh-say { margin: 0; font-size: 1rem; }
 .sh-ctl { display: grid; gap: 0.5rem; }

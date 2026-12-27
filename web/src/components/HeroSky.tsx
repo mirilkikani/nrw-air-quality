@@ -69,7 +69,7 @@ export function HeroSky(props: Props) {
       font(100);
       // one size for the whole day, so the number does not jump
       const widest = g.measureText(live.current.widest).width;
-      font(Math.min(h * 1.12, ((w * 0.98) / widest) * 100));
+      font(Math.min(h * 1.12, ((w * 0.98) / widest) * 100) * 0.8); // 0.8: room to breathe
       const m = g.measureText(value);
       g.fillText(value, w * 0.1 + (w * 0.98 - m.width) * (W < 900 ? 0.5 : 0.6), h * 0.7 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
       return c;
