@@ -84,7 +84,7 @@ The first download covers three years and can take over an hour. No API keys are
 
 Reports: `python src/quality_report.py`, `python src/baselines.py`, `python src/evaluate.py`.
 
-Tests: `pytest` (37 tests, a few seconds, no downloads).
+Tests: `pytest` (39 tests, a few seconds, no downloads).
 
 Website data: `export_web.py`, `export_countries.py`, `export_history.py` and `export_check.py` in `src/`, then `python src/check_web_data.py`. To start the site, see [web/README.md](web/README.md).
 

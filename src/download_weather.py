@@ -58,17 +58,27 @@ def station_rows(meta):
     return sorted(rows, key=lambda r: r["code"])
 
 
+def station_meta(session):
+    """Ask UBA for the station list. Some days have none (31.12.2026), so try earlier days too."""
+    for days_back in range(2, 9):
+        day = (date.today() - timedelta(days=days_back)).isoformat()
+        params = {
+            "use": "airquality",
+            "date_from": day,
+            "date_to": day,
+            "time_from": 1,
+            "time_to": 2,
+            "lang": "en",
+        }
+        meta = get_json(session, META_URL, params)
+        if meta.get("stations"):
+            return meta
+        print(f"No station list for {day}, trying the day before.")
+    raise SystemExit("UBA gave no station list for the last days.")
+
+
 def save_stations(session):
-    day = (date.today() - timedelta(days=2)).isoformat()
-    params = {
-        "use": "airquality",
-        "date_from": day,
-        "date_to": day,
-        "time_from": 1,
-        "time_to": 2,
-        "lang": "en",
-    }
-    rows = station_rows(get_json(session, META_URL, params))
+    rows = station_rows(station_meta(session))
     DATA.mkdir(parents=True, exist_ok=True)
     with open(DATA / "stations.csv", "w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]))
